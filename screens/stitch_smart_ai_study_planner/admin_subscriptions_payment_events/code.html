@@ -1,0 +1,501 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Subscriptions &amp; Payment Events — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Dedicated Administrative Navigation Sidebar -->
+    <aside class="hidden lg:flex w-64 bg-primary-navy text-on-primary-navy flex-col justify-between min-h-[1024px] shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center gap-2.5 px-2 pt-1 min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+            <span class="font-label text-label-sm text-on-primary-navy/75 uppercase tracking-wider truncate">Admin Console</span>
+          </div>
+        </div>
+
+        <nav aria-label="Administrative navigation" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="#users" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg">Users &amp; Accounts</span>
+          </a>
+          <a href="#subscriptions" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+            <span class="font-label text-label-lg">Subscriptions</span>
+          </a>
+          <a href="#ai-usage" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg">AI Usage &amp; Quotas</span>
+          </a>
+          <a href="#api-health" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dns</span>
+              <span class="font-label text-label-lg">API &amp; Errors</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm tabular-nums">18</span>
+          </a>
+          <a href="#audit-log" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg">Audit Log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">EV</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Vance</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">Operations Admin</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Enterprise Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-10">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-title-md text-primary-navy leading-tight">Subscriptions &amp; Payment Events</h1>
+          <span class="font-body text-body-sm text-text-secondary">Sanitized subscription lifecycle &amp; webhook processing ledger</span>
+        </div>
+        <span class="px-2.5 py-1 rounded bg-surface-subtle text-primary-navy font-label text-label-sm whitespace-nowrap">Secrets Redacted</span>
+      </header>
+
+      <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-5">
+
+        <!-- Operational Status Strip -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Payment event summary">
+          <div class="bg-surface border border-border rounded-md p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Active Subscriptions</span>
+            <span class="font-headline text-headline-md text-primary-navy tabular-nums">2,610</span>
+            <span class="font-body text-body-sm text-on-soft-green">Ledger reconciled</span>
+          </div>
+          <div class="bg-surface border border-border rounded-md p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Failed Payments (7d)</span>
+            <span class="font-headline text-headline-md text-error tabular-nums">48</span>
+            <span class="font-body text-body-sm text-text-secondary">Retry schedule active</span>
+          </div>
+          <div class="bg-surface border border-border rounded-md p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Duplicate Webhooks</span>
+            <span class="font-headline text-headline-md text-primary-navy tabular-nums">19</span>
+            <span class="font-body text-body-sm text-text-secondary">Safely deduplicated</span>
+          </div>
+          <div class="bg-surface border border-border rounded-md p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Webhook Failures</span>
+            <span class="font-headline text-headline-md text-warning tabular-nums">4</span>
+            <span class="font-body text-body-sm text-text-secondary">Queued for replay</span>
+          </div>
+        </section>
+
+        <!-- In-Flow Lifecycle Event Inspector (Hidden until Inspect is clicked) -->
+        <section id="inspector-panel" class="hidden bg-surface border border-border rounded-md overflow-hidden flex-col shadow-sm" role="region" aria-labelledby="inspector-title">
+          <div class="px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">receipt_long</span>
+              <h2 id="inspector-title" class="font-headline text-title-sm text-primary-navy">Payment Lifecycle Inspection</h2>
+            </div>
+            <button type="button" id="inspector-close-btn" aria-label="Close lifecycle inspector" class="text-text-secondary hover:text-primary-navy p-1 rounded">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="p-5 flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 font-body text-body-sm">
+              <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Transaction Ref</span>
+                <span id="insp-txn" class="font-medium text-primary-navy tabular-nums">txn_9f82a10c</span>
+              </div>
+              <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Subscription ID</span>
+                <span id="insp-sub" class="font-medium text-primary-navy tabular-nums">sub_88412</span>
+              </div>
+              <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Provider &amp; Amount</span>
+                <span id="insp-amount" class="font-medium text-primary-navy tabular-nums">Stripe · $9.00 USD</span>
+              </div>
+              <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Webhook Status</span>
+                <span id="insp-webhook" class="font-medium text-primary-navy">Processed (200 OK)</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Sanitized Lifecycle Trace</span>
+              <p id="insp-trace" class="font-body text-body-sm text-primary-navy">
+                1. Checkout initiated → 2. Provider webhook signature verified → 3. Idempotency key checked (unique) → 4. Subscription entitlement activated.
+              </p>
+              <span class="font-body text-body-sm text-text-secondary">
+                Security note: Raw card details, provider API keys, and signing secrets are never stored or displayed in administrative logs.
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section class="bg-surface border border-border rounded-md p-4 flex flex-col lg:flex-row items-stretch lg:items-end gap-3" aria-label="Filter payment events">
+          <div class="flex-1 flex flex-col gap-1">
+            <label for="tx-search" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Search Reference or ID</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="tx-search" type="search" placeholder="Search txn_..., sub_..., or usr_..." class="w-full pl-9 pr-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <div class="flex flex-col gap-1 min-w-[150px]">
+              <label for="pay-status-filter" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Payment Status</label>
+              <select id="pay-status-filter" class="h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="all">All Payments</option>
+                <option value="Succeeded">Succeeded</option>
+                <option value="Failed">Failed</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1 min-w-[170px]">
+              <label for="webhook-filter" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Webhook Status</label>
+              <select id="webhook-filter" class="h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="all">All Webhooks</option>
+                <option value="Processed">Processed</option>
+                <option value="Failed">Failed</option>
+                <option value="Duplicate">Duplicate</option>
+                <option value="Retrying">Retrying</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1 min-w-[140px]">
+              <label for="provider-filter" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Provider</label>
+              <select id="provider-filter" class="h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="all">All Providers</option>
+                <option value="Stripe">Stripe</option>
+                <option value="PayPal">PayPal</option>
+                <option value="Apple Pay">Apple Pay</option>
+              </select>
+            </div>
+
+            <button type="button" id="reset-btn" class="h-10 px-3.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md self-end">
+              Reset
+            </button>
+          </div>
+        </section>
+
+        <!-- Subscription & Payment Events Table -->
+        <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-label="Subscription and payment events table">
+          <div class="px-5 py-3 bg-surface-subtle border-b border-border flex flex-wrap items-center justify-between gap-2">
+            <span id="events-count" class="font-label text-label-md text-primary-navy">Showing 1–6 of 2,734 events</span>
+            <span class="font-body text-body-sm text-text-secondary">UTC timestamps · Idempotency tracked</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-background">
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Subscription</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Transaction Ref</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Provider</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider text-right">Amount</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Payment</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Webhook</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Timestamp (UTC)</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider text-right">Inspect</th>
+                </tr>
+              </thead>
+              <tbody id="events-tbody" class="divide-y divide-border font-body text-body-sm">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="events-empty" class="hidden p-8 flex-col items-center text-center gap-2">
+            <span class="font-headline text-title-md text-primary-navy">No matching payment events</span>
+            <p class="font-body text-body-sm text-text-secondary">Try clearing your search reference or adjusting provider and status filters.</p>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="px-5 py-3 bg-surface-subtle border-t border-border flex flex-wrap items-center justify-between gap-3">
+            <span class="font-body text-body-sm text-text-secondary tabular-nums">Page 1 of 456</span>
+            <nav aria-label="Payment events pagination" class="inline-flex items-center gap-1.5">
+              <button type="button" disabled class="h-8 px-3 rounded border border-border bg-surface disabled:bg-surface-subtle disabled:text-text-secondary font-label text-label-sm">
+                Previous
+              </button>
+              <button type="button" aria-current="page" class="h-8 min-w-[32px] px-2.5 rounded bg-primary text-on-primary font-label text-label-sm tabular-nums">1</button>
+              <button type="button" class="h-8 min-w-[32px] px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-sm tabular-nums">2</button>
+              <button type="button" class="h-8 min-w-[32px] px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-sm tabular-nums">3</button>
+              <button type="button" class="h-8 px-3 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-sm">
+                Next
+              </button>
+            </nav>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const events = [
+        {
+          sub: 'sub_88412', user: 'usr_90214', tier: 'Premium Monthly',
+          txn: 'txn_9f82a10c', provider: 'Stripe', amount: '$9.00', currency: 'USD',
+          payment: 'Succeeded', webhook: 'Processed', time: 'Nov 27, 01:14:08',
+          trace: '1. Checkout completed → 2. Signature verified → 3. Idempotency check passed → 4. Premium entitlement active.'
+        },
+        {
+          sub: 'sub_88390', user: 'usr_87155', tier: 'Premium Monthly',
+          txn: 'txn_4c19e82b', provider: 'Stripe', amount: '$9.00', currency: 'USD',
+          payment: 'Failed', webhook: 'Processed', time: 'Nov 27, 00:52:41',
+          trace: '1. Renewal charge declined (issuer_declined) → 2. Webhook recorded → 3. Subscription marked PAST_DUE with grace notice.'
+        },
+        {
+          sub: 'sub_88355', user: 'usr_87903', tier: 'Premium Annual',
+          txn: 'txn_7d02b44f', provider: 'PayPal', amount: '$79.00', currency: 'USD',
+          payment: 'Succeeded', webhook: 'Duplicate', time: 'Nov 26, 23:19:03',
+          trace: '1. Duplicate delivery of evt_pp_7721 detected → 2. Idempotency store matched existing record → 3. Safely skipped without double-credit.'
+        },
+        {
+          sub: 'sub_88310', user: 'usr_85901', tier: 'Premium Monthly',
+          txn: 'txn_2a66d91e', provider: 'Apple Pay', amount: '$9.00', currency: 'USD',
+          payment: 'Pending', webhook: 'Failed', time: 'Nov 26, 21:05:17',
+          trace: '1. Webhook handler returned HTTP 500 (DB lock timeout) → 2. Event queued for automatic exponential backoff replay.'
+        },
+        {
+          sub: 'sub_88284', user: 'usr_84109', tier: 'Premium Annual',
+          txn: 'txn_8e31c50a', provider: 'Stripe', amount: '$79.00', currency: 'USD',
+          payment: 'Succeeded', webhook: 'Processed', time: 'Nov 26, 18:40:22',
+          trace: '1. Annual renewal settled → 2. Invoice PDF reference generated → 3. Paid-through date extended to Nov 26, 2027.'
+        },
+        {
+          sub: 'sub_88240', user: 'usr_83012', tier: 'Premium Monthly',
+          txn: 'txn_1b90f33d', provider: 'PayPal', amount: '$9.00', currency: 'USD',
+          payment: 'Pending', webhook: 'Retrying', time: 'Nov 26, 16:12:55',
+          trace: '1. Provider settlement pending → 2. Retry #2 scheduled in 15 minutes → 3. Existing plan remains unchanged until verified.'
+        }
+      ];
+
+      const tbody = document.getElementById('events-tbody');
+      const searchInput = document.getElementById('tx-search');
+      const payFilter = document.getElementById('pay-status-filter');
+      const webhookFilter = document.getElementById('webhook-filter');
+      const providerFilter = document.getElementById('provider-filter');
+      const resetBtn = document.getElementById('reset-btn');
+      const emptyBox = document.getElementById('events-empty');
+      const countLabel = document.getElementById('events-count');
+
+      const inspectorPanel = document.getElementById('inspector-panel');
+      const inspTxn = document.getElementById('insp-txn');
+      const inspSub = document.getElementById('insp-sub');
+      const inspAmount = document.getElementById('insp-amount');
+      const inspWebhook = document.getElementById('insp-webhook');
+      const inspTrace = document.getElementById('insp-trace');
+      const inspCloseBtn = document.getElementById('inspector-close-btn');
+
+      function paymentBadge(status) {
+        if (status === 'Succeeded') return '<span class="px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm">Succeeded</span>';
+        if (status === 'Failed') return '<span class="px-2 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-sm">Failed</span>';
+        return '<span class="px-2 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm">Pending</span>';
+      }
+
+      function webhookBadge(status) {
+        if (status === 'Processed') return '<span class="px-2 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-sm">Processed</span>';
+        if (status === 'Failed') return '<span class="px-2 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-sm">Failed</span>';
+        if (status === 'Duplicate') return '<span class="px-2 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm">Duplicate</span>';
+        return '<span class="px-2 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm">Retrying</span>';
+      }
+
+      function render() {
+        const q = searchInput.value.trim().toLowerCase();
+        const ps = payFilter.value;
+        const ws = webhookFilter.value;
+        const pr = providerFilter.value;
+
+        const filtered = events.filter((ev) => {
+          const matchQ = !q || ev.txn.toLowerCase().includes(q) || ev.sub.toLowerCase().includes(q) || ev.user.toLowerCase().includes(q);
+          const matchP = ps === 'all' || ev.payment === ps;
+          const matchW = ws === 'all' || ev.webhook === ws;
+          const matchPr = pr === 'all' || ev.provider === pr;
+          return matchQ && matchP && matchW && matchPr;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          emptyBox.classList.remove('hidden');
+          emptyBox.classList.add('flex');
+          countLabel.textContent = '0 matching events';
+          return;
+        }
+
+        emptyBox.classList.add('hidden');
+        emptyBox.classList.remove('flex');
+        countLabel.textContent = filtered.length === events.length
+          ? 'Showing 1–6 of 2,734 events'
+          : `Showing ${filtered.length} matching event${filtered.length === 1 ? '' : 's'}`;
+
+        tbody.innerHTML = filtered.map((ev) => `
+          <tr class="hover:bg-background/60">
+            <td class="px-4 py-3 whitespace-nowrap">
+              <div class="flex flex-col">
+                <span class="font-medium text-primary-navy">${ev.sub}</span>
+                <span class="font-label text-label-sm text-text-secondary">${ev.user} · ${ev.tier}</span>
+              </div>
+            </td>
+            <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap tabular-nums">${ev.txn}</td>
+            <td class="px-4 py-3 text-text-secondary whitespace-nowrap">${ev.provider}</td>
+            <td class="px-4 py-3 text-right font-medium text-primary-navy whitespace-nowrap tabular-nums">${ev.amount} ${ev.currency}</td>
+            <td class="px-4 py-3 whitespace-nowrap">${paymentBadge(ev.payment)}</td>
+            <td class="px-4 py-3 whitespace-nowrap">${webhookBadge(ev.webhook)}</td>
+            <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">${ev.time}</td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              <button type="button" data-txn="${ev.txn}" class="inspect-btn font-label text-label-sm text-primary hover:underline">Inspect</button>
+            </td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('.inspect-btn').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const ev = events.find((x) => x.txn === btn.dataset.txn);
+            if (!ev) return;
+            inspTxn.textContent = ev.txn;
+            inspSub.textContent = `${ev.sub} (${ev.user})`;
+            inspAmount.textContent = `${ev.provider} · ${ev.amount} ${ev.currency}`;
+            inspWebhook.textContent = ev.webhook;
+            inspTrace.textContent = ev.trace;
+            inspectorPanel.classList.remove('hidden');
+            inspectorPanel.classList.add('flex');
+          });
+        });
+      }
+
+      inspCloseBtn.addEventListener('click', function () {
+        inspectorPanel.classList.add('hidden');
+        inspectorPanel.classList.remove('flex');
+      });
+
+      [searchInput, payFilter, webhookFilter, providerFilter].forEach((el) => {
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        payFilter.value = 'all';
+        webhookFilter.value = 'all';
+        providerFilter.value = 'all';
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

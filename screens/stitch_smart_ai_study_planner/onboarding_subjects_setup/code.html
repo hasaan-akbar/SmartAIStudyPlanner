@@ -1,0 +1,656 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subjects Setup — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Onboarding Top Bar (Shell Parity with OnboardingWelcomePage & AcademicProfileStep) -->
+    <header class="bg-surface border-b border-border">
+      <div class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 text-primary-navy">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-navy text-on-primary-navy shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Smart AI Study Planner</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-3">
+          <span class="font-label text-label-md text-text-secondary tabular-nums">Step 2 of 4 · Subjects Setup</span>
+          <div class="w-32 h-1.5 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Onboarding setup progress">
+            <div class="h-full bg-primary rounded-full" style="width: 50%;"></div>
+          </div>
+        </div>
+
+        <a href="#dashboard" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+          Skip for now
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Wizard Content -->
+    <main class="flex-1 py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-[1120px] mx-auto flex flex-col gap-6">
+
+        <!-- 4-Step Visual Stepper -->
+        <nav aria-label="Setup steps" class="bg-surface border border-border rounded-md px-4 py-3">
+          <ol class="grid grid-cols-4 gap-2">
+            <li class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-soft-teal text-primary-navy flex items-center justify-center shrink-0" aria-label="Completed">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-md text-primary-navy truncate">Profile</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0 tabular-nums">2</span>
+              <span class="font-label text-label-md text-primary-navy truncate">Subjects</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-surface-subtle text-text-secondary flex items-center justify-center font-label text-label-md shrink-0 tabular-nums">3</span>
+              <span class="font-label text-label-md text-text-secondary truncate">Deadlines</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-surface-subtle text-text-secondary flex items-center justify-center font-label text-label-md shrink-0 tabular-nums">4</span>
+              <span class="font-label text-label-md text-text-secondary truncate">Availability</span>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Step Heading -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">Step 2 of 4</span>
+            <h1 class="font-headline text-headline-md text-primary-navy">Add your current subjects</h1>
+            <p class="font-body text-body-md text-text-secondary max-w-2xl text-pretty">
+              List the courses you are taking this term along with their difficulty and weekly target hours so your study schedule stays balanced.
+            </p>
+          </div>
+        </div>
+
+        <!-- Saved / Continue Feedback Banner -->
+        <div id="step-status-banner" class="hidden p-3.5 rounded bg-soft-green text-on-soft-green flex items-center gap-2.5" role="status">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+          <span id="step-status-text" class="font-body text-body-sm font-medium">Subjects saved. Proceeding to Step 3: Deadlines &amp; Exams...</span>
+        </div>
+
+        <!-- 12-Column Split: Add Subject Form (Left) + Subject List (Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Column: Add / Edit Subject Form -->
+          <section class="lg:col-span-5 bg-surface border border-border rounded-md p-6 flex flex-col gap-5" aria-labelledby="form-heading">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-border">
+              <h2 id="form-heading" class="font-headline text-title-md text-primary-navy">Add a subject</h2>
+              <button type="button" id="cancel-edit-btn" class="hidden font-label text-label-md text-text-secondary hover:text-primary-navy transition-colors duration-state-change">
+                Cancel edit
+              </button>
+            </div>
+
+            <form id="subject-form" novalidate class="flex flex-col gap-4">
+              <!-- Subject Name -->
+              <div class="flex flex-col gap-1.5">
+                <label for="subject-name" class="font-label text-label-md text-on-surface">
+                  Subject name <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <input id="subject-name" name="subjectName" type="text" required aria-required="true" placeholder="e.g., Operating Systems" class="w-full px-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+                <p id="err-subject-name" class="hidden font-body text-body-sm text-error">Please enter a subject name.</p>
+              </div>
+
+              <!-- Optional Subject Code & Target Study Hours -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="subject-code" class="font-label text-label-md text-on-surface">
+                    Subject code <span class="font-body text-body-sm text-text-secondary">(optional)</span>
+                  </label>
+                  <input id="subject-code" name="subjectCode" type="text" placeholder="e.g., CS 451" class="w-full px-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="target-hours" class="font-label text-label-md text-on-surface">
+                    Target hours / week <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <div class="flex items-center">
+                    <button type="button" id="hours-dec" aria-label="Decrease target hours" class="w-9 h-10 rounded-l border border-r-0 border-border bg-surface-subtle text-primary-navy hover:bg-border/60 flex items-center justify-center transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                    </button>
+                    <input id="target-hours" name="targetHours" type="number" min="1" max="30" value="6" required class="w-full h-10 px-2 text-center border border-border bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    <button type="button" id="hours-inc" aria-label="Increase target hours" class="w-9 h-10 rounded-r border border-l-0 border-border bg-surface-subtle text-primary-navy hover:bg-border/60 flex items-center justify-center transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                  <p id="err-target-hours" class="hidden font-body text-body-sm text-error">Enter 1 to 30 hours.</p>
+                </div>
+              </div>
+
+              <!-- Difficulty Level -->
+              <div class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Difficulty level</span>
+                <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Difficulty level">
+                  <label class="diff-option min-w-0 flex items-center justify-center py-2 px-1.5 rounded border border-border bg-surface hover:border-primary cursor-pointer transition-colors duration-state-change">
+                    <input type="radio" name="difficulty" value="Standard" class="sr-only">
+                    <span class="font-label text-label-md text-on-surface truncate">Standard</span>
+                  </label>
+                  <label class="diff-option min-w-0 flex items-center justify-center py-2 px-1.5 rounded border border-primary bg-soft-teal/40 cursor-pointer transition-colors duration-state-change">
+                    <input type="radio" name="difficulty" value="Challenging" checked class="sr-only">
+                    <span class="font-label text-label-md text-primary-navy truncate">Challenging</span>
+                  </label>
+                  <label class="diff-option min-w-0 flex items-center justify-center py-2 px-1.5 rounded border border-border bg-surface hover:border-primary cursor-pointer transition-colors duration-state-change">
+                    <input type="radio" name="difficulty" value="Intensive" class="sr-only">
+                    <span class="font-label text-label-md text-on-surface truncate">Intensive</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Subject Color -->
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-md text-on-surface">Subject color</span>
+                <div class="flex items-center gap-2.5 flex-wrap" role="radiogroup" aria-label="Subject color">
+                  <label class="color-option relative flex items-center justify-center w-8 h-8 rounded-full cursor-pointer ring-2 ring-offset-2 ring-primary" style="background-color: #0F766E;" title="Teal">
+                    <input type="radio" name="subjectColor" value="teal" checked class="sr-only" aria-label="Teal">
+                    <span class="color-check material-symbols-outlined text-[16px] text-white" aria-hidden="true">check</span>
+                  </label>
+                  <label class="color-option relative flex items-center justify-center w-8 h-8 rounded-full cursor-pointer" style="background-color: #14243A;" title="Navy">
+                    <input type="radio" name="subjectColor" value="navy" class="sr-only" aria-label="Navy">
+                    <span class="color-check hidden material-symbols-outlined text-[16px] text-white" aria-hidden="true">check</span>
+                  </label>
+                  <label class="color-option relative flex items-center justify-center w-8 h-8 rounded-full cursor-pointer" style="background-color: #D97706;" title="Amber">
+                    <input type="radio" name="subjectColor" value="amber" class="sr-only" aria-label="Amber">
+                    <span class="color-check hidden material-symbols-outlined text-[16px] text-white" aria-hidden="true">check</span>
+                  </label>
+                  <label class="color-option relative flex items-center justify-center w-8 h-8 rounded-full cursor-pointer" style="background-color: #15803D;" title="Forest Green">
+                    <input type="radio" name="subjectColor" value="green" class="sr-only" aria-label="Forest Green">
+                    <span class="color-check hidden material-symbols-outlined text-[16px] text-white" aria-hidden="true">check</span>
+                  </label>
+                  <label class="color-option relative flex items-center justify-center w-8 h-8 rounded-full cursor-pointer" style="background-color: #4338CA;" title="Indigo">
+                    <input type="radio" name="subjectColor" value="indigo" class="sr-only" aria-label="Indigo">
+                    <span class="color-check hidden material-symbols-outlined text-[16px] text-white" aria-hidden="true">check</span>
+                  </label>
+                  <label class="color-option relative flex items-center justify-center w-8 h-8 rounded-full cursor-pointer" style="background-color: #BE123C;" title="Crimson">
+                    <input type="radio" name="subjectColor" value="crimson" class="sr-only" aria-label="Crimson">
+                    <span class="color-check hidden material-symbols-outlined text-[16px] text-white" aria-hidden="true">check</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Add Subject CTA -->
+              <div class="pt-2">
+                <button type="submit" id="submit-subject-btn" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  <span id="submit-subject-label">Add Subject</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right Column: Added Subjects List -->
+          <section class="lg:col-span-7 bg-surface border border-border rounded-md p-6 flex flex-col gap-4" aria-labelledby="list-heading">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h2 id="list-heading" class="font-headline text-title-md text-primary-navy">Added subjects</h2>
+                <span id="subject-count-pill" class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-md tabular-nums">
+                  3 subjects
+                </span>
+                <span id="demo-badge" class="px-2 py-0.5 rounded bg-soft-teal text-primary-navy font-label text-label-md">
+                  Sample data
+                </span>
+              </div>
+
+              <button type="button" id="toggle-empty-btn" class="font-label text-label-md text-text-secondary hover:text-primary-navy transition-colors duration-state-change">
+                Clear all
+              </button>
+            </div>
+
+            <p id="demo-helper-note" class="font-body text-body-sm text-text-secondary">
+              Pre-filled with demonstration university subjects. Edit, remove, or replace them with your own courses.
+            </p>
+
+            <!-- Structured List of Added Subjects -->
+            <ul id="subjects-list" class="flex flex-col gap-2.5" aria-live="polite">
+              <!-- Populated by script on load with demonstration entries -->
+            </ul>
+
+            <!-- Meaningful Empty State -->
+            <div id="empty-state" class="hidden py-10 px-4 rounded border border-dashed border-border bg-background flex flex-col items-center text-center gap-3">
+              <span class="w-11 h-11 rounded-full bg-surface border border-border flex items-center justify-center text-primary-navy">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+              </span>
+              <div class="flex flex-col gap-1 max-w-sm">
+                <h3 class="font-headline text-title-md text-primary-navy">No subjects added yet</h3>
+                <p class="font-body text-body-sm text-text-secondary">
+                  Add your first course using the form to set its difficulty and weekly study target.
+                </p>
+              </div>
+              <button type="button" id="restore-samples-btn" class="mt-1 inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface border border-border font-label text-label-md text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+                <span>Load sample subjects</span>
+              </button>
+            </div>
+
+            <!-- Weekly Allocation Summary -->
+            <div id="summary-bar" class="pt-3 border-t border-border flex items-center justify-between gap-4">
+              <span class="font-body text-body-sm text-text-secondary">Total weekly study target</span>
+              <span id="total-hours-label" class="font-headline text-title-md text-primary-navy tabular-nums">18 hrs / week</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Inline Validation Alert if Continue clicked with 0 subjects -->
+        <p id="continue-error" class="hidden font-body text-body-sm text-error text-right" role="alert">
+          Add at least one subject to continue, or use “Skip for now” above.
+        </p>
+
+        <!-- Wizard Footer Actions -->
+        <div class="bg-surface border border-border rounded-md px-6 py-4 flex items-center justify-between gap-4">
+          <button type="button" id="back-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-surface border border-border font-label text-label-lg text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back</span>
+          </button>
+
+          <button type="button" id="continue-btn" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-navy transition-colors duration-state-change">
+            <span>Continue</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const COLOR_MAP = {
+        teal: '#0F766E',
+        navy: '#14243A',
+        amber: '#D97706',
+        green: '#15803D',
+        indigo: '#4338CA',
+        crimson: '#BE123C'
+      };
+
+      const DIFFICULTY_STYLES = {
+        Standard: 'bg-surface-subtle text-primary-navy',
+        Challenging: 'bg-soft-amber text-on-soft-amber',
+        Intensive: 'bg-soft-red text-on-soft-red'
+      };
+
+      const SAMPLE_SUBJECTS = [
+        { id: 'subj-1', name: 'Software Engineering', code: 'CS 320', difficulty: 'Standard', hours: 5, color: 'teal', isDemo: true },
+        { id: 'subj-2', name: 'Database Systems', code: 'CS 340', difficulty: 'Challenging', hours: 6, color: 'navy', isDemo: true },
+        { id: 'subj-3', name: 'Machine Learning', code: 'CS 412', difficulty: 'Intensive', hours: 7, color: 'amber', isDemo: true }
+      ];
+
+      let subjects = SAMPLE_SUBJECTS.map(function (item) { return Object.assign({}, item); });
+      let editingId = null;
+
+      const form = document.getElementById('subject-form');
+      const formHeading = document.getElementById('form-heading');
+      const cancelEditBtn = document.getElementById('cancel-edit-btn');
+      const nameInput = document.getElementById('subject-name');
+      const codeInput = document.getElementById('subject-code');
+      const hoursInput = document.getElementById('target-hours');
+      const submitBtnLabel = document.getElementById('submit-subject-label');
+
+      const errName = document.getElementById('err-subject-name');
+      const errHours = document.getElementById('err-target-hours');
+      const continueError = document.getElementById('continue-error');
+      const statusBanner = document.getElementById('step-status-banner');
+      const statusText = document.getElementById('step-status-text');
+
+      const listEl = document.getElementById('subjects-list');
+      const emptyEl = document.getElementById('empty-state');
+      const summaryBar = document.getElementById('summary-bar');
+      const countPill = document.getElementById('subject-count-pill');
+      const demoBadge = document.getElementById('demo-badge');
+      const demoNote = document.getElementById('demo-helper-note');
+      const totalHoursEl = document.getElementById('total-hours-label');
+      const toggleEmptyBtn = document.getElementById('toggle-empty-btn');
+
+      function updateDifficultyUI() {
+        document.querySelectorAll('.diff-option').forEach(function (label) {
+          const input = label.querySelector('input');
+          const text = label.querySelector('span');
+          if (input.checked) {
+            label.classList.add('border-primary', 'bg-soft-teal/40');
+            label.classList.remove('border-border', 'bg-surface');
+            text.classList.add('text-primary-navy');
+            text.classList.remove('text-on-surface');
+          } else {
+            label.classList.remove('border-primary', 'bg-soft-teal/40');
+            label.classList.add('border-border', 'bg-surface');
+            text.classList.remove('text-primary-navy');
+            text.classList.add('text-on-surface');
+          }
+        });
+      }
+
+      function updateColorUI() {
+        document.querySelectorAll('.color-option').forEach(function (label) {
+          const input = label.querySelector('input');
+          const check = label.querySelector('.color-check');
+          if (input.checked) {
+            label.classList.add('ring-2', 'ring-offset-2', 'ring-primary');
+            check.classList.remove('hidden');
+          } else {
+            label.classList.remove('ring-2', 'ring-offset-2', 'ring-primary');
+            check.classList.add('hidden');
+          }
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderSubjects() {
+        const count = subjects.length;
+        const totalHours = subjects.reduce(function (sum, s) { return sum + Number(s.hours || 0); }, 0);
+        const hasDemo = subjects.some(function (s) { return s.isDemo; });
+
+        countPill.textContent = count === 1 ? '1 subject' : count + ' subjects';
+        totalHoursEl.textContent = totalHours + ' hrs / week';
+        demoBadge.classList.toggle('hidden', !hasDemo);
+        demoNote.classList.toggle('hidden', !hasDemo || count === 0);
+
+        if (count === 0) {
+          listEl.classList.add('hidden');
+          summaryBar.classList.add('hidden');
+          emptyEl.classList.remove('hidden');
+          toggleEmptyBtn.textContent = 'Load samples';
+          return;
+        }
+
+        listEl.classList.remove('hidden');
+        summaryBar.classList.remove('hidden');
+        emptyEl.classList.add('hidden');
+        toggleEmptyBtn.textContent = 'Clear all';
+        continueError.classList.add('hidden');
+
+        listEl.innerHTML = subjects.map(function (s) {
+          const colorHex = COLOR_MAP[s.color] || COLOR_MAP.teal;
+          const diffClass = DIFFICULTY_STYLES[s.difficulty] || DIFFICULTY_STYLES.Standard;
+          const codeHtml = s.code
+            ? '<span class="px-2 py-0.5 rounded bg-surface-subtle text-text-secondary font-label text-label-md">' + escapeHtml(s.code) + '</span>'
+            : '';
+
+          return (
+            '<li class="flex items-center justify-between gap-3 p-3.5 rounded border border-border bg-surface hover:bg-background/60 transition-colors duration-state-change">' +
+              '<div class="flex items-center gap-3 min-w-0">' +
+                '<span class="w-1.5 self-stretch rounded-full shrink-0" style="background-color: ' + colorHex + ';" aria-hidden="true"></span>' +
+                '<div class="flex flex-col gap-1 min-w-0">' +
+                  '<div class="flex items-center gap-2 flex-wrap">' +
+                    '<span class="font-headline text-title-sm text-primary-navy truncate">' + escapeHtml(s.name) + '</span>' +
+                    codeHtml +
+                  '</div>' +
+                  '<div class="flex items-center gap-2 flex-wrap">' +
+                    '<span class="px-2 py-0.5 rounded-full font-label text-label-md ' + diffClass + '">' + escapeHtml(s.difficulty) + '</span>' +
+                    '<span class="font-body text-body-sm text-text-secondary tabular-nums">' + escapeHtml(s.hours) + ' hrs / week</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-1 shrink-0">' +
+                '<button type="button" data-action="edit" data-id="' + s.id + '" aria-label="Edit ' + escapeHtml(s.name) + '" class="p-2 rounded text-text-secondary hover:text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change">' +
+                  '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>' +
+                '</button>' +
+                '<button type="button" data-action="remove" data-id="' + s.id + '" aria-label="Remove ' + escapeHtml(s.name) + '" class="p-2 rounded text-text-secondary hover:text-error hover:bg-soft-red/50 transition-colors duration-state-change">' +
+                  '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>' +
+                '</button>' +
+              '</div>' +
+            '</li>'
+          );
+        }).join('');
+      }
+
+      function resetForm() {
+        editingId = null;
+        form.reset();
+        hoursInput.value = '6';
+        document.querySelector('input[name="difficulty"][value="Challenging"]').checked = true;
+        document.querySelector('input[name="subjectColor"][value="teal"]').checked = true;
+        updateDifficultyUI();
+        updateColorUI();
+        formHeading.textContent = 'Add a subject';
+        submitBtnLabel.textContent = 'Add Subject';
+        cancelEditBtn.classList.add('hidden');
+        errName.classList.add('hidden');
+        errHours.classList.add('hidden');
+      }
+
+      document.querySelectorAll('input[name="difficulty"]').forEach(function (el) {
+        el.addEventListener('change', updateDifficultyUI);
+      });
+
+      document.querySelectorAll('input[name="subjectColor"]').forEach(function (el) {
+        el.addEventListener('change', updateColorUI);
+      });
+
+      document.getElementById('hours-dec').addEventListener('click', function () {
+        const val = parseInt(hoursInput.value || '6', 10);
+        if (val > 1) hoursInput.value = String(val - 1);
+      });
+
+      document.getElementById('hours-inc').addEventListener('click', function () {
+        const val = parseInt(hoursInput.value || '6', 10);
+        if (val < 30) hoursInput.value = String(val + 1);
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        const code = codeInput.value.trim();
+        const hours = parseInt(hoursInput.value, 10);
+        const difficulty = document.querySelector('input[name="difficulty"]:checked').value;
+        const color = document.querySelector('input[name="subjectColor"]:checked').value;
+
+        let valid = true;
+        if (!name) {
+          errName.classList.remove('hidden');
+          valid = false;
+        } else {
+          errName.classList.add('hidden');
+        }
+
+        if (isNaN(hours) || hours < 1 || hours > 30) {
+          errHours.classList.remove('hidden');
+          valid = false;
+        } else {
+          errHours.classList.add('hidden');
+        }
+
+        if (!valid) return;
+
+        if (editingId) {
+          subjects = subjects.map(function (s) {
+            if (s.id === editingId) {
+              return { id: s.id, name: name, code: code, difficulty: difficulty, hours: hours, color: color, isDemo: false };
+            }
+            return s;
+          });
+        } else {
+          subjects.push({
+            id: 'subj-' + Date.now(),
+            name: name,
+            code: code,
+            difficulty: difficulty,
+            hours: hours,
+            color: color,
+            isDemo: false
+          });
+        }
+
+        resetForm();
+        renderSubjects();
+      });
+
+      cancelEditBtn.addEventListener('click', resetForm);
+
+      listEl.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        const action = btn.getAttribute('data-action');
+
+        if (action === 'remove') {
+          subjects = subjects.filter(function (s) { return s.id !== id; });
+          if (editingId === id) resetForm();
+          renderSubjects();
+        } else if (action === 'edit') {
+          const item = subjects.find(function (s) { return s.id === id; });
+          if (!item) return;
+          editingId = item.id;
+          nameInput.value = item.name;
+          codeInput.value = item.code || '';
+          hoursInput.value = String(item.hours);
+          const diffRadio = document.querySelector('input[name="difficulty"][value="' + item.difficulty + '"]');
+          if (diffRadio) diffRadio.checked = true;
+          const colorRadio = document.querySelector('input[name="subjectColor"][value="' + item.color + '"]');
+          if (colorRadio) colorRadio.checked = true;
+          updateDifficultyUI();
+          updateColorUI();
+          formHeading.textContent = 'Edit subject';
+          submitBtnLabel.textContent = 'Save Changes';
+          cancelEditBtn.classList.remove('hidden');
+          nameInput.focus();
+        }
+      });
+
+      toggleEmptyBtn.addEventListener('click', function () {
+        if (subjects.length > 0) {
+          subjects = [];
+          resetForm();
+        } else {
+          subjects = SAMPLE_SUBJECTS.map(function (item) { return Object.assign({}, item); });
+        }
+        renderSubjects();
+      });
+
+      document.getElementById('restore-samples-btn').addEventListener('click', function () {
+        subjects = SAMPLE_SUBJECTS.map(function (item) { return Object.assign({}, item); });
+        renderSubjects();
+      });
+
+      document.getElementById('back-btn').addEventListener('click', function () {
+        statusBanner.classList.remove('hidden');
+        statusText.textContent = 'Returning to Step 1: Academic Profile...';
+      });
+
+      document.getElementById('continue-btn').addEventListener('click', function () {
+        if (subjects.length === 0) {
+          continueError.classList.remove('hidden');
+          return;
+        }
+        continueError.classList.add('hidden');
+        statusBanner.classList.remove('hidden');
+        statusText.textContent = 'Subjects saved (' + subjects.length + ' courses). Proceeding to Step 3: Deadlines & Exams...';
+      });
+
+      updateDifficultyUI();
+      updateColorUI();
+      renderSubjects();
+    })();
+  </script>
+
+
+</body></html>

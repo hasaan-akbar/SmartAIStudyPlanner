@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Study Session — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Focus Timer</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Distraction-Free Study Session</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content: Calm, Centered, Distraction-Free Layout -->
+      <main class="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-8 lg:py-10 flex flex-col gap-6">
+
+        <!-- Top Back Link & State Switcher -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <a href="#calendar" class="inline-flex items-center gap-1.5 font-label text-label-md text-text-secondary hover:text-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Calendar</span>
+          </a>
+
+          <!-- Interactive State Preview Switcher -->
+          <div class="inline-flex p-1 rounded bg-surface-subtle border border-border self-start sm:self-auto" role="tablist" aria-label="Session state">
+            <button type="button" data-state="not-started" role="tab" aria-selected="false" class="state-tab h-8 px-2.5 rounded text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap">Not Started</button>
+            <button type="button" data-state="active" role="tab" aria-selected="true" class="state-tab h-8 px-2.5 rounded bg-surface text-primary-navy font-label text-label-md shadow-sm whitespace-nowrap">Active</button>
+            <button type="button" data-state="paused" role="tab" aria-selected="false" class="state-tab h-8 px-2.5 rounded text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap">Paused</button>
+            <button type="button" data-state="completed" role="tab" aria-selected="false" class="state-tab h-8 px-2.5 rounded text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap">Completed</button>
+          </div>
+        </div>
+
+        <!-- Primary Focus Session Card -->
+        <section class="bg-surface border border-border rounded-md p-6 sm:p-8 flex flex-col gap-6" aria-labelledby="session-task-heading">
+
+          <!-- Subject & Status Header -->
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-soft-teal text-primary-navy font-label text-label-md">
+                <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <span>CS 301 · Algorithms</span>
+              </span>
+
+              <span id="session-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-soft-teal text-primary-navy font-label text-label-md">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">play_circle</span>
+                <span>In Progress</span>
+              </span>
+            </div>
+
+            <h1 id="session-task-heading" class="font-headline text-headline-md sm:text-headline-lg text-primary-navy text-balance pt-1">
+              Problem Set 4: Graph Traversal Prep
+            </h1>
+            <p class="font-body text-body-sm text-text-secondary">
+              Related task: <span class="font-medium text-primary-navy">Problem Set 4: Graph Traversal</span> · Due Fri, Nov 27 at 23:59
+            </p>
+          </div>
+
+          <!-- Calm Timer Block (Prominent but balanced) -->
+          <div class="p-6 rounded-md bg-background border border-border flex flex-col items-center gap-4 text-center">
+            <span id="timer-caption" class="font-label text-label-md text-text-secondary">Time Remaining</span>
+            <div id="timer-display" class="font-display text-display-lg text-primary-navy tabular-nums tracking-tight">
+              65:42
+            </div>
+
+            <!-- Subtle Progress Bar -->
+            <div class="w-full max-w-md h-2 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="27" aria-valuemin="0" aria-valuemax="100" aria-label="Session progress">
+              <div id="timer-progress-bar" class="h-full bg-primary rounded-full transition-colors duration-state-change" style="width: 27%;"></div>
+            </div>
+
+            <!-- Scheduled vs Actual Elapsed Metadata -->
+            <div class="w-full max-w-md grid grid-cols-3 gap-3 pt-2 border-t border-border text-center">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Scheduled</span>
+                <span class="font-body text-body-sm font-medium text-primary-navy tabular-nums">14:00 – 15:30</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Planned</span>
+                <span class="font-body text-body-sm font-medium text-primary-navy tabular-nums">90 min</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Actual Elapsed</span>
+                <span id="elapsed-display" class="font-body text-body-sm font-medium text-primary-navy tabular-nums">24m 18s</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- State-Specific Controls -->
+          <div id="session-controls" class="flex flex-wrap items-center justify-center gap-3">
+            <!-- Not Started -->
+            <button id="btn-start" type="button" class="hidden h-10 px-5 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span>Start Session</span>
+            </button>
+
+            <!-- Active -->
+            <button id="btn-pause" type="button" class="h-10 px-5 rounded bg-primary-navy text-on-primary-navy hover:bg-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
+              <span>Pause</span>
+            </button>
+
+            <!-- Paused -->
+            <button id="btn-resume" type="button" class="hidden h-10 px-5 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span>Resume</span>
+            </button>
+
+            <!-- Complete (Active / Paused) -->
+            <button id="btn-complete" type="button" class="h-10 px-4 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+              <span>Complete</span>
+            </button>
+
+            <!-- Skip (Not Started / Active / Paused) -->
+            <button id="btn-skip" type="button" class="h-10 px-4 rounded text-text-secondary hover:text-error hover:bg-soft-red font-label text-label-lg inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">skip_next</span>
+              <span>Skip Session</span>
+            </button>
+
+            <!-- Completed State Summary Action -->
+            <a id="btn-back-done" href="#calendar" class="hidden h-10 px-5 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span>
+              <span>Return to Calendar</span>
+            </a>
+          </div>
+
+          <!-- Optional Session Notes / Reflection -->
+          <div class="flex flex-col gap-2 pt-2 border-t border-border">
+            <div class="flex items-center justify-between gap-2">
+              <label for="session-notes" class="font-label text-label-md text-primary-navy">Session notes &amp; reflection (optional)</label>
+              <span id="notes-saved-hint" class="font-label text-label-sm text-text-secondary">Autosaved locally</span>
+            </div>
+            <textarea id="session-notes" rows="3" placeholder="Jot down key takeaways, blockers, or where to pick up next..." class="w-full px-3.5 py-2.5 rounded border border-border bg-surface font-body text-body-sm text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">Completed BFS queue trace for unweighted shortest path. Next: handle disconnected components in Problem 3.</textarea>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Skipping or Ending Active Session -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-surface border border-border rounded-md max-w-md w-full p-6 flex flex-col gap-4 shadow-lg">
+      <h2 id="modal-title" class="font-headline text-title-md text-primary-navy">Skip active study session?</h2>
+      <p id="modal-desc" class="font-body text-body-sm text-text-secondary text-pretty">
+        You have already logged 24m 18s on this session. Skipping will mark it as skipped and return this task to your backlog.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="modal-cancel-btn" type="button" class="h-9 px-3.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md">Keep Studying</button>
+        <button id="modal-confirm-btn" type="button" class="h-9 px-3.5 rounded bg-error text-on-error hover:bg-primary-navy font-label text-label-md">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('workspace-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      var currentState = 'active';
+      var pendingAction = null;
+
+      var statusBadge = document.getElementById('session-status-badge');
+      var timerCaption = document.getElementById('timer-caption');
+      var timerDisplay = document.getElementById('timer-display');
+      var elapsedDisplay = document.getElementById('elapsed-display');
+      var progressBar = document.getElementById('timer-progress-bar');
+
+      var btnStart = document.getElementById('btn-start');
+      var btnPause = document.getElementById('btn-pause');
+      var btnResume = document.getElementById('btn-resume');
+      var btnComplete = document.getElementById('btn-complete');
+      var btnSkip = document.getElementById('btn-skip');
+      var btnBackDone = document.getElementById('btn-back-done');
+
+      var modal = document.getElementById('confirm-modal');
+      var modalTitle = document.getElementById('modal-title');
+      var modalDesc = document.getElementById('modal-desc');
+      var modalConfirm = document.getElementById('modal-confirm-btn');
+      var modalCancel = document.getElementById('modal-cancel-btn');
+
+      function setSessionState(state) {
+        currentState = state;
+        document.querySelectorAll('.state-tab').forEach(function (tab) {
+          var isSel = tab.getAttribute('data-state') === state;
+          tab.setAttribute('aria-selected', String(isSel));
+          tab.className = isSel
+            ? 'state-tab h-8 px-2.5 rounded bg-surface text-primary-navy font-label text-label-md shadow-sm whitespace-nowrap'
+            : 'state-tab h-8 px-2.5 rounded text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap';
+        });
+
+        [btnStart, btnPause, btnResume, btnComplete, btnSkip, btnBackDone].forEach(function (b) {
+          b.classList.add('hidden');
+        });
+
+        if (state === 'not-started') {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-md';
+          statusBadge.innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span><span>Not Started</span>';
+          timerCaption.textContent = 'Planned Duration';
+          timerDisplay.textContent = '90:00';
+          elapsedDisplay.textContent = '0m 00s';
+          progressBar.style.width = '0%';
+          btnStart.classList.remove('hidden');
+          btnSkip.classList.remove('hidden');
+        } else if (state === 'active') {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-soft-teal text-primary-navy font-label text-label-md';
+          statusBadge.innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">play_circle</span><span>In Progress</span>';
+          timerCaption.textContent = 'Time Remaining';
+          timerDisplay.textContent = '65:42';
+          elapsedDisplay.textContent = '24m 18s';
+          progressBar.style.width = '27%';
+          btnPause.classList.remove('hidden');
+          btnComplete.classList.remove('hidden');
+          btnSkip.classList.remove('hidden');
+        } else if (state === 'paused') {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-md';
+          statusBadge.innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">pause_circle</span><span>Paused</span>';
+          timerCaption.textContent = 'Paused · Time Remaining';
+          timerDisplay.textContent = '65:42';
+          elapsedDisplay.textContent = '24m 18s';
+          progressBar.style.width = '27%';
+          btnResume.classList.remove('hidden');
+          btnComplete.classList.remove('hidden');
+          btnSkip.classList.remove('hidden');
+        } else if (state === 'completed') {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-soft-green text-on-soft-green font-label text-label-md';
+          statusBadge.innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span><span>Completed</span>';
+          timerCaption.textContent = 'Session Complete';
+          timerDisplay.textContent = '00:00';
+          elapsedDisplay.textContent = '90m 00s';
+          progressBar.style.width = '100%';
+          btnBackDone.classList.remove('hidden');
+        }
+      }
+
+      document.querySelectorAll('.state-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setSessionState(tab.getAttribute('data-state'));
+        });
+      });
+
+      btnStart.addEventListener('click', function () { setSessionState('active'); });
+      btnPause.addEventListener('click', function () { setSessionState('paused'); });
+      btnResume.addEventListener('click', function () { setSessionState('active'); });
+
+      function openConfirm(actionType) {
+        pendingAction = actionType;
+        if (actionType === 'skip') {
+          modalTitle.textContent = 'Skip study session?';
+          modalDesc.textContent = 'Skipping will mark this block as skipped and return any remaining work to your task backlog.';
+          modalConfirm.textContent = 'Skip Session';
+          modalConfirm.className = 'h-9 px-3.5 rounded bg-error text-on-error hover:bg-primary-navy font-label text-label-md';
+        } else {
+          modalTitle.textContent = 'Complete session early?';
+          modalDesc.textContent = 'You have logged 24m 18s so far. Completing now will record your actual elapsed time and save your notes.';
+          modalConfirm.textContent = 'Complete Session';
+          modalConfirm.className = 'h-9 px-3.5 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md';
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      btnSkip.addEventListener('click', function () { openConfirm('skip'); });
+      btnComplete.addEventListener('click', function () {
+        if (currentState === 'active' || currentState === 'paused') {
+          openConfirm('complete');
+        } else {
+          setSessionState('completed');
+        }
+      });
+
+      modalCancel.addEventListener('click', function () {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      modalConfirm.addEventListener('click', function () {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (pendingAction === 'complete') {
+          setSessionState('completed');
+          elapsedDisplay.textContent = '24m 18s';
+        } else {
+          setSessionState('not-started');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

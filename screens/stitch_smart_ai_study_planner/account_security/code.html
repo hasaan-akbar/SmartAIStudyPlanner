@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Security — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Settings</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Account Security</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Page Heading & Settings Tabs -->
+        <section class="flex flex-col gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-primary-navy">Account Security</h1>
+            <p class="font-body text-body-md text-text-secondary">
+              Update your account password and review your current sign-in session.
+            </p>
+          </div>
+
+          <!-- Settings Sub-Navigation -->
+          <nav aria-label="Settings sections" class="flex items-center gap-1 border-b border-border overflow-x-auto">
+            <a href="#profile" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Profile</a>
+            <a href="#academic" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Academic Preferences</a>
+            <a href="#schedule" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Schedule Preferences</a>
+            <a href="#notifications" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Notifications</a>
+            <a href="#security" aria-current="page" class="px-3.5 py-2.5 border-b-2 border-primary font-label text-label-md text-primary-navy whitespace-nowrap">Security</a>
+            <a href="#subscription" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Subscription</a>
+          </nav>
+        </section>
+
+        <!-- Feedback Banners -->
+        <div id="sec-success-banner" class="hidden p-4 rounded bg-soft-green text-on-soft-green flex items-center gap-3" role="status">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-sm font-medium">Your password has been updated. Use your new password the next time you sign in.</span>
+        </div>
+
+        <div id="sec-error-banner" class="hidden p-4 rounded bg-soft-red text-on-soft-red flex items-center gap-3" role="alert">
+          <span class="material-symbols-outlined text-[20px] text-error shrink-0" aria-hidden="true">error</span>
+          <span id="sec-error-text" class="font-body text-body-sm font-medium">Please resolve the highlighted password errors below before saving.</span>
+        </div>
+
+        <!-- Change Password Section -->
+        <form id="change-password-form" class="bg-surface border border-border rounded-md p-6 flex flex-col gap-5" novalidate>
+          <div class="flex flex-col gap-0.5 pb-3 border-b border-border">
+            <h2 class="font-headline text-title-md text-primary-navy">Change password</h2>
+            <p class="font-body text-body-sm text-text-secondary">
+              Choose a strong, unique password you do not use on any other site.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <!-- Password Inputs (7 cols) -->
+            <div class="md:col-span-7 flex flex-col gap-4">
+              <!-- Current Password -->
+              <div class="flex flex-col gap-1.5">
+                <label for="current-password" class="font-label text-label-md text-primary-navy">Current password</label>
+                <div class="relative flex items-center">
+                  <input id="current-password" type="password" autocomplete="current-password" placeholder="Enter your current password" class="w-full h-10 pl-3 pr-10 rounded border border-border bg-surface font-body text-body-md text-primary-navy placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+                  <button type="button" data-target="current-password" aria-label="Show current password" class="toggle-vis absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:text-primary-navy">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <span id="err-current-pw" class="hidden font-body text-body-sm text-error" role="alert">Current password is required.</span>
+              </div>
+
+              <!-- New Password -->
+              <div class="flex flex-col gap-1.5">
+                <label for="new-password" class="font-label text-label-md text-primary-navy">New password</label>
+                <div class="relative flex items-center">
+                  <input id="new-password" type="password" autocomplete="new-password" placeholder="Create a new password" class="w-full h-10 pl-3 pr-10 rounded border border-border bg-surface font-body text-body-md text-primary-navy placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+                  <button type="button" data-target="new-password" aria-label="Show new password" class="toggle-vis absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:text-primary-navy">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <span id="err-new-pw" class="hidden font-body text-body-sm text-error" role="alert">New password does not meet all requirements.</span>
+              </div>
+
+              <!-- Confirm New Password -->
+              <div class="flex flex-col gap-1.5">
+                <label for="confirm-password" class="font-label text-label-md text-primary-navy">Confirm new password</label>
+                <div class="relative flex items-center">
+                  <input id="confirm-password" type="password" autocomplete="new-password" placeholder="Re-enter your new password" class="w-full h-10 pl-3 pr-10 rounded border border-border bg-surface font-body text-body-md text-primary-navy placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+                  <button type="button" data-target="confirm-password" aria-label="Show confirm new password" class="toggle-vis absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:text-primary-navy">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <span id="err-confirm-pw" class="hidden font-body text-body-sm text-error" role="alert">Passwords do not match.</span>
+              </div>
+            </div>
+
+            <!-- Password Requirements Box (5 cols) -->
+            <div class="md:col-span-5 p-4 rounded bg-background border border-border flex flex-col gap-3">
+              <h3 class="font-label text-label-md text-primary-navy">Password requirements</h3>
+              <ul class="flex flex-col gap-2 font-body text-body-sm text-text-secondary">
+                <li id="req-len" class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px] text-text-secondary shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                  <span>At least 12 characters</span>
+                </li>
+                <li id="req-case" class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px] text-text-secondary shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                  <span>Uppercase and lowercase letters</span>
+                </li>
+                <li id="req-num" class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px] text-text-secondary shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                  <span>At least one number (0–9)</span>
+                </li>
+                <li id="req-sym" class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px] text-text-secondary shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                  <span>At least one symbol (!@#$%^&amp;*)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-border flex items-center justify-end gap-3">
+            <button type="submit" class="h-10 px-5 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-lg transition-colors duration-state-change">
+              Save Password
+            </button>
+          </div>
+        </form>
+
+        <!-- Session & Security Information (Supported details only, no tokens/secrets) -->
+        <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4" aria-labelledby="session-info-heading">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-border">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">verified_user</span>
+              <h2 id="session-info-heading" class="font-headline text-title-md text-primary-navy">Session &amp; security overview</h2>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm">Protected</span>
+          </div>
+
+          <div class="p-4 rounded bg-background border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">laptop_mac</span>
+              <div class="flex flex-col gap-0.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-label text-label-lg text-primary-navy">Current Web Session</span>
+                  <span class="px-2 py-0.5 rounded bg-soft-teal text-primary-navy font-label text-label-sm">Active now</span>
+                </div>
+                <span class="font-body text-body-sm text-text-secondary">
+                  Chrome on macOS · Seattle, WA · Signed in Nov 24, 2026
+                </span>
+              </div>
+            </div>
+            <span class="font-label text-label-md text-text-secondary shrink-0">Verified Email Auth</span>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('workspace-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Visibility toggles
+      document.querySelectorAll('.toggle-vis').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-target');
+          var input = document.getElementById(targetId);
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var isPw = input.type === 'password';
+          input.type = isPw ? 'text' : 'password';
+          icon.textContent = isPw ? 'visibility_off' : 'visibility';
+          btn.setAttribute('aria-label', (isPw ? 'Hide ' : 'Show ') + targetId.replace('-', ' '));
+        });
+      });
+
+      var curPw = document.getElementById('current-password');
+      var newPw = document.getElementById('new-password');
+      var confPw = document.getElementById('confirm-password');
+
+      function updateReq(elId, passed) {
+        var el = document.getElementById(elId);
+        var icon = el.querySelector('.material-symbols-outlined');
+        icon.textContent = passed ? 'check_circle' : 'radio_button_unchecked';
+        icon.className = passed
+          ? 'material-symbols-outlined text-[16px] text-success shrink-0'
+          : 'material-symbols-outlined text-[16px] text-text-secondary shrink-0';
+      }
+
+      function checkRules(val) {
+        var rLen = val.length >= 12;
+        var rCase = /[a-z]/.test(val) && /[A-Z]/.test(val);
+        var rNum = /[0-9]/.test(val);
+        var rSym = /[^A-Za-z0-9]/.test(val);
+        updateReq('req-len', rLen);
+        updateReq('req-case', rCase);
+        updateReq('req-num', rNum);
+        updateReq('req-sym', rSym);
+        return rLen && rCase && rNum && rSym;
+      }
+
+      newPw.addEventListener('input', function () { checkRules(newPw.value); });
+
+      document.getElementById('change-password-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ok = true;
+        var errCur = document.getElementById('err-current-pw');
+        var errNew = document.getElementById('err-new-pw');
+        var errConf = document.getElementById('err-confirm-pw');
+        var successBanner = document.getElementById('sec-success-banner');
+        var errorBanner = document.getElementById('sec-error-banner');
+
+        successBanner.classList.add('hidden');
+        errorBanner.classList.add('hidden');
+
+        if (!curPw.value.trim()) { errCur.classList.remove('hidden'); ok = false; } else { errCur.classList.add('hidden'); }
+        if (!checkRules(newPw.value)) { errNew.classList.remove('hidden'); ok = false; } else { errNew.classList.add('hidden'); }
+        if (!confPw.value || confPw.value !== newPw.value) { errConf.classList.remove('hidden'); ok = false; } else { errConf.classList.add('hidden'); }
+
+        if (!ok) {
+          errorBanner.classList.remove('hidden');
+          return;
+        }
+
+        curPw.value = '';
+        newPw.value = '';
+        confPw.value = '';
+        checkRules('');
+        successBanner.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

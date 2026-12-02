@@ -1,0 +1,615 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Overview — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Settings</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Subscription Overview</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Page Heading & Settings Sub-Nav -->
+        <section class="flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-headline-lg text-primary-navy">Subscription Overview</h1>
+              <p class="font-body text-body-md text-text-secondary">
+                View your active plan, billing dates, entitlements, and available subscription actions.
+              </p>
+            </div>
+            <a href="#billing-history" class="h-9 px-3.5 inline-flex items-center justify-center gap-2 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md self-start sm:self-center shrink-0 focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+              <span>Billing History</span>
+            </a>
+          </div>
+
+          <nav aria-label="Settings sections" class="flex items-center gap-1 border-b border-border overflow-x-auto">
+            <a href="#profile" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Profile</a>
+            <a href="#academic" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Academic Preferences</a>
+            <a href="#schedule" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Schedule Preferences</a>
+            <a href="#notifications" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Notifications</a>
+            <a href="#security" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Security</a>
+            <a href="#connected" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Connected Services</a>
+            <a href="#data-privacy" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Data &amp; Privacy</a>
+            <a href="#plan-billing" aria-current="page" class="px-3.5 py-2.5 border-b-2 border-primary font-label text-label-md text-primary-navy whitespace-nowrap">Plan &amp; Billing</a>
+          </nav>
+        </section>
+
+        <!-- State Preview Switcher (All 7 States) -->
+        <section class="bg-surface border border-border rounded-md p-4 flex flex-col gap-2.5" aria-label="Subscription state preview">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Preview subscription state</span>
+            <span class="font-body text-body-sm text-text-secondary">Interactive state inspector</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Subscription statuses">
+            <button type="button" data-sub-state="FREE" class="sub-state-btn h-8 px-3 rounded bg-surface-subtle text-primary-navy font-label text-label-sm transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">FREE</button>
+            <button type="button" data-sub-state="PENDING" class="sub-state-btn h-8 px-3 rounded bg-surface-subtle text-primary-navy font-label text-label-sm transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">PENDING</button>
+            <button type="button" data-sub-state="ACTIVE" class="sub-state-btn h-8 px-3 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">ACTIVE</button>
+            <button type="button" data-sub-state="PAST_DUE" class="sub-state-btn h-8 px-3 rounded bg-surface-subtle text-primary-navy font-label text-label-sm transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">PAST_DUE</button>
+            <button type="button" data-sub-state="CANCELLED" class="sub-state-btn h-8 px-3 rounded bg-surface-subtle text-primary-navy font-label text-label-sm transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">CANCELLED</button>
+            <button type="button" data-sub-state="EXPIRED" class="sub-state-btn h-8 px-3 rounded bg-surface-subtle text-primary-navy font-label text-label-sm transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">EXPIRED</button>
+            <button type="button" data-sub-state="SUSPENDED" class="sub-state-btn h-8 px-3 rounded bg-surface-subtle text-primary-navy font-label text-label-sm transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">SUSPENDED</button>
+          </div>
+        </section>
+
+        <!-- Primary Subscription Status Card -->
+        <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-labelledby="sub-card-heading">
+          <div class="px-6 py-4 border-b border-border flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Current Plan</span>
+              <h2 id="sub-card-heading" class="font-headline text-headline-md text-primary-navy">Premium — Expanded AI &amp; Analytics</h2>
+            </div>
+            <span id="sub-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm">
+              <span id="sub-status-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+              <span id="sub-status-label">ACTIVE</span>
+            </span>
+          </div>
+
+          <div class="p-6 flex flex-col gap-5">
+            <!-- State Meaning Explanation Banner -->
+            <div id="sub-meaning-banner" class="p-4 rounded bg-soft-green/40 border border-success/25 flex items-start gap-3">
+              <span id="sub-meaning-icon" class="material-symbols-outlined text-[20px] text-on-soft-green shrink-0 mt-0.5" aria-hidden="true">verified</span>
+              <div class="flex flex-col gap-0.5">
+                <span id="sub-meaning-title" class="font-label text-label-md text-primary-navy">Subscription verified and active</span>
+                <p id="sub-meaning-desc" class="font-body text-body-sm text-text-secondary">
+                  Your Premium subscription is active and verified server-side. All expanded AI planning, extended history, and analytics features are available.
+                </p>
+              </div>
+            </div>
+
+            <!-- Subscription Dates & Cancellation Metadata -->
+            <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded bg-background border border-border">
+              <div class="flex flex-col gap-0.5">
+                <dt class="font-label text-label-sm text-text-secondary uppercase">Start Date</dt>
+                <dd id="sub-start-date" class="font-body text-body-sm font-medium text-primary-navy tabular-nums">Oct 01, 2026</dd>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <dt id="sub-renewal-label" class="font-label text-label-sm text-text-secondary uppercase">Renewal / Expiry Date</dt>
+                <dd id="sub-renewal-date" class="font-body text-body-sm font-medium text-primary-navy tabular-nums">Nov 01, 2026</dd>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <dt class="font-label text-label-sm text-text-secondary uppercase">Cancellation Status</dt>
+                <dd id="sub-cancel-status" class="font-body text-body-sm font-medium text-primary-navy">Not cancelled (auto-renew)</dd>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <dt class="font-label text-label-sm text-text-secondary uppercase">Billing Interval</dt>
+                <dd id="sub-interval" class="font-body text-body-sm font-medium text-primary-navy">[Billing Interval Placeholder]</dd>
+              </div>
+            </dl>
+
+            <!-- Current Entitlement Summary -->
+            <div class="flex flex-col gap-3">
+              <h3 class="font-headline text-title-sm text-primary-navy">Current entitlement summary</h3>
+              <div id="entitlement-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded bg-background border border-border flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">auto_awesome</span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-md text-primary-navy">AI Study Planning</span>
+                    <span id="ent-ai" class="font-body text-body-sm text-text-secondary">Expanded AI plan generations &amp; priority rebalancing</span>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded bg-background border border-border flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">menu_book</span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-md text-primary-navy">Subjects &amp; Tasks Quota</span>
+                    <span id="ent-quota" class="font-body text-body-sm text-text-secondary">Expanded Premium subject &amp; task capacity</span>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded bg-background border border-border flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">history</span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-md text-primary-navy">Plan &amp; Session History</span>
+                    <span id="ent-history" class="font-body text-body-sm text-text-secondary">Extended full-term &amp; multi-semester archive</span>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded bg-background border border-border flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">analytics</span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-md text-primary-navy">Analytics &amp; Exports</span>
+                    <span id="ent-analytics" class="font-body text-body-sm text-text-secondary">Subject breakdown, planned vs. actual &amp; PDF/CSV exports</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Available Plan Actions & Billing History Shortcut -->
+            <div class="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
+              <a href="#billing-history" class="font-label text-label-md text-primary hover:text-primary-navy inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">receipt_long</span>
+                <span>View Billing History &amp; Invoices</span>
+              </a>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <a id="sub-secondary-action" href="#compare" class="h-10 px-4 inline-flex items-center justify-center rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">
+                  Compare Plans
+                </a>
+                <button id="sub-primary-action" type="button" class="h-10 px-4 inline-flex items-center justify-center rounded border border-error/40 bg-surface text-error hover:bg-soft-red font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-error">
+                  Cancel Subscription
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- All Supported Subscription States Reference -->
+        <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4" aria-labelledby="states-ref-heading">
+          <div class="flex flex-col gap-0.5 pb-3 border-b border-border">
+            <h2 id="states-ref-heading" class="font-headline text-title-md text-primary-navy">Subscription status reference</h2>
+            <p class="font-body text-body-sm text-text-secondary">
+              How each subscription status affects your study workspace access.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-sm">
+            <div class="p-3 rounded bg-background border border-border flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm shrink-0">FREE</span>
+              <span class="text-text-secondary">Core Academic Workspace active at no cost with standard quotas.</span>
+            </div>
+            <div class="p-3 rounded bg-background border border-border flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm shrink-0">PENDING</span>
+              <span class="text-text-secondary">Checkout submitted; awaiting server-side payment verification before Premium activates.</span>
+            </div>
+            <div class="p-3 rounded bg-background border border-border flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm shrink-0">ACTIVE</span>
+              <span class="text-text-secondary">Payment verified; full Premium entitlements active through the current period.</span>
+            </div>
+            <div class="p-3 rounded bg-background border border-border flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm shrink-0">PAST_DUE</span>
+              <span class="text-text-secondary">Renewal payment could not be collected; update payment method to avoid expiration.</span>
+            </div>
+            <div class="p-3 rounded bg-background border border-border flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm shrink-0">CANCELLED</span>
+              <span class="text-text-secondary">Auto-renewal stopped; Premium access continues until the paid period ends.</span>
+            </div>
+            <div class="p-3 rounded bg-background border border-border flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-text-secondary font-label text-label-sm shrink-0">EXPIRED</span>
+              <span class="text-text-secondary">Paid term ended; workspace reverted to Free with existing study data preserved.</span>
+            </div>
+            <div class="p-3 rounded bg-background border border-border flex items-start gap-2.5 md:col-span-2">
+              <span class="px-2 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-sm shrink-0">SUSPENDED</span>
+              <span class="text-text-secondary">Premium access paused due to unresolved billing or compliance review; contact support to resolve.</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('workspace-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const states = {
+        FREE: {
+          plan: 'Free — Core Academic Workspace',
+          badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm',
+          icon: 'check_circle',
+          bannerClass: 'p-4 rounded bg-surface-subtle border border-border flex items-start gap-3',
+          bannerIconClass: 'material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5',
+          bannerIcon: 'info',
+          title: 'Free plan active',
+          desc: 'You are using the Core Academic Workspace at no subscription cost. Upgrade anytime to expand quotas, AI planning frequency, and analytics.',
+          start: 'Sep 14, 2026',
+          renewalLabel: 'Renewal / Expiry Date',
+          renewal: 'No expiration',
+          cancel: 'Not applicable',
+          interval: 'None',
+          entAi: 'Standard AI plan generation quota',
+          entQuota: 'Standard active subjects & tasks quota',
+          entHistory: 'Recent plan & session history window',
+          entAnalytics: 'Essential weekly hours & task summary',
+          secText: 'Compare Free vs. Premium',
+          priText: 'Upgrade to Premium',
+          priClass: 'h-10 px-4 inline-flex items-center justify-center rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary'
+        },
+        PENDING: {
+          plan: 'Premium — Expanded AI & Analytics',
+          badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm',
+          icon: 'hourglass_top',
+          bannerClass: 'p-4 rounded bg-soft-amber/40 border border-warning/30 flex items-start gap-3',
+          bannerIconClass: 'material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5',
+          bannerIcon: 'hourglass_top',
+          title: 'Awaiting server-side payment verification',
+          desc: 'Your checkout submission is being verified with our payment provider. Your workspace remains on Free entitlements until verification completes.',
+          start: 'Pending activation',
+          renewalLabel: 'Renewal / Expiry Date',
+          renewal: 'Set upon verification',
+          cancel: 'Not applicable',
+          interval: '[Billing Interval Placeholder]',
+          entAi: 'Standard AI plan generation quota (until verified)',
+          entQuota: 'Standard active subjects & tasks quota',
+          entHistory: 'Recent plan & session history window',
+          entAnalytics: 'Essential weekly hours & task summary',
+          secText: 'Return to Workspace',
+          priText: 'Check Verification Status',
+          priClass: 'h-10 px-4 inline-flex items-center justify-center rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary'
+        },
+        ACTIVE: {
+          plan: 'Premium — Expanded AI & Analytics',
+          badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm',
+          icon: 'check_circle',
+          bannerClass: 'p-4 rounded bg-soft-green/40 border border-success/25 flex items-start gap-3',
+          bannerIconClass: 'material-symbols-outlined text-[20px] text-on-soft-green shrink-0 mt-0.5',
+          bannerIcon: 'verified',
+          title: 'Subscription verified and active',
+          desc: 'Your Premium subscription is active and verified server-side. All expanded AI planning, extended history, and analytics features are available.',
+          start: 'Oct 01, 2026',
+          renewalLabel: 'Next Renewal Date',
+          renewal: 'Nov 01, 2026',
+          cancel: 'Not cancelled (auto-renew)',
+          interval: '[Billing Interval Placeholder]',
+          entAi: 'Expanded AI plan generations & priority rebalancing',
+          entQuota: 'Expanded Premium subject & task capacity',
+          entHistory: 'Extended full-term & multi-semester archive',
+          entAnalytics: 'Subject breakdown, planned vs. actual & PDF/CSV exports',
+          secText: 'Compare Plans',
+          priText: 'Cancel Subscription',
+          priClass: 'h-10 px-4 inline-flex items-center justify-center rounded border border-error/40 bg-surface text-error hover:bg-soft-red font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-error'
+        },
+        PAST_DUE: {
+          plan: 'Premium — Expanded AI & Analytics',
+          badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm',
+          icon: 'warning',
+          bannerClass: 'p-4 rounded bg-soft-amber/40 border border-warning/30 flex items-start gap-3',
+          bannerIconClass: 'material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5',
+          bannerIcon: 'warning',
+          title: 'Renewal payment past due',
+          desc: 'We could not collect your latest renewal payment. Update your payment method with our hosted provider to prevent your subscription from expiring.',
+          start: 'Oct 01, 2026',
+          renewalLabel: 'Grace Period Ends',
+          renewal: 'Nov 08, 2026',
+          cancel: 'Not cancelled (renewal failed)',
+          interval: '[Billing Interval Placeholder]',
+          entAi: 'Expanded AI planning (grace period)',
+          entQuota: 'Expanded Premium subject & task capacity',
+          entHistory: 'Extended full-term & multi-semester archive',
+          entAnalytics: 'Subject breakdown, planned vs. actual & PDF/CSV exports',
+          secText: 'Cancel Subscription',
+          priText: 'Update Payment Method',
+          priClass: 'h-10 px-4 inline-flex items-center justify-center rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary'
+        },
+        CANCELLED: {
+          plan: 'Premium — Expanded AI & Analytics',
+          badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm',
+          icon: 'event_busy',
+          bannerClass: 'p-4 rounded bg-surface-subtle border border-border flex items-start gap-3',
+          bannerIconClass: 'material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5',
+          bannerIcon: 'info',
+          title: 'Cancellation scheduled — access continues until period end',
+          desc: 'Auto-renewal is turned off. You keep full Premium access through your expiry date, after which your account returns to Free with all study data intact.',
+          start: 'Oct 01, 2026',
+          renewalLabel: 'Access Expires On',
+          renewal: 'Nov 01, 2026',
+          cancel: 'Cancelled on Oct 18, 2026',
+          interval: '[Billing Interval Placeholder]',
+          entAi: 'Expanded AI planning (active until Nov 01, 2026)',
+          entQuota: 'Expanded Premium subject & task capacity',
+          entHistory: 'Extended full-term & multi-semester archive',
+          entAnalytics: 'Subject breakdown, planned vs. actual & PDF/CSV exports',
+          secText: 'Compare Plans',
+          priText: 'Resume Subscription',
+          priClass: 'h-10 px-4 inline-flex items-center justify-center rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary'
+        },
+        EXPIRED: {
+          plan: 'Free — Core Academic Workspace (Former Premium)',
+          badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-subtle text-text-secondary font-label text-label-sm',
+          icon: 'schedule',
+          bannerClass: 'p-4 rounded bg-surface-subtle border border-border flex items-start gap-3',
+          bannerIconClass: 'material-symbols-outlined text-[20px] text-text-secondary shrink-0 mt-0.5',
+          bannerIcon: 'schedule',
+          title: 'Premium term expired',
+          desc: 'Your previous Premium period has ended and your account has reverted to the Free plan. Your subjects, tasks, and past study logs remain preserved.',
+          start: 'Oct 01, 2026',
+          renewalLabel: 'Expired On',
+          renewal: 'Nov 01, 2026',
+          cancel: 'Ended',
+          interval: 'None (reverted to Free)',
+          entAi: 'Standard AI plan generation quota',
+          entQuota: 'Standard active subjects & tasks quota',
+          entHistory: 'Recent plan & session history window',
+          entAnalytics: 'Essential weekly hours & task summary',
+          secText: 'Compare Plans',
+          priText: 'Renew Premium',
+          priClass: 'h-10 px-4 inline-flex items-center justify-center rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary'
+        },
+        SUSPENDED: {
+          plan: 'Premium — Suspended',
+          badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-red text-on-soft-red font-label text-label-sm',
+          icon: 'block',
+          bannerClass: 'p-4 rounded bg-soft-red/40 border border-error/30 flex items-start gap-3',
+          bannerIconClass: 'material-symbols-outlined text-[20px] text-error shrink-0 mt-0.5',
+          bannerIcon: 'block',
+          title: 'Subscription suspended',
+          desc: 'Premium entitlements are temporarily paused due to an unresolved billing dispute or compliance check. Core Free access remains available while resolved.',
+          start: 'Oct 01, 2026',
+          renewalLabel: 'Status Effective',
+          renewal: 'Nov 03, 2026',
+          cancel: 'Paused / Under review',
+          interval: '[Billing Interval Placeholder]',
+          entAi: 'Paused (Core Free workspace active)',
+          entQuota: 'Standard active subjects & tasks quota',
+          entHistory: 'Recent plan & session history window',
+          entAnalytics: 'Essential weekly hours & task summary',
+          secText: 'Return to Workspace',
+          priText: 'Contact Support',
+          priClass: 'h-10 px-4 inline-flex items-center justify-center rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary'
+        }
+      };
+
+      const btns = document.querySelectorAll('.sub-state-btn');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-sub-state');
+          const s = states[key];
+          if (!s) return;
+
+          btns.forEach(function (b) {
+            b.className = (b === btn)
+              ? 'sub-state-btn h-8 px-3 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary'
+              : 'sub-state-btn h-8 px-3 rounded bg-surface-subtle text-primary-navy font-label text-label-sm transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary';
+          });
+
+          document.getElementById('sub-card-heading').textContent = s.plan;
+          document.getElementById('sub-status-badge').className = s.badgeClass;
+          document.getElementById('sub-status-icon').textContent = s.icon;
+          document.getElementById('sub-status-label').textContent = key;
+          document.getElementById('sub-meaning-banner').className = s.bannerClass;
+          document.getElementById('sub-meaning-icon').className = s.bannerIconClass;
+          document.getElementById('sub-meaning-icon').textContent = s.bannerIcon;
+          document.getElementById('sub-meaning-title').textContent = s.title;
+          document.getElementById('sub-meaning-desc').textContent = s.desc;
+          document.getElementById('sub-start-date').textContent = s.start;
+          document.getElementById('sub-renewal-label').textContent = s.renewalLabel;
+          document.getElementById('sub-renewal-date').textContent = s.renewal;
+          document.getElementById('sub-cancel-status').textContent = s.cancel;
+          document.getElementById('sub-interval').textContent = s.interval;
+          document.getElementById('ent-ai').textContent = s.entAi;
+          document.getElementById('ent-quota').textContent = s.entQuota;
+          document.getElementById('ent-history').textContent = s.entHistory;
+          document.getElementById('ent-analytics').textContent = s.entAnalytics;
+          document.getElementById('sub-secondary-action').textContent = s.secText;
+          const pri = document.getElementById('sub-primary-action');
+          pri.textContent = s.priText;
+          pri.className = s.priClass;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

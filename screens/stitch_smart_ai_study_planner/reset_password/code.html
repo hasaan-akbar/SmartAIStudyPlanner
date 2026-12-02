@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reset Password — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col items-center justify-center px-4 py-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-md flex flex-col gap-6">
+      <!-- Brand Logo -->
+      <div class="flex justify-center">
+        <a href="#home" class="flex items-center gap-2.5 text-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-navy text-on-primary-navy shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Smart AI Study Planner</span>
+        </a>
+      </div>
+
+      <!-- Interactive State Switcher (for inspecting all 4 link/reset states) -->
+      <div role="tablist" aria-label="Reset link states" class="bg-surface border border-border rounded-md p-1 grid grid-cols-4 gap-1">
+        <button type="button" role="tab" aria-selected="true" data-state="valid" class="state-tab px-2 py-1.5 rounded bg-primary-navy text-on-primary-navy font-label text-label-md transition-colors duration-state-change">Valid link</button>
+        <button type="button" role="tab" aria-selected="false" data-state="expired" class="state-tab px-2 py-1.5 rounded text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Expired</button>
+        <button type="button" role="tab" aria-selected="false" data-state="invalid" class="state-tab px-2 py-1.5 rounded text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Invalid</button>
+        <button type="button" role="tab" aria-selected="false" data-state="success" class="state-tab px-2 py-1.5 rounded text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Success</button>
+      </div>
+
+      <!-- Main Recovery Card -->
+      <main class="bg-surface border border-border rounded-md p-6 sm:p-8 flex flex-col gap-6">
+        <!-- STATE 1: VALID RESET LINK (Form) -->
+        <section id="panel-valid" role="tabpanel" class="state-panel flex flex-col gap-5">
+          <header class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-md text-primary-navy">Set New Password</h1>
+            <p class="font-body text-body-md text-text-secondary text-pretty">
+              Choose a strong password for your Smart AI Study Planner account.
+            </p>
+          </header>
+
+          <form id="reset-pw-form" novalidate class="flex flex-col gap-4">
+            <!-- New Password -->
+            <div class="flex flex-col gap-1.5">
+              <label for="new-password" class="font-label text-label-md text-on-surface">
+                New password <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <div class="relative">
+                <input id="new-password" type="password" autocomplete="new-password" required aria-required="true" placeholder="Enter new password" class="w-full pl-3 pr-10 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+                <button type="button" id="toggle-new-pw" aria-label="Show new password" aria-pressed="false" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-secondary hover:text-on-surface p-1 rounded">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+
+              <!-- Password Strength Indicator -->
+              <div class="flex flex-col gap-1 pt-0.5">
+                <div class="grid grid-cols-4 gap-1.5" aria-hidden="true">
+                  <div id="pw-bar-1" class="h-1 rounded-full bg-surface-subtle"></div>
+                  <div id="pw-bar-2" class="h-1 rounded-full bg-surface-subtle"></div>
+                  <div id="pw-bar-3" class="h-1 rounded-full bg-surface-subtle"></div>
+                  <div id="pw-bar-4" class="h-1 rounded-full bg-surface-subtle"></div>
+                </div>
+                <span id="pw-strength-text" class="font-body text-body-sm text-text-secondary">Strength: Not entered</span>
+              </div>
+            </div>
+
+            <!-- Password Requirements Checklist -->
+            <ul class="bg-background border border-border rounded p-3.5 flex flex-col gap-1.5" aria-label="Password requirements">
+              <li id="req-len" class="flex items-center gap-2 font-body text-body-sm text-text-secondary">
+                <span class="material-symbols-outlined text-[16px] text-text-secondary req-icon" aria-hidden="true">radio_button_unchecked</span>
+                <span>At least 8 characters</span>
+              </li>
+              <li id="req-case" class="flex items-center gap-2 font-body text-body-sm text-text-secondary">
+                <span class="material-symbols-outlined text-[16px] text-text-secondary req-icon" aria-hidden="true">radio_button_unchecked</span>
+                <span>Both uppercase and lowercase letters</span>
+              </li>
+              <li id="req-num" class="flex items-center gap-2 font-body text-body-sm text-text-secondary">
+                <span class="material-symbols-outlined text-[16px] text-text-secondary req-icon" aria-hidden="true">radio_button_unchecked</span>
+                <span>At least one number</span>
+              </li>
+              <li id="req-sym" class="flex items-center gap-2 font-body text-body-sm text-text-secondary">
+                <span class="material-symbols-outlined text-[16px] text-text-secondary req-icon" aria-hidden="true">radio_button_unchecked</span>
+                <span>At least one special character</span>
+              </li>
+            </ul>
+
+            <!-- Confirm New Password -->
+            <div class="flex flex-col gap-1.5">
+              <label for="confirm-new-password" class="font-label text-label-md text-on-surface">
+                Confirm new password <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <div class="relative">
+                <input id="confirm-new-password" type="password" autocomplete="new-password" required aria-required="true" placeholder="Re-enter new password" class="w-full pl-3 pr-10 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+                <button type="button" id="toggle-confirm-pw" aria-label="Show confirm password" aria-pressed="false" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-secondary hover:text-on-surface p-1 rounded">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <p id="err-confirm-pw" class="hidden font-body text-body-sm text-error">Passwords do not match.</p>
+              <p id="err-new-pw" class="hidden font-body text-body-sm text-error">Please meet all password requirements above.</p>
+            </div>
+
+            <!-- Reset Password CTA -->
+            <!-- COMPONENT: button-primary -->
+            <button id="pw-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Reset Password</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- STATE 2: EXPIRED LINK -->
+        <section id="panel-expired" role="tabpanel" class="state-panel hidden flex flex-col gap-5">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-soft-amber text-on-soft-amber">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-md text-primary-navy">Reset link expired</h2>
+            <p class="font-body text-body-md text-text-secondary text-pretty">
+              For your security, password reset links expire after a limited time. Request a fresh link to set a new password.
+            </p>
+          </div>
+          <a href="#forgot-password" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-navy transition-colors duration-state-change">
+            Request a New Reset Link
+          </a>
+        </section>
+
+        <!-- STATE 3: INVALID LINK -->
+        <section id="panel-invalid" role="tabpanel" class="state-panel hidden flex flex-col gap-5">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-soft-red text-on-soft-red">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">link_off</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-md text-primary-navy">Invalid reset link</h2>
+            <p class="font-body text-body-md text-text-secondary text-pretty">
+              This password reset link is invalid or has already been used. Please request a new recovery email to continue.
+            </p>
+          </div>
+          <a href="#forgot-password" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-navy transition-colors duration-state-change">
+            Request a New Reset Link
+          </a>
+        </section>
+
+        <!-- STATE 4: SUCCESSFUL PASSWORD RESET -->
+        <section id="panel-success" role="tabpanel" class="state-panel hidden flex flex-col gap-5" aria-live="polite">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-soft-green text-on-soft-green">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-md text-primary-navy">Password updated</h2>
+            <p class="font-body text-body-md text-text-secondary text-pretty">
+              Your password has been reset successfully. You can now sign in to your Smart AI Study Planner workspace with your new password.
+            </p>
+          </div>
+          <a href="#login" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-navy transition-colors duration-state-change">
+            Continue to Login
+          </a>
+        </section>
+
+        <!-- Back to Login Link -->
+        <footer class="pt-4 border-t border-border flex items-center justify-center">
+          <a href="#login" class="inline-flex items-center gap-1.5 font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Login</span>
+          </a>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // State switcher tabs
+      var tabs = document.querySelectorAll('.state-tab');
+      var panels = {
+        valid: document.getElementById('panel-valid'),
+        expired: document.getElementById('panel-expired'),
+        invalid: document.getElementById('panel-invalid'),
+        success: document.getElementById('panel-success')
+      };
+
+      function showState(stateKey) {
+        tabs.forEach(function (t) {
+          var active = t.getAttribute('data-state') === stateKey;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className = active
+            ? 'state-tab px-2 py-1.5 rounded bg-primary-navy text-on-primary-navy font-label text-label-md transition-colors duration-state-change'
+            : 'state-tab px-2 py-1.5 rounded text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+        });
+        Object.keys(panels).forEach(function (key) {
+          if (panels[key]) panels[key].classList.toggle('hidden', key !== stateKey);
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          showState(tab.getAttribute('data-state'));
+        });
+      });
+
+      // Password visibility toggles
+      function bindToggle(btnId, inputId) {
+        var btn = document.getElementById(btnId);
+        var input = document.getElementById(inputId);
+        if (!btn || !input) return;
+        btn.addEventListener('click', function () {
+          var isPw = input.type === 'password';
+          input.type = isPw ? 'text' : 'password';
+          btn.setAttribute('aria-pressed', isPw ? 'true' : 'false');
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = isPw ? 'visibility_off' : 'visibility';
+        });
+      }
+      bindToggle('toggle-new-pw', 'new-password');
+      bindToggle('toggle-confirm-pw', 'confirm-new-password');
+
+      // Live strength + checklist
+      var pwInput = document.getElementById('new-password');
+      var bars = [
+        document.getElementById('pw-bar-1'),
+        document.getElementById('pw-bar-2'),
+        document.getElementById('pw-bar-3'),
+        document.getElementById('pw-bar-4')
+      ];
+      var strText = document.getElementById('pw-strength-text');
+
+      function updateChecklistItem(id, passed) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var icon = el.querySelector('.req-icon');
+        if (passed) {
+          el.classList.remove('text-text-secondary');
+          el.classList.add('text-success');
+          if (icon) {
+            icon.textContent = 'check_circle';
+            icon.classList.remove('text-text-secondary');
+            icon.classList.add('text-success');
+          }
+        } else {
+          el.classList.remove('text-success');
+          el.classList.add('text-text-secondary');
+          if (icon) {
+            icon.textContent = 'radio_button_unchecked';
+            icon.classList.remove('text-success');
+            icon.classList.add('text-text-secondary');
+          }
+        }
+      }
+
+      function evaluatePassword(val) {
+        var len = val.length >= 8;
+        var cases = /[A-Z]/.test(val) && /[a-z]/.test(val);
+        var num = /\d/.test(val);
+        var sym = /[^A-Za-z0-9]/.test(val);
+
+        updateChecklistItem('req-len', len);
+        updateChecklistItem('req-case', cases);
+        updateChecklistItem('req-num', num);
+        updateChecklistItem('req-sym', sym);
+
+        var score = (len ? 1 : 0) + (cases ? 1 : 0) + (num ? 1 : 0) + (sym ? 1 : 0);
+        var colors = ['bg-error', 'bg-warning', 'bg-primary', 'bg-success'];
+        var labels = ['Strength: Not entered', 'Strength: Weak', 'Strength: Fair', 'Strength: Good', 'Strength: Strong'];
+
+        bars.forEach(function (bar, i) {
+          bar.className = 'h-1 rounded-full ' + (val.length > 0 && i < score ? colors[Math.max(0, score - 1)] : 'bg-surface-subtle');
+        });
+        strText.textContent = val.length === 0 ? labels[0] : labels[Math.max(1, score)];
+        return score === 4;
+      }
+
+      if (pwInput) {
+        pwInput.addEventListener('input', function () {
+          evaluatePassword(pwInput.value);
+        });
+      }
+
+      // Form submit -> Success state
+      var form = document.getElementById('reset-pw-form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = pwInput.value;
+          var confirm = document.getElementById('confirm-new-password').value;
+          var validPw = evaluatePassword(val);
+          var match = val === confirm && confirm.length > 0;
+
+          document.getElementById('err-new-pw').classList.toggle('hidden', validPw);
+          document.getElementById('err-confirm-pw').classList.toggle('hidden', match);
+
+          if (validPw && match) {
+            showState('success');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

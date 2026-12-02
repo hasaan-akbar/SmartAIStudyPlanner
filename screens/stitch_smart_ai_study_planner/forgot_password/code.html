@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reset Your Password — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col items-center justify-center px-4 py-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-md flex flex-col gap-8">
+      <!-- Brand Logo -->
+      <div class="flex justify-center">
+        <a href="#home" class="flex items-center gap-2.5 text-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-navy text-on-primary-navy shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Smart AI Study Planner</span>
+        </a>
+      </div>
+
+      <!-- Focused Password Recovery Card -->
+      <main class="bg-surface border border-border rounded-md p-6 sm:p-8 flex flex-col gap-6">
+        <!-- Initial Form State -->
+        <div id="reset-form-state" class="flex flex-col gap-6">
+          <header class="flex flex-col gap-1.5">
+            <h1 class="font-headline text-headline-md text-primary-navy">Reset Your Password.</h1>
+            <p class="font-body text-body-md text-text-secondary text-pretty">
+              Enter the email address associated with your account and we will send you a link to reset your password.
+            </p>
+          </header>
+
+          <form id="forgot-form" novalidate class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="reset-email" class="font-label text-label-md text-on-surface">
+                Email address <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <input id="reset-email" name="email" type="email" autocomplete="email" required aria-required="true" placeholder="elena.sato@university.edu" class="w-full px-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+              <p id="err-reset-email" class="hidden font-body text-body-sm text-error">Please enter a valid email address.</p>
+            </div>
+
+            <!-- Send Reset Link Primary CTA -->
+            <!-- COMPONENT: button-primary -->
+            <button id="reset-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change disabled:opacity-60 disabled:cursor-not-allowed">
+              <span id="reset-spinner" class="hidden material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span>
+              <span id="reset-btn-label" class="font-label text-label-lg" data-design-text-token="label-lg">Send Reset Link</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Successful Request Confirmation State (Privacy-safe: does not reveal account existence) -->
+        <div id="reset-confirmation-state" class="hidden flex flex-col gap-5" role="status" aria-live="polite">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-soft-teal text-primary-navy">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mark_email_read</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-md text-primary-navy">Check your email</h2>
+            <p class="font-body text-body-md text-text-secondary text-pretty">
+              If an account exists for <strong id="submitted-email" class="text-on-surface font-medium">that email address</strong>, we have sent password reset instructions.
+            </p>
+            <p class="font-body text-body-sm text-text-secondary text-pretty">
+              Check your spam or junk folder if you do not see the message within a few minutes.
+            </p>
+          </div>
+          <div class="pt-1">
+            <button id="try-another-btn" type="button" class="font-label text-label-md text-primary hover:underline">
+              Try a different email address
+            </button>
+          </div>
+        </div>
+
+        <!-- Back to Login Link -->
+        <footer class="pt-4 border-t border-border flex items-center justify-center">
+          <a href="#login" class="inline-flex items-center gap-1.5 font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Login</span>
+          </a>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('forgot-form');
+      var formState = document.getElementById('reset-form-state');
+      var confirmState = document.getElementById('reset-confirmation-state');
+      var emailInput = document.getElementById('reset-email');
+      var emailErr = document.getElementById('err-reset-email');
+      var submitBtn = document.getElementById('reset-submit-btn');
+      var spinner = document.getElementById('reset-spinner');
+      var btnLabel = document.getElementById('reset-btn-label');
+      var submittedEmail = document.getElementById('submitted-email');
+      var tryAnotherBtn = document.getElementById('try-another-btn');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var email = emailInput.value.trim();
+          var invalid = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+          emailErr.classList.toggle('hidden', !invalid);
+          if (invalid) {
+            emailInput.classList.add('border-error');
+            emailInput.setAttribute('aria-invalid', 'true');
+            return;
+          }
+
+          emailInput.classList.remove('border-error');
+          emailInput.removeAttribute('aria-invalid');
+          submitBtn.disabled = true;
+          spinner.classList.remove('hidden');
+          btnLabel.textContent = 'Sending...';
+
+          setTimeout(function () {
+            spinner.classList.add('hidden');
+            btnLabel.textContent = 'Send Reset Link';
+            submitBtn.disabled = false;
+            submittedEmail.textContent = email;
+            formState.classList.add('hidden');
+            confirmState.classList.remove('hidden');
+          }, 700);
+        });
+      }
+
+      if (tryAnotherBtn) {
+        tryAnotherBtn.addEventListener('click', function () {
+          form.reset();
+          confirmState.classList.add('hidden');
+          formState.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

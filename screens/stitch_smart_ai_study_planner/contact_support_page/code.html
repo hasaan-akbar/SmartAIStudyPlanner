@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Support — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Public Editorial Navigation Header (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-2.5 text-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-navy text-on-primary-navy shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Smart AI Study Planner</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7">
+          <a href="#features" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">Features</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">How It Works</a>
+          <a href="#pricing" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">Pricing</a>
+          <a href="#faq-shortcut" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">FAQ</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3 shrink-0">
+          <a href="#login" class="px-3 py-2 rounded font-label text-label-lg text-on-surface hover:bg-surface-subtle transition-colors duration-state-change whitespace-nowrap">
+            Login
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#get-started" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Get Started</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-surface px-4 py-4 flex flex-col gap-3">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+          <a href="#features" class="px-3 py-2 rounded font-label text-label-lg text-text-secondary hover:bg-surface-subtle hover:text-on-surface">Features</a>
+          <a href="#how-it-works" class="px-3 py-2 rounded font-label text-label-lg text-text-secondary hover:bg-surface-subtle hover:text-on-surface">How It Works</a>
+          <a href="#pricing" class="px-3 py-2 rounded font-label text-label-lg text-text-secondary hover:bg-surface-subtle hover:text-on-surface">Pricing</a>
+          <a href="#faq-shortcut" class="px-3 py-2 rounded font-label text-label-lg text-text-secondary hover:bg-surface-subtle hover:text-on-surface">FAQ</a>
+        </nav>
+        <div class="pt-3 border-t border-border flex items-center gap-3">
+          <a href="#login" class="flex-1 text-center px-4 py-2 rounded border border-border bg-surface font-label text-label-lg text-on-surface">Login</a>
+          <a href="#get-started" class="flex-1 text-center px-4 py-2 rounded bg-primary font-label text-label-lg text-on-primary">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Page Header -->
+      <section class="bg-surface border-b border-border">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">Support</span>
+            <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-primary-navy text-balance">
+              Contact &amp; Support
+            </h1>
+            <p class="font-body text-body-lg text-text-secondary text-pretty">
+              Need help with your study planner, account access, or subscription? Send us a message with the details below.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main 12-Col Support Layout -->
+      <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left 7 Columns: Contact Form Card -->
+          <div class="lg:col-span-7 bg-surface border border-border rounded-md p-6 sm:p-8">
+            <!-- Submission Confirmation State (hidden until valid submit) -->
+            <div id="form-confirmation" class="hidden flex flex-col gap-4 py-4" role="status" aria-live="polite">
+              <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-soft-green text-on-soft-green">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h2 class="font-headline text-headline-md text-primary-navy">Support request submitted</h2>
+                <p class="font-body text-body-md text-text-secondary text-pretty">
+                  Thank you for reaching out. Your inquiry has been recorded, and we will follow up at <strong id="confirmed-email" class="text-on-surface font-medium">your email address</strong>.
+                </p>
+              </div>
+              <div class="pt-2">
+                <button id="send-another-btn" type="button" class="inline-flex items-center justify-center px-4 py-2 rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+                  Send another message
+                </button>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <form id="support-form" novalidate class="flex flex-col gap-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border">
+                <h2 class="font-headline text-headline-sm text-primary-navy">Send a support request</h2>
+                <span class="font-body text-body-sm text-text-secondary"><span class="text-error font-semibold" aria-hidden="true">*</span> Required fields</span>
+              </div>
+
+              <!-- Full Name & Email Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="full-name" class="font-label text-label-md text-on-surface">
+                    Full name <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="full-name" name="fullName" type="text" required aria-required="true" placeholder="Elena Sato" class="w-full px-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+                  <p id="error-full-name" class="hidden font-body text-body-sm text-error">Please enter your full name.</p>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="email" class="font-label text-label-md text-on-surface">
+                    Email address <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="email" name="email" type="email" required aria-required="true" placeholder="elena.sato@university.edu" class="w-full px-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+                  <p id="error-email" class="hidden font-body text-body-sm text-error">Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <!-- Inquiry Category -->
+              <div class="flex flex-col gap-1.5">
+                <label for="category" class="font-label text-label-md text-on-surface">
+                  Inquiry category <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <select id="category" name="category" required aria-required="true" class="w-full px-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value>Select a category</option>
+                  <option value="account">Account &amp; Login</option>
+                  <option value="planner">Study Planner &amp; AI Suggestions</option>
+                  <option value="subjects">Subjects, Tasks &amp; Exams</option>
+                  <option value="subscription">Subscriptions &amp; Billing</option>
+                  <option value="technical">Technical Issue</option>
+                  <option value="general">General Feedback</option>
+                </select>
+                <p id="error-category" class="hidden font-body text-body-sm text-error">Please select an inquiry category.</p>
+              </div>
+
+              <!-- Subject -->
+              <div class="flex flex-col gap-1.5">
+                <label for="subject" class="font-label text-label-md text-on-surface">
+                  Subject <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <input id="subject" name="subject" type="text" required aria-required="true" placeholder="Brief summary of your question or issue" class="w-full px-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+                <p id="error-subject" class="hidden font-body text-body-sm text-error">Please enter a subject for your inquiry.</p>
+              </div>
+
+              <!-- Detailed Message -->
+              <div class="flex flex-col gap-1.5">
+                <label for="message" class="font-label text-label-md text-on-surface">
+                  Detailed message <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <textarea id="message" name="message" rows="5" required aria-required="true" placeholder="Describe what you were trying to do, any error messages you saw, or how we can help..." class="w-full px-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+                <p id="error-message" class="hidden font-body text-body-sm text-error">Please include details about your inquiry (at least 10 characters).</p>
+              </div>
+
+              <!-- Submit Action -->
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+                <p class="font-body text-body-sm text-text-secondary">
+                  By submitting, you agree to our <a href="#privacy" class="text-primary hover:underline">Privacy Policy</a>.
+                </p>
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Send Support Request</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right 5 Columns: Support Information, FAQ Shortcut & Legal Links -->
+          <aside class="lg:col-span-5 flex flex-col gap-6">
+            <!-- How to Get Help -->
+            <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4">
+              <div class="flex items-center gap-2.5 text-primary-navy">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">support_agent</span>
+                <h2 class="font-headline text-title-md text-primary-navy">How we can help</h2>
+              </div>
+              <p class="font-body text-body-md text-text-secondary text-pretty">
+                Use this form for account assistance, study planner questions, subscription inquiries, or bug reports. Including your inquiry category and clear details helps us review your request efficiently.
+              </p>
+              <ul class="flex flex-col gap-2.5 pt-2 border-t border-border">
+                <li class="flex items-start gap-2.5 font-body text-body-sm text-text-secondary">
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">person</span>
+                  <span>Use the email address associated with your student account when asking about account or subscription status.</span>
+                </li>
+                <li class="flex items-start gap-2.5 font-body text-body-sm text-text-secondary">
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">bug_report</span>
+                  <span>For technical issues, mention the screen you were on and what action triggered the issue.</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- FAQ Shortcut -->
+            <section id="faq-shortcut" class="bg-surface border border-border rounded-md p-6 flex flex-col gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">help</span>
+                <h2 class="font-headline text-title-md text-primary-navy">Looking for a quick answer?</h2>
+              </div>
+              <p class="font-body text-body-md text-text-secondary text-pretty">
+                Browse the Help Center for step-by-step guidance on subjects, AI study plans, and Free versus Premium accounts.
+              </p>
+              <div class="pt-1">
+                <a href="#help-center" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline">
+                  <span>Visit FAQ &amp; Help Center</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </section>
+
+            <!-- Policies & Legal -->
+            <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-3">
+              <h2 class="font-headline text-title-sm text-primary-navy">Policies &amp; Terms</h2>
+              <div class="flex flex-col gap-2">
+                <a href="#privacy" class="flex items-center justify-between py-1.5 font-body text-body-md text-text-secondary hover:text-primary transition-colors duration-state-change">
+                  <span>Privacy Policy</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                </a>
+                <a href="#terms" class="flex items-center justify-between py-1.5 font-body text-body-md text-text-secondary hover:text-primary transition-colors duration-state-change border-t border-border pt-2.5">
+                  <span>Terms of Service</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                </a>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Comprehensive Editorial Footer (Shell Parity) -->
+    <footer class="bg-surface border-t border-border">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col gap-10">
+        <div class="grid grid-cols-2 md:grid-cols-12 gap-8">
+          <div class="col-span-2 md:col-span-5 flex flex-col gap-3">
+            <div class="flex items-center gap-2.5 text-primary-navy">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary-navy text-on-primary-navy shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+              </span>
+              <span class="font-headline text-title-md text-primary-navy">Smart AI Study Planner</span>
+            </div>
+            <p class="font-body text-body-sm text-text-secondary max-w-sm text-pretty">
+              Personalized academic planning, deadline management, and study session analytics for university students.
+            </p>
+          </div>
+
+          <div class="col-span-1 md:col-span-2 flex flex-col gap-2.5">
+            <span class="font-label text-label-md text-on-surface">Product</span>
+            <a href="#features" class="font-body text-body-sm text-text-secondary hover:text-primary">Features</a>
+            <a href="#how-it-works" class="font-body text-body-sm text-text-secondary hover:text-primary">How It Works</a>
+            <a href="#pricing" class="font-body text-body-sm text-text-secondary hover:text-primary">Pricing</a>
+          </div>
+
+          <div class="col-span-1 md:col-span-2 flex flex-col gap-2.5">
+            <span class="font-label text-label-md text-on-surface">Workspace</span>
+            <a href="#login" class="font-body text-body-sm text-text-secondary hover:text-primary">Student Login</a>
+            <a href="#get-started" class="font-body text-body-sm text-text-secondary hover:text-primary">Create Account</a>
+            <a href="#faq-shortcut" class="font-body text-body-sm text-text-secondary hover:text-primary">FAQ</a>
+          </div>
+
+          <div class="col-span-2 md:col-span-3 flex flex-col gap-2.5">
+            <span class="font-label text-label-md text-on-surface">Legal</span>
+            <a href="#privacy" id="privacy" class="font-body text-body-sm text-text-secondary hover:text-primary">Privacy Policy</a>
+            <a href="#terms" id="terms" class="font-body text-body-sm text-text-secondary hover:text-primary">Terms of Service</a>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="font-body text-body-sm text-text-secondary">© 2026 Smart AI Study Planner. All rights reserved.</span>
+          <span class="font-body text-body-sm text-text-secondary">Designed for academic focus.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      var btn = document.getElementById('mobile-menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          var isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      // Support form validation & confirmation state
+      var form = document.getElementById('support-form');
+      var confirmation = document.getElementById('form-confirmation');
+      var confirmedEmail = document.getElementById('confirmed-email');
+      var sendAnotherBtn = document.getElementById('send-another-btn');
+
+      function setFieldError(inputId, errorId, hasError) {
+        var input = document.getElementById(inputId);
+        var error = document.getElementById(errorId);
+        if (!input || !error) return;
+        if (hasError) {
+          error.classList.remove('hidden');
+          input.classList.add('border-error');
+          input.setAttribute('aria-invalid', 'true');
+        } else {
+          error.classList.add('hidden');
+          input.classList.remove('border-error');
+          input.removeAttribute('aria-invalid');
+        }
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var fullName = document.getElementById('full-name').value.trim();
+          var email = document.getElementById('email').value.trim();
+          var category = document.getElementById('category').value;
+          var subject = document.getElementById('subject').value.trim();
+          var message = document.getElementById('message').value.trim();
+
+          var nameErr = fullName.length === 0;
+          var emailErr = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+          var catErr = category === '';
+          var subErr = subject.length === 0;
+          var msgErr = message.length < 10;
+
+          setFieldError('full-name', 'error-full-name', nameErr);
+          setFieldError('email', 'error-email', emailErr);
+          setFieldError('category', 'error-category', catErr);
+          setFieldError('subject', 'error-subject', subErr);
+          setFieldError('message', 'error-message', msgErr);
+
+          if (!nameErr && !emailErr && !catErr && !subErr && !msgErr) {
+            confirmedEmail.textContent = email;
+            form.classList.add('hidden');
+            confirmation.classList.remove('hidden');
+          }
+        });
+      }
+
+      if (sendAnotherBtn) {
+        sendAnotherBtn.addEventListener('click', function () {
+          form.reset();
+          confirmation.classList.add('hidden');
+          form.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

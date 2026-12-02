@@ -1,0 +1,146 @@
+/* Smart AI Study Planner — Canonical Tailwind CSS v4 Design Tokens
+ * Source of truth: screens/stitch_smart_ai_study_planner/smart_ai_study_planner_design_system.md
+ */
+
+@theme {
+  /* Brand & Semantic Colors */
+  --color-primary: #0F766E;
+  --color-on-primary: #FFFFFF;
+  --color-primary-navy: #14243A;
+  --color-on-primary-navy: #FFFFFF;
+  --color-academic-teal: #0F766E;
+  --color-on-academic-teal: #FFFFFF;
+
+  /* Surfaces & Text */
+  --color-background: #F7F8F5;
+  --color-on-background: #14243A;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #14243A;
+  --color-surface-subtle: #F1F5F9;
+  --color-on-surface-subtle: #334155;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748B;
+  --color-border: #E2E8F0;
+
+  /* Status Hues & Soft Containers */
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-warning: #D97706;
+  --color-on-warning: #14243A;
+  --color-error: #DC2626;
+  --color-on-error: #FFFFFF;
+  --color-soft-teal: #E0F2F1;
+  --color-on-soft-teal: #0F766E;
+  --color-soft-amber: #FEF3C7;
+  --color-on-soft-amber: #14243A;
+  --color-soft-red: #FEE2E2;
+  --color-on-soft-red: #14243A;
+  --color-soft-green: #DCFCE7;
+  --color-on-soft-green: #15803D;
+
+  /* Border Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Spacing Scale */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Typography Families */
+  --font-display: "Manrope", sans-serif;
+  --font-headline: "Manrope", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+
+  /* Typography Scale (Size, Line Height, Tracking, Weight) */
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 34px;
+  --text-headline-lg--letter-spacing: -0.3px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-md--font-weight: 700;
+
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--letter-spacing: -0.1px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--font-weight: 600;
+
+  --text-title-sm: 14px;
+  --text-title-sm--line-height: 20px;
+  --text-title-sm--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 600;
+
+  /* Motion Timing Functions */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* Preserve Stitch DEFAULT radius (6px) for bare `rounded` utility in Tailwind v4 */
+@layer utilities {
+  .rounded {
+    border-radius: 6px;
+  }
+}
+
+/* Preserve Stitch named transition duration tokens */
+@utility duration-state-change {
+  transition-duration: 100ms;
+}
+
+@utility duration-surface-enter {
+  transition-duration: 200ms;
+}
+
+@utility duration-surface-exit {
+  transition-duration: 150ms;
+}

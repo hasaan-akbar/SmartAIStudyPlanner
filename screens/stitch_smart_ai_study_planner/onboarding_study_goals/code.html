@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Goals — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Onboarding Top Bar -->
+    <header class="bg-surface border-b border-border">
+      <div class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 text-primary-navy">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-navy text-on-primary-navy shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Smart AI Study Planner</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-3">
+          <span class="font-label text-label-md text-text-secondary tabular-nums">Step 4 of 4 · Study Goals</span>
+          <div class="w-32 h-1.5 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Onboarding setup progress">
+            <div class="h-full bg-primary rounded-full" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <a href="#dashboard" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+          Skip for now
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Wizard Content -->
+    <main class="flex-1 py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-[1120px] mx-auto flex flex-col gap-6">
+
+        <!-- 4-Step Visual Stepper -->
+        <nav aria-label="Setup steps" class="bg-surface border border-border rounded-md px-4 py-3">
+          <ol class="grid grid-cols-4 gap-2">
+            <li class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-soft-teal text-primary-navy flex items-center justify-center shrink-0" aria-label="Completed">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-md text-primary-navy truncate">Profile</span>
+            </li>
+            <li class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-soft-teal text-primary-navy flex items-center justify-center shrink-0" aria-label="Completed">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-md text-primary-navy truncate">Subjects</span>
+            </li>
+            <li class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-soft-teal text-primary-navy flex items-center justify-center shrink-0" aria-label="Completed">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-md text-primary-navy truncate">Availability</span>
+            </li>
+            <li class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0 tabular-nums">4</span>
+              <span class="font-label text-label-md text-primary-navy truncate">Study Goals</span>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Step Heading -->
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">Step 4 of 4</span>
+          <h1 class="font-headline text-headline-md text-primary-navy">Set your study goals and pacing</h1>
+          <p class="font-body text-body-md text-text-secondary max-w-2xl text-pretty">
+            Choose realistic daily and weekly targets, session lengths, and planning priorities so your schedule fits how you focus best.
+          </p>
+        </div>
+
+        <!-- Saved / Continue Feedback Banner -->
+        <div id="step-status-banner" class="hidden p-3.5 rounded bg-soft-green text-on-soft-green flex items-center gap-2.5" role="status">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+          <span id="step-status-text" class="font-body text-body-sm font-medium">Study goals saved. Building your personalized study workspace...</span>
+        </div>
+
+        <!-- 12-Column Split: Goals Controls (Left) + Visual Summary (Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Column: Goal Configuration Controls -->
+          <section class="lg:col-span-7 bg-surface border border-border rounded-md p-6 flex flex-col gap-6" aria-labelledby="goals-form-heading">
+            <div class="pb-3 border-b border-border">
+              <h2 id="goals-form-heading" class="font-headline text-title-md text-primary-navy">Study targets &amp; session preferences</h2>
+            </div>
+
+            <!-- 1. Daily Study Target -->
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-3">
+                <label for="daily-target-range" class="font-label text-label-lg text-primary-navy">Daily study target</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="daily-target-num" type="number" min="0.5" max="10" step="0.5" value="3.0" aria-label="Daily study target in hours" class="w-16 h-9 px-2 text-center rounded border border-border bg-surface font-headline text-title-sm text-primary-navy tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                  <span class="font-body text-body-sm text-text-secondary">hrs / day</span>
+                </div>
+              </div>
+              <input id="daily-target-range" type="range" min="0.5" max="10" step="0.5" value="3.0" class="w-full accent-primary cursor-pointer">
+              <div class="flex items-center justify-between font-body text-body-sm text-text-secondary tabular-nums">
+                <span>0.5 hr</span>
+                <span>5.0 hrs</span>
+                <span>10.0 hrs</span>
+              </div>
+            </div>
+
+            <!-- 2. Weekly Study Target -->
+            <div class="flex flex-col gap-2.5 pt-5 border-t border-border">
+              <div class="flex items-center justify-between gap-3">
+                <label for="weekly-target-range" class="font-label text-label-lg text-primary-navy">Weekly study target</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="weekly-target-num" type="number" min="2" max="50" step="1" value="18" aria-label="Weekly study target in hours" class="w-16 h-9 px-2 text-center rounded border border-border bg-surface font-headline text-title-sm text-primary-navy tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                  <span class="font-body text-body-sm text-text-secondary">hrs / week</span>
+                </div>
+              </div>
+              <input id="weekly-target-range" type="range" min="2" max="50" step="1" value="18" class="w-full accent-primary cursor-pointer">
+              <div class="flex items-center justify-between font-body text-body-sm text-text-secondary tabular-nums">
+                <span>2 hrs</span>
+                <span>25 hrs</span>
+                <span>50 hrs</span>
+              </div>
+            </div>
+
+            <!-- 3. Preferred Study Session Duration -->
+            <div class="flex flex-col gap-2.5 pt-5 border-t border-border">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-primary-navy">Preferred study session duration</span>
+                <span class="font-body text-body-sm text-text-secondary">Length of each focused study block before a break.</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label="Preferred study session duration">
+                <label class="seg-option min-w-0 flex flex-col items-center justify-center py-2.5 px-2 rounded border border-border bg-surface hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <input type="radio" name="sessionDuration" value="25" class="sr-only">
+                  <span class="font-headline text-title-sm text-primary-navy tabular-nums">25 min</span>
+                  <span class="font-body text-body-sm text-text-secondary truncate">Pomodoro</span>
+                </label>
+                <label class="seg-option min-w-0 flex flex-col items-center justify-center py-2.5 px-2 rounded border border-primary bg-soft-teal/40 cursor-pointer transition-colors duration-state-change">
+                  <input type="radio" name="sessionDuration" value="45" checked class="sr-only">
+                  <span class="font-headline text-title-sm text-primary-navy tabular-nums">45 min</span>
+                  <span class="font-body text-body-sm text-primary-navy truncate">Standard</span>
+                </label>
+                <label class="seg-option min-w-0 flex flex-col items-center justify-center py-2.5 px-2 rounded border border-border bg-surface hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <input type="radio" name="sessionDuration" value="60" class="sr-only">
+                  <span class="font-headline text-title-sm text-primary-navy tabular-nums">60 min</span>
+                  <span class="font-body text-body-sm text-text-secondary truncate">Deep work</span>
+                </label>
+                <label class="seg-option min-w-0 flex flex-col items-center justify-center py-2.5 px-2 rounded border border-border bg-surface hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <input type="radio" name="sessionDuration" value="90" class="sr-only">
+                  <span class="font-headline text-title-sm text-primary-navy tabular-nums">90 min</span>
+                  <span class="font-body text-body-sm text-text-secondary truncate">Extended</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 4. Break Preferences -->
+            <div class="flex flex-col gap-3 pt-5 border-t border-border">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-primary-navy">Break preferences</span>
+                <span class="font-body text-body-sm text-text-secondary">Rest interval scheduled between consecutive study blocks.</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Break duration">
+                <label class="break-option min-w-0 flex items-center justify-center py-2 px-2 rounded border border-border bg-surface hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <input type="radio" name="breakDuration" value="5" class="sr-only">
+                  <span class="font-label text-label-md text-on-surface truncate tabular-nums">5 min short</span>
+                </label>
+                <label class="break-option min-w-0 flex items-center justify-center py-2 px-2 rounded border border-primary bg-soft-teal/40 cursor-pointer transition-colors duration-state-change">
+                  <input type="radio" name="breakDuration" value="10" checked class="sr-only">
+                  <span class="font-label text-label-md text-primary-navy truncate tabular-nums">10 min balanced</span>
+                </label>
+                <label class="break-option min-w-0 flex items-center justify-center py-2 px-2 rounded border border-border bg-surface hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <input type="radio" name="breakDuration" value="15" class="sr-only">
+                  <span class="font-label text-label-md text-on-surface truncate tabular-nums">15 min longer</span>
+                </label>
+              </div>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer pt-1">
+                <input id="break-reminders-toggle" type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+                <span class="font-body text-body-sm text-text-secondary">Include automatic break reminders between back-to-back sessions</span>
+              </label>
+            </div>
+
+            <!-- 5. Planning Priorities -->
+            <div class="flex flex-col gap-2.5 pt-5 border-t border-border">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-primary-navy">Planning priorities</span>
+                <span class="font-body text-body-sm text-text-secondary">How the planner should sequence your tasks when your week fills up.</span>
+              </div>
+              <div class="flex flex-col gap-2.5" role="radiogroup" aria-label="Planning priorities">
+                <label class="priority-option flex items-start gap-3 p-3.5 rounded border border-primary bg-soft-teal/40 cursor-pointer transition-colors duration-state-change">
+                  <input type="radio" name="priorityMode" value="Balanced workload" checked class="mt-0.5 text-primary focus:ring-primary">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-lg text-primary-navy">Balanced workload</span>
+                    <span class="font-body text-body-sm text-text-secondary">Distribute study blocks evenly across all active subjects each week.</span>
+                  </div>
+                </label>
+
+                <label class="priority-option flex items-start gap-3 p-3.5 rounded border border-border bg-surface hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <input type="radio" name="priorityMode" value="Deadline-first" class="mt-0.5 text-primary focus:ring-primary">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-lg text-primary-navy">Deadline-first</span>
+                    <span class="font-body text-body-sm text-text-secondary">Front-load upcoming exams, midterms, and assignment due dates.</span>
+                  </div>
+                </label>
+
+                <label class="priority-option flex items-start gap-3 p-3.5 rounded border border-border bg-surface hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <input type="radio" name="priorityMode" value="Difficulty-weighted" class="mt-0.5 text-primary focus:ring-primary">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-lg text-primary-navy">Difficulty-weighted</span>
+                    <span class="font-body text-body-sm text-text-secondary">Reserve extra weekly hours and prime focus slots for challenging courses.</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right Column: Visual Summary of Selected Study Goals -->
+          <aside class="lg:col-span-5 bg-surface border border-border rounded-md p-6 flex flex-col gap-5" aria-labelledby="summary-heading">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-border">
+              <h2 id="summary-heading" class="font-headline text-title-md text-primary-navy">Your study goal summary</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-md">Live preview</span>
+            </div>
+
+            <!-- Key Metrics Grid -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-1">
+                <span class="font-label text-label-md text-text-secondary">Daily target</span>
+                <span id="sum-daily" class="font-headline text-headline-sm text-primary-navy tabular-nums">3.0 hrs</span>
+              </div>
+              <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-1">
+                <span class="font-label text-label-md text-text-secondary">Weekly target</span>
+                <span id="sum-weekly" class="font-headline text-headline-sm text-primary tabular-nums">18 hrs</span>
+              </div>
+              <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-1">
+                <span class="font-label text-label-md text-text-secondary">Focus / Break</span>
+                <span id="sum-cadence" class="font-headline text-title-md text-primary-navy tabular-nums">45m / 10m</span>
+              </div>
+              <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-1">
+                <span class="font-label text-label-md text-text-secondary">Est. weekly blocks</span>
+                <span id="sum-sessions" class="font-headline text-title-md text-primary-navy tabular-nums">24 sessions</span>
+              </div>
+            </div>
+
+            <!-- Visual Cadence Bar -->
+            <div class="flex flex-col gap-2 pt-1">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-primary-navy">Sample study cycle</span>
+                <span id="sum-cycle-total" class="font-body text-body-sm text-text-secondary tabular-nums">55 min per cycle</span>
+              </div>
+              <div class="h-3 w-full rounded-full bg-surface-subtle overflow-hidden flex" aria-hidden="true">
+                <div id="bar-focus" class="h-full bg-primary transition-all duration-state-change" style="width: 82%;"></div>
+                <div id="bar-break" class="h-full bg-soft-amber border-l border-surface transition-all duration-state-change" style="width: 18%;"></div>
+              </div>
+              <div class="flex items-center justify-between font-body text-body-sm text-text-secondary">
+                <span id="bar-focus-label" class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+                  45 min focus
+                </span>
+                <span id="bar-break-label" class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-warning inline-block" aria-hidden="true"></span>
+                  10 min break
+                </span>
+              </div>
+            </div>
+
+            <!-- Active Priority & Pace Readout -->
+            <div class="p-4 rounded bg-surface-subtle border border-border flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-text-secondary">Scheduling priority</span>
+                <span id="sum-priority" class="px-2.5 py-0.5 rounded-full bg-surface border border-border font-label text-label-md text-primary-navy">Balanced workload</span>
+              </div>
+              <p id="sum-pace-note" class="font-body text-body-sm text-text-secondary">
+                At 3.0 hrs per day, your 18 hr weekly goal fits comfortably across 6 study days.
+              </p>
+            </div>
+
+            <!-- Grounded Expectation Note (No guaranteed academic outcomes) -->
+            <div class="flex items-start gap-2.5 pt-2 border-t border-border">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <p class="font-body text-body-sm text-text-secondary text-pretty">
+                These targets guide how your weekly study blocks are structured. Consistency helps build steady habits, and you can adjust your goals anytime as your coursework changes.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Wizard Footer Actions -->
+        <div class="bg-surface border border-border rounded-md px-6 py-4 flex items-center justify-between gap-4">
+          <button type="button" id="back-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-surface border border-border font-label text-label-lg text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back</span>
+          </button>
+
+          <button type="button" id="continue-btn" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-navy transition-colors duration-state-change">
+            <span>Finish Setup</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const dailyRange = document.getElementById('daily-target-range');
+      const dailyNum = document.getElementById('daily-target-num');
+      const weeklyRange = document.getElementById('weekly-target-range');
+      const weeklyNum = document.getElementById('weekly-target-num');
+
+      const sumDaily = document.getElementById('sum-daily');
+      const sumWeekly = document.getElementById('sum-weekly');
+      const sumCadence = document.getElementById('sum-cadence');
+      const sumSessions = document.getElementById('sum-sessions');
+      const sumCycleTotal = document.getElementById('sum-cycle-total');
+      const barFocus = document.getElementById('bar-focus');
+      const barBreak = document.getElementById('bar-break');
+      const barFocusLabel = document.getElementById('bar-focus-label');
+      const barBreakLabel = document.getElementById('bar-break-label');
+      const sumPriority = document.getElementById('sum-priority');
+      const sumPaceNote = document.getElementById('sum-pace-note');
+
+      const statusBanner = document.getElementById('step-status-banner');
+      const statusText = document.getElementById('step-status-text');
+
+      function updateRadioStyles(selector, activeTextClass) {
+        document.querySelectorAll(selector).forEach(function (label) {
+          const input = label.querySelector('input');
+          if (input.checked) {
+            label.classList.add('border-primary', 'bg-soft-teal/40');
+            label.classList.remove('border-border', 'bg-surface');
+            if (activeTextClass) {
+              const sub = label.querySelector('span:last-child');
+              if (sub) {
+                sub.classList.add('text-primary-navy');
+                sub.classList.remove('text-text-secondary', 'text-on-surface');
+              }
+            }
+          } else {
+            label.classList.remove('border-primary', 'bg-soft-teal/40');
+            label.classList.add('border-border', 'bg-surface');
+            if (activeTextClass) {
+              const sub = label.querySelector('span:last-child');
+              if (sub) {
+                sub.classList.remove('text-primary-navy');
+                sub.classList.add('text-text-secondary');
+              }
+            }
+          }
+        });
+      }
+
+      function updateSummary() {
+        const daily = Math.max(0.5, Math.min(10, parseFloat(dailyNum.value) || 3));
+        const weekly = Math.max(2, Math.min(50, parseInt(weeklyNum.value, 10) || 18));
+        const sessionMins = parseInt(document.querySelector('input[name="sessionDuration"]:checked').value, 10);
+        const breakMins = parseInt(document.querySelector('input[name="breakDuration"]:checked').value, 10);
+        const priority = document.querySelector('input[name="priorityMode"]:checked').value;
+
+        sumDaily.textContent = daily.toFixed(1) + ' hrs';
+        sumWeekly.textContent = weekly + ' hrs';
+        sumCadence.textContent = sessionMins + 'm / ' + breakMins + 'm';
+
+        const estSessions = Math.max(1, Math.round((weekly * 60) / sessionMins));
+        sumSessions.textContent = estSessions + ' sessions';
+
+        const totalCycle = sessionMins + breakMins;
+        const focusPct = Math.round((sessionMins / totalCycle) * 100);
+        const breakPct = 100 - focusPct;
+
+        sumCycleTotal.textContent = totalCycle + ' min per cycle';
+        barFocus.style.width = focusPct + '%';
+        barBreak.style.width = breakPct + '%';
+        barFocusLabel.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-primary inline-block" aria-hidden="true"></span>' + sessionMins + ' min focus';
+        barBreakLabel.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-warning inline-block" aria-hidden="true"></span>' + breakMins + ' min break';
+
+        sumPriority.textContent = priority;
+
+        const daysNeeded = Math.min(7, Math.ceil(weekly / daily));
+        if (weekly > daily * 7) {
+          sumPaceNote.textContent = 'Your weekly target (' + weekly + ' hrs) exceeds 7 days at ' + daily.toFixed(1) + ' hrs/day. Consider raising your daily target or lowering weekly hours.';
+        } else {
+          sumPaceNote.textContent = 'At ' + daily.toFixed(1) + ' hrs per day, your ' + weekly + ' hr weekly goal fits across ' + daysNeeded + ' study ' + (daysNeeded === 1 ? 'day.' : 'days.');
+        }
+
+        updateRadioStyles('.seg-option', true);
+        updateRadioStyles('.break-option', true);
+        updateRadioStyles('.priority-option', false);
+      }
+
+      dailyRange.addEventListener('input', function () {
+        dailyNum.value = parseFloat(dailyRange.value).toFixed(1);
+        updateSummary();
+      });
+
+      dailyNum.addEventListener('change', function () {
+        const val = Math.max(0.5, Math.min(10, parseFloat(dailyNum.value) || 3));
+        dailyNum.value = val.toFixed(1);
+        dailyRange.value = val;
+        updateSummary();
+      });
+
+      weeklyRange.addEventListener('input', function () {
+        weeklyNum.value = weeklyRange.value;
+        updateSummary();
+      });
+
+      weeklyNum.addEventListener('change', function () {
+        const val = Math.max(2, Math.min(50, parseInt(weeklyNum.value, 10) || 18));
+        weeklyNum.value = val;
+        weeklyRange.value = val;
+        updateSummary();
+      });
+
+      document.querySelectorAll('input[name="sessionDuration"], input[name="breakDuration"], input[name="priorityMode"]').forEach(function (el) {
+        el.addEventListener('change', updateSummary);
+      });
+
+      document.getElementById('back-btn').addEventListener('click', function () {
+        statusBanner.classList.remove('hidden');
+        statusText.textContent = 'Returning to Step 3: Weekly Availability...';
+      });
+
+      document.getElementById('continue-btn').addEventListener('click', function () {
+        statusBanner.classList.remove('hidden');
+        statusText.textContent = 'Study goals saved (' + weeklyNum.value + ' hrs/week). Opening your Smart AI Study Planner workspace...';
+      });
+
+      updateSummary();
+    })();
+  </script>
+
+
+</body></html>

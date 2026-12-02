@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Feature &amp; Quota Configuration — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Dedicated Administrative Navigation Sidebar -->
+    <aside class="hidden lg:flex w-64 bg-primary-navy text-on-primary-navy flex-col justify-between min-h-[1024px] shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center gap-2.5 px-2 pt-1 min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+            <span class="font-label text-label-sm text-on-primary-navy/75 uppercase tracking-wider truncate">Admin Console</span>
+          </div>
+        </div>
+
+        <nav aria-label="Administrative navigation" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="#users" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg">Users &amp; Accounts</span>
+          </a>
+          <a href="#subscriptions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+            <span class="font-label text-label-lg">Subscriptions</span>
+          </a>
+          <a href="#plan-config" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span>
+            <span class="font-label text-label-lg">Plans &amp; Pricing</span>
+          </a>
+          <a href="#feature-quotas" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg">Features &amp; Quotas</span>
+          </a>
+          <a href="#audit-log" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg">Audit Log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">EV</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Vance</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">Operations Admin</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Enterprise Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-10">
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-md text-primary-navy leading-tight truncate">Feature &amp; Quota Configuration</h1>
+          <span class="font-body text-body-sm text-text-secondary truncate">Server-side entitlement rules and per-plan usage limits</span>
+        </div>
+
+        <button type="button" id="save-changes-btn" class="h-10 px-4 inline-flex items-center gap-1.5 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+          <span>Save Changes</span>
+        </button>
+      </header>
+
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
+
+        <!-- Authoritative Server Enforcement & Entitlement Warning -->
+        <section class="bg-soft-amber border border-border rounded-md p-4 flex items-start gap-3" aria-label="Server-side enforcement notice">
+          <span class="material-symbols-outlined text-[20px] text-on-soft-amber shrink-0 mt-0.5" aria-hidden="true">gpp_maybe</span>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-sm text-on-soft-amber">Authoritative Server-Side Enforcement</span>
+            <p class="font-body text-body-sm text-on-soft-amber">
+              Entitlement checks and quota limits are enforced by the backend policy service on every API request. Modifying active settings immediately affects live student access and quota evaluations.
+            </p>
+          </div>
+        </section>
+
+        <!-- Warning Confirmation Panel (Shown when Save Changes is clicked) -->
+        <section id="confirm-entitlement-panel" class="hidden bg-surface border border-border rounded-md overflow-hidden flex-col shadow-sm" role="region" aria-labelledby="confirm-entitlement-title">
+          <div class="px-5 py-3.5 bg-soft-amber border-b border-border flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-on-soft-amber">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+              <h2 id="confirm-entitlement-title" class="font-headline text-title-sm">Confirm Active Entitlement Update</h2>
+            </div>
+            <button type="button" id="close-confirm-btn" aria-label="Dismiss confirmation" class="text-on-soft-amber hover:text-primary-navy p-1 rounded">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="p-5 flex flex-col gap-4">
+            <p class="font-body text-body-sm text-text-secondary">
+              You are about to publish updated feature entitlements and quota limits to the server policy engine. Active user sessions will be evaluated against the new limits on their next request.
+            </p>
+            <div class="flex flex-col gap-1.5">
+              <label for="change-reason" class="font-label text-label-md text-primary-navy">Audit Note <span class="text-error" aria-hidden="true">*</span></label>
+              <input id="change-reason" type="text" placeholder="e.g. Adjusted Free AI plan generation quota for semester finals" class="h-10 px-3 rounded border border-border bg-surface font-body text-body-sm text-primary-navy placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+              <p id="audit-note-error" class="hidden font-body text-body-sm text-error">Please provide a brief audit note for this entitlement change.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-border">
+              <button type="button" id="cancel-confirm-btn" class="h-9 px-3.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md">Cancel</button>
+              <button type="button" id="apply-confirm-btn" class="h-9 px-4 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md">Confirm &amp; Publish Policy</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Saved Confirmation Toast -->
+        <div id="saved-toast" class="hidden p-3.5 rounded bg-soft-green text-on-soft-green border border-success/30 flex items-center justify-between gap-3" role="status">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span class="font-body text-body-sm font-medium">Server entitlement policy updated (v2026.11.27) and recorded in audit log.</span>
+          </div>
+          <button type="button" id="dismiss-toast-btn" class="font-label text-label-sm underline">Dismiss</button>
+        </div>
+
+        <!-- Plan Filter Bar -->
+        <section class="bg-surface border border-border rounded-md p-4 flex flex-wrap items-center justify-between gap-3" aria-label="Filter feature entitlements">
+          <div class="flex items-center gap-3">
+            <label for="plan-filter" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Subscription Plan</label>
+            <select id="plan-filter" class="h-9 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">All Plans</option>
+              <option value="Free Core">Free Core</option>
+              <option value="Premium">Premium</option>
+            </select>
+          </div>
+          <span class="font-body text-body-sm text-text-secondary">Policy Version: <span class="font-medium text-primary-navy">v2026.11.24</span></span>
+        </section>
+
+        <!-- Editable Feature & Quota Configuration Table -->
+        <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-labelledby="config-table-heading">
+          <div class="px-5 py-3.5 bg-surface-subtle border-b border-border flex flex-wrap items-center justify-between gap-2">
+            <h2 id="config-table-heading" class="font-headline text-title-md text-primary-navy">Feature Entitlements &amp; Quotas</h2>
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Editable Server Rules</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-background">
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Feature Identifier</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Plan</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Status</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Quota Limit</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Quota Period</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Last Updated</th>
+                </tr>
+              </thead>
+              <tbody id="quota-tbody" class="divide-y divide-border font-body text-body-sm">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Audit Information Table -->
+        <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-labelledby="audit-heading">
+          <div class="px-5 py-3.5 bg-surface-subtle border-b border-border flex flex-wrap items-center justify-between gap-2">
+            <h2 id="audit-heading" class="font-headline text-title-md text-primary-navy">Entitlement Audit Information</h2>
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Immutable Log</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-background">
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Timestamp (UTC)</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Administrator</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Policy Scope</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Audit Note</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody" class="divide-y divide-border font-body text-body-sm">
+                <tr>
+                  <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">Nov 24, 2026 · 08:15</td>
+                  <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Elena Vance</td>
+                  <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">ai_plan_generation (Free Core)</td>
+                  <td class="px-4 py-3 text-text-secondary">Set weekly limit to 3 generations on Free Core tier.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">Nov 10, 2026 · 16:40</td>
+                  <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Marcus Chen</td>
+                  <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">multi_week_horizon (Premium)</td>
+                  <td class="px-4 py-3 text-text-secondary">Enabled 28-day horizon entitlement for active Premium plans.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rules = [
+        { feature: 'ai_plan_generation', plan: 'Free Core', enabled: 'Enabled', limit: '3', period: 'Weekly', updated: 'Nov 24 · E. Vance' },
+        { feature: 'ai_plan_generation', plan: 'Premium', enabled: 'Enabled', limit: '50', period: 'Monthly', updated: 'Nov 10 · M. Chen' },
+        { feature: 'ai_study_assistant', plan: 'Free Core', enabled: 'Enabled', limit: '15', period: 'Weekly', updated: 'Nov 24 · E. Vance' },
+        { feature: 'ai_study_assistant', plan: 'Premium', enabled: 'Enabled', limit: '300', period: 'Monthly', updated: 'Nov 10 · M. Chen' },
+        { feature: 'multi_week_horizon', plan: 'Free Core', enabled: 'Disabled', limit: '0', period: 'None', updated: 'Sep 01 · M. Chen' },
+        { feature: 'multi_week_horizon', plan: 'Premium', enabled: 'Enabled', limit: 'Unlimited', period: 'Unlimited', updated: 'Nov 10 · M. Chen' }
+      ];
+
+      const tbody = document.getElementById('quota-tbody');
+      const planFilter = document.getElementById('plan-filter');
+      const saveBtn = document.getElementById('save-changes-btn');
+      const confirmPanel = document.getElementById('confirm-entitlement-panel');
+      const closeConfirmBtn = document.getElementById('close-confirm-btn');
+      const cancelConfirmBtn = document.getElementById('cancel-confirm-btn');
+      const applyConfirmBtn = document.getElementById('apply-confirm-btn');
+      const changeReason = document.getElementById('change-reason');
+      const auditNoteError = document.getElementById('audit-note-error');
+      const savedToast = document.getElementById('saved-toast');
+      const dismissToastBtn = document.getElementById('dismiss-toast-btn');
+      const auditTbody = document.getElementById('audit-tbody');
+
+      function renderTable() {
+        const pf = planFilter.value;
+        const filtered = rules.filter((r) => pf === 'all' || r.plan === pf);
+
+        tbody.innerHTML = filtered.map((r, i) => `
+          <tr class="hover:bg-background/60">
+            <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">${r.feature}</td>
+            <td class="px-4 py-3 text-text-secondary whitespace-nowrap">${r.plan}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <select aria-label="Status for ${r.feature} on ${r.plan}" class="h-8 pl-2.5 pr-7 rounded border border-border bg-surface font-label text-label-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Enabled" ${r.enabled === 'Enabled' ? 'selected' : ''}>Enabled</option>
+                <option value="Disabled" ${r.enabled === 'Disabled' ? 'selected' : ''}>Disabled</option>
+              </select>
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <input type="text" aria-label="Quota limit for ${r.feature} on ${r.plan}" value="${r.limit}" class="h-8 w-24 px-2.5 rounded border border-border bg-surface font-body text-body-sm text-primary-navy tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <select aria-label="Quota period for ${r.feature} on ${r.plan}" class="h-8 pl-2.5 pr-7 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Daily" ${r.period === 'Daily' ? 'selected' : ''}>Daily</option>
+                <option value="Weekly" ${r.period === 'Weekly' ? 'selected' : ''}>Weekly</option>
+                <option value="Monthly" ${r.period === 'Monthly' ? 'selected' : ''}>Monthly</option>
+                <option value="Unlimited" ${r.period === 'Unlimited' ? 'selected' : ''}>Unlimited</option>
+                <option value="None" ${r.period === 'None' ? 'selected' : ''}>None</option>
+              </select>
+            </td>
+            <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">${r.updated}</td>
+          </tr>
+        `).join('');
+      }
+
+      planFilter.addEventListener('change', renderTable);
+
+      saveBtn.addEventListener('click', function () {
+        auditNoteError.classList.add('hidden');
+        confirmPanel.classList.remove('hidden');
+        confirmPanel.classList.add('flex');
+      });
+
+      [closeConfirmBtn, cancelConfirmBtn].forEach((btn) => {
+        btn.addEventListener('click', function () {
+          confirmPanel.classList.add('hidden');
+          confirmPanel.classList.remove('flex');
+        });
+      });
+
+      applyConfirmBtn.addEventListener('click', function () {
+        const note = changeReason.value.trim();
+        if (!note) {
+          auditNoteError.classList.remove('hidden');
+          return;
+        }
+        auditNoteError.classList.add('hidden');
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">Nov 27, 2026 · 01:55</td>
+          <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Elena Vance</td>
+          <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Entitlement Policy v2026.11.27</td>
+          <td class="px-4 py-3 text-text-secondary">${note}</td>
+        `;
+        auditTbody.prepend(row);
+        changeReason.value = '';
+        confirmPanel.classList.add('hidden');
+        confirmPanel.classList.remove('flex');
+        savedToast.classList.remove('hidden');
+      });
+
+      dismissToastBtn.addEventListener('click', () => savedToast.classList.add('hidden'));
+
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

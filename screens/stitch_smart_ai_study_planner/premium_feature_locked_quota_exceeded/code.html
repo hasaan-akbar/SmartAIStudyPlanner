@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Feature Locked — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside class="hidden lg:flex w-64 bg-primary-navy text-on-primary-navy flex-col justify-between min-h-[1024px] shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center gap-2.5 px-2 pt-1 min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </span>
+          <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">Free Plan</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column (Preserved Planning Context underneath) -->
+    <div class="flex-1 flex flex-col min-w-0 relative">
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Study Planner</span>
+          <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+          <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Plan Configuration Draft</span>
+        </div>
+        <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+          <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+          <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+        </div>
+      </header>
+
+      <!-- Preserved In-Progress Study Planner Draft + Contextual Prompt -->
+      <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+        <!-- Preserved Context Summary Bar -->
+        <section class="bg-surface border border-border rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" aria-label="Preserved planning context">
+          <div class="flex items-start gap-3">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-subtle text-primary-navy shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_calendar</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Preserved Planning Draft</span>
+              <span class="font-body text-body-sm font-medium text-primary-navy">CS 229 &amp; MATH 104 — Upcoming Exam Priority (28-Day Horizon)</span>
+            </div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-sm self-start sm:self-center shrink-0">Draft Saved</span>
+        </section>
+
+        <!-- Contextual Feature Locked / Quota Exceeded Prompt Card -->
+        <section class="w-full max-w-2xl mx-auto bg-surface border border-border rounded-lg shadow-sm overflow-hidden flex flex-col" role="region" aria-labelledby="modal-title">
+
+          <!-- Variant Switcher Header -->
+          <div class="px-5 py-3 bg-surface-subtle border-b border-border flex flex-wrap items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Prompt Variant</span>
+            <div class="inline-flex items-center p-0.5 rounded bg-surface border border-border" role="group" aria-label="Switch prompt variant">
+              <button type="button" data-prompt-variant="locked" class="variant-btn px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">
+                Feature Locked
+              </button>
+              <button type="button" data-prompt-variant="exceeded" class="variant-btn px-2.5 py-1 rounded text-text-secondary hover:text-primary-navy font-label text-label-sm transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">
+                Quota Exceeded
+              </button>
+            </div>
+          </div>
+
+          <!-- Prompt Body -->
+          <div class="p-6 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <span id="modal-icon-wrap" class="inline-flex items-center justify-center w-10 h-10 rounded bg-soft-teal text-primary shrink-0">
+                  <span id="modal-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+                </span>
+                <div class="flex flex-col gap-0.5">
+                  <span id="modal-eyebrow" class="font-label text-label-sm text-primary uppercase tracking-wider">Premium Feature</span>
+                  <h1 id="modal-title" class="font-headline text-headline-md text-primary-navy">Extended Multi-Week Planning Horizon</h1>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm shrink-0">Free Plan</span>
+            </div>
+
+            <p id="modal-explanation" class="font-body text-body-md text-text-secondary">
+              28-day multi-week AI planning horizons are included with the <span class="font-medium text-primary-navy">Premium</span> plan and are not available on your current <span class="font-medium text-primary-navy">Free (Core Academic Workspace)</span> plan.
+            </p>
+
+            <!-- Relevant Premium Benefit Box -->
+            <div class="p-4 rounded bg-background border border-border flex flex-col gap-1.5">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">auto_awesome</span>
+                <span id="benefit-title" class="font-label text-label-md text-primary-navy">What Premium unlocks here</span>
+              </div>
+              <p id="benefit-desc" class="font-body text-body-sm text-text-secondary">
+                Plan across multi-week exam windows, automatically rebalance priorities when deadlines shift, and access your full-term plan history.
+              </p>
+            </div>
+
+            <!-- Preserved Context Assurance -->
+            <div class="p-3 rounded bg-soft-teal/40 border border-primary/25 flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">bookmark_added</span>
+              <span id="context-note" class="font-body text-body-sm text-primary-navy">
+                Your current study planner draft (CS 229 &amp; MATH 104) is saved and will remain intact.
+              </span>
+            </div>
+          </div>
+
+          <!-- Prompt Footer Actions -->
+          <div class="px-6 py-4 bg-surface-subtle border-t border-border flex flex-wrap items-center justify-between gap-3">
+            <a id="return-btn" href="#planner-draft" class="h-10 px-4 inline-flex items-center justify-center rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">
+              Return to Study Planner
+            </a>
+            <div class="flex items-center gap-2.5">
+              <a id="secondary-link" href="#compare" class="h-10 px-3.5 inline-flex items-center justify-center rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">
+                Compare Plans
+              </a>
+              <a href="#upgrade" class="h-10 px-4 inline-flex items-center justify-center gap-1.5 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">
+                <span>Upgrade to Premium</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+        </section>
+      </main>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const variants = {
+        locked: {
+          iconWrapClass: 'inline-flex items-center justify-center w-10 h-10 rounded bg-soft-teal text-primary shrink-0',
+          icon: 'lock',
+          eyebrowClass: 'font-label text-label-sm text-primary uppercase tracking-wider',
+          eyebrow: 'Premium Feature',
+          title: 'Extended Multi-Week Planning Horizon',
+          explanation: '28-day multi-week AI planning horizons are included with the Premium plan and are not available on your current Free (Core Academic Workspace) plan.',
+          benefitTitle: 'What Premium unlocks here',
+          benefitDesc: 'Plan across multi-week exam windows, automatically rebalance priorities when deadlines shift, and access your full-term plan history.',
+          contextNote: 'Your current study planner draft (CS 229 & MATH 104) is saved and will remain intact.',
+          secondaryText: 'Compare Plans'
+        },
+        exceeded: {
+          iconWrapClass: 'inline-flex items-center justify-center w-10 h-10 rounded bg-soft-amber text-on-soft-amber shrink-0',
+          icon: 'hourglass_disabled',
+          eyebrowClass: 'font-label text-label-sm text-warning uppercase tracking-wider',
+          eyebrow: 'Quota Exceeded',
+          title: 'AI Plan Generation Quota Reached',
+          explanation: 'You have used all available AI plan generations for this period on your Free plan. Your quota resets on Dec 01, 2026 at 00:00 UTC.',
+          benefitTitle: 'Need more generations this week?',
+          benefitDesc: 'Upgrading to Premium expands your AI plan generation quota so you can regenerate schedules whenever exam dates or priorities change.',
+          contextNote: 'Your draft is saved. You can also arrange sessions manually on your timetable without losing your setup.',
+          secondaryText: 'View Usage & Quotas'
+        }
+      };
+
+      document.querySelectorAll('.variant-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-prompt-variant');
+          const v = variants[key];
+          if (!v) return;
+
+          document.querySelectorAll('.variant-btn').forEach(function (b) {
+            b.className = (b === btn)
+              ? 'variant-btn px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary'
+              : 'variant-btn px-2.5 py-1 rounded text-text-secondary hover:text-primary-navy font-label text-label-sm transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary';
+          });
+
+          document.getElementById('modal-icon-wrap').className = v.iconWrapClass;
+          document.getElementById('modal-icon').textContent = v.icon;
+          const eyebrow = document.getElementById('modal-eyebrow');
+          eyebrow.className = v.eyebrowClass;
+          eyebrow.textContent = v.eyebrow;
+          document.getElementById('modal-title').textContent = v.title;
+          document.getElementById('modal-explanation').textContent = v.explanation;
+          document.getElementById('benefit-title').textContent = v.benefitTitle;
+          document.getElementById('benefit-desc').textContent = v.benefitDesc;
+          document.getElementById('context-note').textContent = v.contextNote;
+          document.getElementById('secondary-link').textContent = v.secondaryText;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

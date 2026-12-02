@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connected Services — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Settings</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Connected Services &amp; Integrations</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Page Heading & Settings Tabs -->
+        <section class="flex flex-col gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-primary-navy">Connected Services</h1>
+            <p class="font-body text-body-md text-text-secondary">
+              Manage external calendar feeds and review upcoming integrations. No external calendars are connected unless you explicitly enable them.
+            </p>
+          </div>
+
+          <!-- Settings Sub-Navigation -->
+          <nav aria-label="Settings sections" class="flex items-center gap-1 border-b border-border overflow-x-auto">
+            <a href="#profile" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Profile</a>
+            <a href="#academic" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Academic Preferences</a>
+            <a href="#schedule" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Schedule Preferences</a>
+            <a href="#notifications" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Notifications</a>
+            <a href="#security" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Security</a>
+            <a href="#connected" aria-current="page" class="px-3.5 py-2.5 border-b-2 border-primary font-label text-label-md text-primary-navy whitespace-nowrap">Connected Services</a>
+          </nav>
+        </section>
+
+        <!-- Status Feedback Banner -->
+        <div id="conn-status-banner" class="hidden p-4 rounded bg-soft-teal text-primary-navy flex items-center gap-3" role="status">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">info</span>
+          <span id="conn-status-text" class="font-body text-body-sm font-medium"></span>
+        </div>
+
+        <!-- Section 1: Connected Services -->
+        <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4" aria-labelledby="connected-heading">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-border">
+            <h2 id="connected-heading" class="font-headline text-title-md text-primary-navy">Connected services</h2>
+            <span id="connected-count-badge" class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm tabular-nums">0 connected</span>
+          </div>
+
+          <!-- Empty Connected State -->
+          <div id="connected-empty" class="p-6 rounded bg-background border border-border text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-[24px] text-text-secondary" aria-hidden="true">link_off</span>
+            <span class="font-label text-label-lg text-primary-navy">No external services connected</span>
+            <p class="font-body text-body-sm text-text-secondary max-w-md text-pretty">
+              Your study sessions and exam schedules stay inside Smart AI Study Planner until you connect an available integration below.
+            </p>
+          </div>
+
+          <!-- Active Connected Card (Hidden until ICS Feed is connected) -->
+          <div id="connected-ics-card" class="hidden p-4 rounded border border-primary/30 bg-soft-teal/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-soft-teal text-primary-navy shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rss_feed</span>
+              </span>
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-headline text-title-sm text-primary-navy">iCalendar (.ics) Read-Only Feed</span>
+                  <span class="px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm">Connected</span>
+                </div>
+                <span class="font-body text-body-sm text-text-secondary">
+                  Permissions: Read-only export of confirmed study sessions and exam dates. Cannot modify external calendars.
+                </span>
+              </div>
+            </div>
+            <button id="disconnect-ics-btn" type="button" class="h-9 px-3.5 rounded border border-error/40 bg-surface text-error hover:bg-soft-red font-label text-label-md shrink-0 self-start sm:self-center whitespace-nowrap">
+              Disconnect
+            </button>
+          </div>
+        </section>
+
+        <!-- Section 2: Available Integrations -->
+        <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4" aria-labelledby="available-heading">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-border">
+            <h2 id="available-heading" class="font-headline text-title-md text-primary-navy">Available integrations</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-sm">Ready to connect</span>
+          </div>
+
+          <div id="available-ics-row" class="p-4 rounded border border-border bg-background/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-border text-primary-navy shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+              </span>
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-headline text-title-sm text-primary-navy">iCalendar (.ics) Read-Only Feed</span>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm">Not connected</span>
+                </div>
+                <span class="font-body text-body-sm text-text-secondary text-pretty">
+                  Generates a private read-only calendar feed URL for confirmed study sessions and exams. Permissions: Read-only schedule export; no write access to your personal calendar.
+                </span>
+              </div>
+            </div>
+            <button id="connect-ics-btn" type="button" class="h-9 px-4 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md shrink-0 self-start sm:self-center whitespace-nowrap transition-colors duration-state-change">
+              Connect
+            </button>
+          </div>
+        </section>
+
+        <!-- Section 3: Not Yet Available Integrations (Future Releases) -->
+        <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4" aria-labelledby="future-heading">
+          <div class="flex flex-col gap-0.5 pb-3 border-b border-border">
+            <h2 id="future-heading" class="font-headline text-title-md text-primary-navy">Not yet available</h2>
+            <p class="font-body text-body-sm text-text-secondary">
+              Planned integrations for future releases. These services are not currently connected or active.
+            </p>
+          </div>
+
+          <div class="divide-y divide-border border border-border rounded">
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-subtle text-text-secondary shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+                </span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-label text-label-lg text-primary-navy">Google Calendar</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm">Not yet available</span>
+                  </div>
+                  <span class="font-body text-body-sm text-text-secondary">
+                    Planned: Two-way event sync and automatic busy-time import.
+                  </span>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-text-secondary shrink-0">Planned</span>
+            </div>
+
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-subtle text-text-secondary shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                </span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-label text-label-lg text-primary-navy">Microsoft Outlook / 365</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm">Not yet available</span>
+                  </div>
+                  <span class="font-body text-body-sm text-text-secondary">
+                    Planned: University Outlook calendar and exam schedule import.
+                  </span>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-text-secondary shrink-0">Planned</span>
+            </div>
+
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-subtle text-text-secondary shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+                </span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-label text-label-lg text-primary-navy">Canvas / Blackboard LMS</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm">Not yet available</span>
+                  </div>
+                  <span class="font-body text-body-sm text-text-secondary">
+                    Planned: Read-only import of course assignment due dates.
+                  </span>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-text-secondary shrink-0">Planned</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Disconnect Confirmation Modal -->
+  <div id="disconnect-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="disc-modal-title">
+    <div class="bg-surface border border-border rounded-md max-w-md w-full p-6 flex flex-col gap-4 shadow-lg">
+      <h2 id="disc-modal-title" class="font-headline text-title-md text-primary-navy">Disconnect iCalendar (.ics) Feed?</h2>
+      <p class="font-body text-body-sm text-text-secondary text-pretty">
+        Disconnecting will revoke the read-only feed URL. External calendar apps subscribed to this feed will stop receiving updates, while your saved sessions in Smart AI Study Planner remain intact.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="disc-cancel-btn" type="button" class="h-9 px-3.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md">Cancel</button>
+        <button id="disc-confirm-btn" type="button" class="h-9 px-3.5 rounded bg-error text-on-error hover:bg-primary-navy font-label text-label-md">Disconnect</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('workspace-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      var connectBtn = document.getElementById('connect-ics-btn');
+      var disconnectBtn = document.getElementById('disconnect-ics-btn');
+      var connectedEmpty = document.getElementById('connected-empty');
+      var connectedCard = document.getElementById('connected-ics-card');
+      var availableRow = document.getElementById('available-ics-row');
+      var countBadge = document.getElementById('connected-count-badge');
+      var banner = document.getElementById('conn-status-banner');
+      var bannerText = document.getElementById('conn-status-text');
+      var modal = document.getElementById('disconnect-modal');
+      var discCancel = document.getElementById('disc-cancel-btn');
+      var discConfirm = document.getElementById('disc-confirm-btn');
+
+      connectBtn.addEventListener('click', function () {
+        connectedEmpty.classList.add('hidden');
+        connectedCard.classList.remove('hidden');
+        availableRow.classList.add('hidden');
+        countBadge.textContent = '1 connected';
+        bannerText.textContent = 'iCalendar (.ics) Read-Only Feed connected. Only confirmed sessions and exams are exported.';
+        banner.classList.remove('hidden');
+      });
+
+      disconnectBtn.addEventListener('click', function () {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      discCancel.addEventListener('click', function () {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      discConfirm.addEventListener('click', function () {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        connectedCard.classList.add('hidden');
+        connectedEmpty.classList.remove('hidden');
+        availableRow.classList.remove('hidden');
+        countBadge.textContent = '0 connected';
+        bannerText.textContent = 'iCalendar (.ics) Read-Only Feed disconnected.';
+        banner.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress &amp; Analytics — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Analytics</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Recorded Study History &amp; Progress</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Page Heading + Date Range Selector + Data State Toggle -->
+        <section class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-primary-navy">Progress &amp; Study Analytics</h1>
+            <p class="font-body text-body-md text-text-secondary">
+              Metrics calculated from your completed focus sessions and task logs for <span id="active-range-text" class="font-medium text-primary-navy tabular-nums">Oct 28 – Nov 26, 2026</span>.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <!-- Date Range Selector -->
+            <div class="inline-flex p-1 rounded bg-surface-subtle border border-border" role="tablist" aria-label="Date range">
+              <button type="button" data-range="7d" role="tab" aria-selected="false" class="range-btn h-8 px-2.5 rounded text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap">Last 7 days</button>
+              <button type="button" data-range="30d" role="tab" aria-selected="true" class="range-btn h-8 px-2.5 rounded bg-surface text-primary-navy font-label text-label-md shadow-sm whitespace-nowrap">Last 30 days</button>
+              <button type="button" data-range="sem" role="tab" aria-selected="false" class="range-btn h-8 px-2.5 rounded text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap">Semester</button>
+            </div>
+
+            <!-- Empty State Preview Toggle -->
+            <button id="toggle-empty-btn" type="button" aria-pressed="false" class="h-10 px-3 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md whitespace-nowrap">
+              Preview empty state
+            </button>
+          </div>
+        </section>
+
+        <!-- POPULATED ANALYTICS CONTENT -->
+        <div id="populated-analytics" class="flex flex-col gap-6">
+
+          <!-- Compact Statistical Summaries (3 Cards) -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-4" aria-label="Key study metrics">
+            <div class="bg-surface border border-border rounded-md p-5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-text-secondary">Total study time</span>
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">schedule</span>
+              </div>
+              <div id="stat-total-hours" class="font-display text-headline-lg text-primary-navy tabular-nums">64.5 hrs</div>
+              <span class="font-body text-body-sm text-text-secondary tabular-nums">Oct 28 – Nov 26, 2026 · Avg 16.1 hrs/wk</span>
+            </div>
+
+            <div class="bg-surface border border-border rounded-md p-5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-text-secondary">Completed study sessions</span>
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">timer</span>
+              </div>
+              <div id="stat-sessions" class="font-display text-headline-lg text-primary-navy tabular-nums">48 sessions</div>
+              <span class="font-body text-body-sm text-text-secondary tabular-nums">4 skipped · 92% session completion</span>
+            </div>
+
+            <div class="bg-surface border border-border rounded-md p-5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-text-secondary">Task completion summary</span>
+                <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">task_alt</span>
+              </div>
+              <div id="stat-tasks" class="font-display text-headline-lg text-primary-navy tabular-nums">19 of 24 tasks</div>
+              <span class="font-body text-body-sm text-text-secondary tabular-nums">4 in progress · 1 overdue</span>
+            </div>
+          </section>
+
+          <!-- Charts Row 1: Weekly Study Hours Trend (Line Chart) + Subject-wise Distribution (Bar Chart) -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" aria-label="Study trends and subject distribution">
+
+            <!-- Weekly Study Hours Trend (Line Chart) -->
+            <div class="lg:col-span-7 bg-surface border border-border rounded-md p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <h2 class="font-headline text-title-md text-primary-navy">Weekly study hours trend</h2>
+                  <p class="font-body text-body-sm text-text-secondary tabular-nums">Oct 28 – Nov 26, 2026 · Unit: Hours logged</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-md text-primary-navy shrink-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                  <span>Actual hours</span>
+                </span>
+              </div>
+
+              <!-- Crisp SVG Line Chart with Axes, Units, and Labels -->
+              <div class="w-full overflow-x-auto">
+                <svg viewBox="0 0 560 220" class="w-full h-auto min-w-[420px]" role="img" aria-label="Line chart of weekly study hours from Week 44 to Week 47">
+                  <!-- Horizontal Grid Lines & Y-Axis Labels (Hours) -->
+                  <line x1="48" y1="24" x2="536" y2="24" stroke="#E2E8F0" stroke-width="1"></line>
+                  <text x="40" y="28" text-anchor="end" fill="#334155" font-size="11" font-family="Inter, sans-serif">20h</text>
+
+                  <line x1="48" y1="68" x2="536" y2="68" stroke="#E2E8F0" stroke-width="1"></line>
+                  <text x="40" y="72" text-anchor="end" fill="#334155" font-size="11" font-family="Inter, sans-serif">15h</text>
+
+                  <line x1="48" y1="112" x2="536" y2="112" stroke="#E2E8F0" stroke-width="1"></line>
+                  <text x="40" y="116" text-anchor="end" fill="#334155" font-size="11" font-family="Inter, sans-serif">10h</text>
+
+                  <line x1="48" y1="156" x2="536" y2="156" stroke="#E2E8F0" stroke-width="1"></line>
+                  <text x="40" y="160" text-anchor="end" fill="#334155" font-size="11" font-family="Inter, sans-serif">5h</text>
+
+                  <line x1="48" y1="184" x2="536" y2="184" stroke="#CBD5E1" stroke-width="1"></line>
+                  <text x="40" y="188" text-anchor="end" fill="#334155" font-size="11" font-family="Inter, sans-serif">0h</text>
+
+                  <!-- Polyline: Wk44=14.0h (y=77), Wk45=16.5h (y=55), Wk46=15.0h (y=68), Wk47=19.0h (y=33) -->
+                  <polyline fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="100,77 228,55 356,68 484,33"></polyline>
+
+                  <!-- Data Points & Value Labels -->
+                  <circle cx="100" cy="77" r="4.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"></circle>
+                  <text x="100" y="66" text-anchor="middle" fill="#14243A" font-size="11" font-weight="600" font-family="Inter, sans-serif">14.0h</text>
+
+                  <circle cx="228" cy="55" r="4.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"></circle>
+                  <text x="228" y="44" text-anchor="middle" fill="#14243A" font-size="11" font-weight="600" font-family="Inter, sans-serif">16.5h</text>
+
+                  <circle cx="356" cy="68" r="4.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"></circle>
+                  <text x="356" y="57" text-anchor="middle" fill="#14243A" font-size="11" font-weight="600" font-family="Inter, sans-serif">15.0h</text>
+
+                  <circle cx="484" cy="33" r="4.5" fill="#0F766E" stroke="#0F766E" stroke-width="2"></circle>
+                  <text x="484" y="22" text-anchor="middle" fill="#14243A" font-size="11" font-weight="600" font-family="Inter, sans-serif">19.0h</text>
+
+                  <!-- X-Axis Date Labels -->
+                  <text x="100" y="204" text-anchor="middle" fill="#334155" font-size="11" font-family="Inter, sans-serif">Oct 28–Nov 3</text>
+                  <text x="228" y="204" text-anchor="middle" fill="#334155" font-size="11" font-family="Inter, sans-serif">Nov 4–10</text>
+                  <text x="356" y="204" text-anchor="middle" fill="#334155" font-size="11" font-family="Inter, sans-serif">Nov 11–17</text>
+                  <text x="484" y="204" text-anchor="middle" fill="#334155" font-size="11" font-family="Inter, sans-serif">Nov 18–26</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Subject-wise Study Distribution (Horizontal Bar Chart) -->
+            <div class="lg:col-span-5 bg-surface border border-border rounded-md p-6 flex flex-col justify-between gap-4">
+              <div>
+                <h2 class="font-headline text-title-md text-primary-navy">Subject-wise study distribution</h2>
+                <p class="font-body text-body-sm text-text-secondary tabular-nums">Oct 28 – Nov 26, 2026 · Total: 64.5 hrs</p>
+              </div>
+
+              <div class="flex flex-col gap-4" role="list" aria-label="Hours logged by subject">
+                <div class="flex flex-col gap-1.5" role="listitem">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-primary-navy">CS 301 · Algorithms</span>
+                    <span class="font-label text-label-md text-primary-navy tabular-nums">21.5 hrs (33%)</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-surface-subtle overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 86%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5" role="listitem">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-primary-navy">CS 340 · Database Systems</span>
+                    <span class="font-label text-label-md text-primary-navy tabular-nums">17.0 hrs (26%)</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-surface-subtle overflow-hidden">
+                    <div class="h-full bg-warning rounded-full" style="width: 68%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5" role="listitem">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-primary-navy">STAT 310 · Applied Stats</span>
+                    <span class="font-label text-label-md text-primary-navy tabular-nums">14.5 hrs (23%)</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-surface-subtle overflow-hidden">
+                    <div class="h-full bg-primary-navy rounded-full" style="width: 58%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5" role="listitem">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-primary-navy">MATH 240 · Linear Algebra</span>
+                    <span class="font-label text-label-md text-primary-navy tabular-nums">11.5 hrs (18%)</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-surface-subtle overflow-hidden">
+                    <div class="h-full bg-success rounded-full" style="width: 46%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <span class="font-body text-body-sm text-text-secondary">
+                Calculated from 48 completed focus timer sessions.
+              </span>
+            </div>
+          </section>
+
+          <!-- Charts Row 2: Planned vs Actual Study Time (Grouped Bar Chart) + Productivity Insights -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" aria-label="Planned vs actual hours and insights">
+
+            <!-- Planned vs Actual Study Time (Grouped Bar Chart) -->
+            <div class="lg:col-span-7 bg-surface border border-border rounded-md p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <h2 class="font-headline text-title-md text-primary-navy">Planned vs. actual study time</h2>
+                  <p class="font-body text-body-sm text-text-secondary tabular-nums">Oct 28 – Nov 26, 2026 · Unit: Hours</p>
+                </div>
+                <div class="flex items-center gap-4 shrink-0">
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-md text-text-secondary">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-border" aria-hidden="true"></span>
+                    <span>Planned</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-md text-primary-navy">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-primary" aria-hidden="true"></span>
+                    <span>Actual</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="w-full overflow-x-auto">
+                <svg viewBox="0 0 560 210" class="w-full h-auto min-w-[420px]" role="img" aria-label="Grouped bar chart comparing planned and actual study hours per subject">
+                  <!-- Y-Axis Grid -->
+                  <line x1="48" y1="24" x2="536" y2="24" stroke="#E2E8F0" stroke-width="1"></line>
+                  <text x="40" y="28" text-anchor="end" fill="#334155" font-size="11" font-family="Inter, sans-serif">25h</text>
+
+                  <line x1="48" y1="84" x2="536" y2="84" stroke="#E2E8F0" stroke-width="1"></line>
+                  <text x="40" y="88" text-anchor="end" fill="#334155" font-size="11" font-family="Inter, sans-serif">15h</text>
+
+                  <line x1="48" y1="144" x2="536" y2="144" stroke="#E2E8F0" stroke-width="1"></line>
+                  <text x="40" y="148" text-anchor="end" fill="#334155" font-size="11" font-family="Inter, sans-serif">5h</text>
+
+                  <line x1="48" y1="174" x2="536" y2="174" stroke="#CBD5E1" stroke-width="1"></line>
+                  <text x="40" y="178" text-anchor="end" fill="#334155" font-size="11" font-family="Inter, sans-serif">0h</text>
+
+                  <!-- CS 301: Planned 24h (h=144, y=30), Actual 21.5h (h=129, y=45) -->
+                  <rect x="82" y="30" width="24" height="144" rx="3" fill="#CBD5E1"></rect>
+                  <rect x="110" y="45" width="24" height="129" rx="3" fill="#0F766E"></rect>
+                  <text x="108" y="196" text-anchor="middle" fill="#14243A" font-size="11" font-weight="600" font-family="Inter, sans-serif">CS 301</text>
+
+                  <!-- CS 340: Planned 20h (h=120, y=54), Actual 17.0h (h=102, y=72) -->
+                  <rect x="200" y="54" width="24" height="120" rx="3" fill="#CBD5E1"></rect>
+                  <rect x="228" y="72" width="24" height="102" rx="3" fill="#0F766E"></rect>
+                  <text x="226" y="196" text-anchor="middle" fill="#14243A" font-size="11" font-weight="600" font-family="Inter, sans-serif">CS 340</text>
+
+                  <!-- STAT 310: Planned 16h (h=96, y=78), Actual 14.5h (h=87, y=87) -->
+                  <rect x="318" y="78" width="24" height="96" rx="3" fill="#CBD5E1"></rect>
+                  <rect x="346" y="87" width="24" height="87" rx="3" fill="#0F766E"></rect>
+                  <text x="344" y="196" text-anchor="middle" fill="#14243A" font-size="11" font-weight="600" font-family="Inter, sans-serif">STAT 310</text>
+
+                  <!-- MATH 240: Planned 14h (h=84, y=90), Actual 11.5h (h=69, y=105) -->
+                  <rect x="436" y="90" width="24" height="84" rx="3" fill="#CBD5E1"></rect>
+                  <rect x="464" y="105" width="24" height="69" rx="3" fill="#0F766E"></rect>
+                  <text x="462" y="196" text-anchor="middle" fill="#14243A" font-size="11" font-weight="600" font-family="Inter, sans-serif">MATH 240</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Productivity Insights (Strictly grounded in persisted user records) -->
+            <div class="lg:col-span-5 bg-surface border border-border rounded-md p-6 flex flex-col gap-4">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">insights</span>
+                <h2 class="font-headline text-title-md text-primary-navy">Productivity insights</h2>
+              </div>
+
+              <ul class="flex flex-col gap-3">
+                <li class="p-3.5 rounded bg-background border border-border flex flex-col gap-1">
+                  <span class="font-label text-label-md text-primary-navy">Morning completion rate: 92%</span>
+                  <span class="font-body text-body-sm text-text-secondary text-pretty">
+                    22 of 24 sessions started before 12:00 were completed, compared to 15 of 21 sessions after 18:00.
+                  </span>
+                </li>
+
+                <li class="p-3.5 rounded bg-background border border-border flex flex-col gap-1">
+                  <span class="font-label text-label-md text-primary-navy">4 skipped sessions on Thursdays</span>
+                  <span class="font-body text-body-sm text-text-secondary text-pretty">
+                    All 4 skipped blocks occurred between 18:00–20:00 on Thursdays during Oct 28 – Nov 26.
+                  </span>
+                </li>
+
+                <li class="p-3.5 rounded bg-background border border-border flex flex-col gap-1">
+                  <span class="font-label text-label-md text-primary-navy">Average session length: 81 min</span>
+                  <span class="font-body text-body-sm text-text-secondary text-pretty">
+                    Actual elapsed duration averaged 90% of your 90 min planned blocks across 48 sessions.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Historical Progress Table -->
+          <section class="bg-surface border border-border rounded-md overflow-hidden" aria-labelledby="history-heading">
+            <div class="px-6 py-4 border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <h2 id="history-heading" class="font-headline text-title-md text-primary-navy">Historical progress by week</h2>
+              <span class="font-body text-body-sm text-text-secondary tabular-nums">Oct 28 – Nov 26, 2026</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border bg-surface-subtle/60">
+                    <th class="px-6 py-3 font-label text-label-md text-text-secondary">Week</th>
+                    <th class="px-6 py-3 font-label text-label-md text-text-secondary">Planned Hours</th>
+                    <th class="px-6 py-3 font-label text-label-md text-text-secondary">Actual Hours</th>
+                    <th class="px-6 py-3 font-label text-label-md text-text-secondary">Sessions Completed</th>
+                    <th class="px-6 py-3 font-label text-label-md text-text-secondary">Tasks Finished</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border font-body text-body-sm text-primary-navy">
+                  <tr>
+                    <td class="px-6 py-3.5 font-medium tabular-nums">Nov 18 – Nov 26</td>
+                    <td class="px-6 py-3.5 tabular-nums">20.0 hrs</td>
+                    <td class="px-6 py-3.5 tabular-nums font-medium">19.0 hrs</td>
+                    <td class="px-6 py-3.5 tabular-nums">14 of 15</td>
+                    <td class="px-6 py-3.5 tabular-nums">6 tasks</td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-3.5 font-medium tabular-nums">Nov 11 – Nov 17</td>
+                    <td class="px-6 py-3.5 tabular-nums">18.0 hrs</td>
+                    <td class="px-6 py-3.5 tabular-nums font-medium">15.0 hrs</td>
+                    <td class="px-6 py-3.5 tabular-nums">11 of 13</td>
+                    <td class="px-6 py-3.5 tabular-nums">5 tasks</td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-3.5 font-medium tabular-nums">Nov 4 – Nov 10</td>
+                    <td class="px-6 py-3.5 tabular-nums">18.0 hrs</td>
+                    <td class="px-6 py-3.5 tabular-nums font-medium">16.5 hrs</td>
+                    <td class="px-6 py-3.5 tabular-nums">12 of 13</td>
+                    <td class="px-6 py-3.5 tabular-nums">4 tasks</td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-3.5 font-medium tabular-nums">Oct 28 – Nov 3</td>
+                    <td class="px-6 py-3.5 tabular-nums">18.0 hrs</td>
+                    <td class="px-6 py-3.5 tabular-nums font-medium">14.0 hrs</td>
+                    <td class="px-6 py-3.5 tabular-nums">11 of 11</td>
+                    <td class="px-6 py-3.5 tabular-nums">4 tasks</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- INSUFFICIENT HISTORY EMPTY STATE (Hidden by default) -->
+        <section id="empty-analytics" class="hidden bg-surface border border-border rounded-md p-10 text-center flex flex-col items-center gap-4" aria-label="Insufficient study history">
+          <div class="w-12 h-12 rounded-full bg-soft-teal text-primary-navy flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bar_chart</span>
+          </div>
+          <div class="flex flex-col gap-1.5 max-w-md">
+            <h2 class="font-headline text-headline-sm text-primary-navy">Not enough study history yet</h2>
+            <p class="font-body text-body-sm text-text-secondary text-pretty">
+              Complete at least two focus study sessions in this date range to see weekly hours trends, subject breakdowns, and planned-versus-actual comparisons.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <a href="#sessions" class="h-10 px-4 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span>Start Focus Session</span>
+            </a>
+            <button id="restore-populated-btn" type="button" class="h-10 px-4 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-lg">
+              Show recorded data
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('workspace-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      var ranges = {
+        '7d': { label: 'Nov 20 – Nov 26, 2026', hours: '19.0 hrs', sessions: '14 sessions', tasks: '6 of 9 tasks' },
+        '30d': { label: 'Oct 28 – Nov 26, 2026', hours: '64.5 hrs', sessions: '48 sessions', tasks: '19 of 24 tasks' },
+        'sem': { label: 'Sep 1 – Nov 26, 2026', hours: '182.0 hrs', sessions: '136 sessions', tasks: '52 of 57 tasks' }
+      };
+
+      var rangeText = document.getElementById('active-range-text');
+      var statHours = document.getElementById('stat-total-hours');
+      var statSessions = document.getElementById('stat-sessions');
+      var statTasks = document.getElementById('stat-tasks');
+
+      document.querySelectorAll('.range-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-range');
+          document.querySelectorAll('.range-btn').forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'range-btn h-8 px-2.5 rounded bg-surface text-primary-navy font-label text-label-md shadow-sm whitespace-nowrap'
+              : 'range-btn h-8 px-2.5 rounded text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap';
+          });
+          if (ranges[key]) {
+            rangeText.textContent = ranges[key].label;
+            statHours.textContent = ranges[key].hours;
+            statSessions.textContent = ranges[key].sessions;
+            statTasks.textContent = ranges[key].tasks;
+          }
+        });
+      });
+
+      var toggleEmptyBtn = document.getElementById('toggle-empty-btn');
+      var restoreBtn = document.getElementById('restore-populated-btn');
+      var populatedEl = document.getElementById('populated-analytics');
+      var emptyEl = document.getElementById('empty-analytics');
+      var showingEmpty = false;
+
+      function setEmpty(val) {
+        showingEmpty = val;
+        toggleEmptyBtn.setAttribute('aria-pressed', String(val));
+        toggleEmptyBtn.textContent = val ? 'Show recorded data' : 'Preview empty state';
+        populatedEl.classList.toggle('hidden', val);
+        emptyEl.classList.toggle('hidden', !val);
+      }
+
+      if (toggleEmptyBtn) toggleEmptyBtn.addEventListener('click', function () { setEmpty(!showingEmpty); });
+      if (restoreBtn) restoreBtn.addEventListener('click', function () { setEmpty(false); });
+    })();
+  </script>
+
+
+</body></html>

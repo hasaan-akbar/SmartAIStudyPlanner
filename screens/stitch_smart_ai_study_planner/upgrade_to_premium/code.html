@@ -1,0 +1,614 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upgrade to Premium — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Settings</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Upgrade to Premium</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Page Heading & Settings Sub-Nav -->
+        <section class="flex flex-col gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-primary-navy">Upgrade to Premium</h1>
+            <p class="font-body text-body-md text-text-secondary">
+              Expand your AI planning capacity, analytics depth, and plan history on your existing student account.
+            </p>
+          </div>
+
+          <nav aria-label="Settings sections" class="flex items-center gap-1 border-b border-border overflow-x-auto">
+            <a href="#profile" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Profile</a>
+            <a href="#academic" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Academic Preferences</a>
+            <a href="#schedule" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Schedule Preferences</a>
+            <a href="#notifications" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Notifications</a>
+            <a href="#security" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Security</a>
+            <a href="#connected" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Connected Services</a>
+            <a href="#data-privacy" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Data &amp; Privacy</a>
+            <a href="#plan-billing" aria-current="page" class="px-3.5 py-2.5 border-b-2 border-primary font-label text-label-md text-primary-navy whitespace-nowrap">Plan &amp; Billing</a>
+          </nav>
+        </section>
+
+        <!-- Upgrade Confirmation Status Banner (shown after confirming upgrade in prototype) -->
+        <div id="upgrade-status-banner" class="hidden p-4 rounded bg-soft-green text-primary-navy border border-success/30 flex items-start gap-3" role="status">
+          <span class="material-symbols-outlined text-[20px] text-on-soft-green shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+          <span id="upgrade-status-text" class="font-body text-body-sm font-medium"></span>
+        </div>
+
+        <!-- Current Free Plan Status + Usage Overview -->
+        <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-5" aria-labelledby="current-plan-heading">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border">
+            <div class="flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-subtle text-primary-navy shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
+              </span>
+              <div class="flex flex-col gap-0.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 id="current-plan-heading" class="font-headline text-title-md text-primary-navy">Current plan: Free</h2>
+                  <span id="current-plan-badge" class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm">Active</span>
+                </div>
+                <p class="font-body text-body-sm text-text-secondary">
+                  Core Academic Workspace on <span class="font-medium text-primary-navy">elena.sato@stanford.edu</span>. Upgrading keeps all existing subjects, tasks, and study history intact.
+                </p>
+              </div>
+            </div>
+            <span class="font-label text-label-md text-text-secondary whitespace-nowrap self-start sm:self-center">$0 / month</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-text-secondary uppercase">Active subjects</span>
+                <span class="font-label text-label-md text-primary-navy tabular-nums">5 / 6</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-border overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width: 83%"></div>
+              </div>
+              <span class="font-body text-body-sm text-text-secondary">Free limit: 6 active subjects</span>
+            </div>
+
+            <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-text-secondary uppercase">AI plan generations</span>
+                <span class="font-label text-label-md text-primary-navy tabular-nums">2 / 3 this week</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-border overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width: 67%"></div>
+              </div>
+              <span class="font-body text-body-sm text-text-secondary">Resets Monday at 00:00 UTC</span>
+            </div>
+
+            <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-text-secondary uppercase">Plan history window</span>
+                <span class="font-label text-label-md text-primary-navy tabular-nums">14 days</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-border overflow-hidden">
+                <div class="h-full bg-primary-navy rounded-full" style="width: 100%"></div>
+              </div>
+              <span class="font-body text-body-sm text-text-secondary">Older weekly plans archived</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Premium Plan Conversion Card (Navy & Teal Subtle Emphasis) -->
+        <section class="bg-surface border-2 border-primary rounded-md overflow-hidden flex flex-col" aria-labelledby="premium-offer-heading">
+          <!-- Subtle Navy Header Strip -->
+          <div class="bg-primary-navy text-on-primary-navy px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase tracking-wider">Premium</span>
+                <span class="font-label text-label-sm text-on-primary-navy/80">Expanded AI &amp; Analytics</span>
+              </div>
+              <h2 id="premium-offer-heading" class="font-headline text-headline-md text-on-primary-navy">
+                Built for full course loads and exam weeks
+              </h2>
+            </div>
+
+            <!-- Billing Cycle Toggle (Transparent, no fake discounts) -->
+            <div class="inline-flex items-center p-1 rounded bg-on-primary-navy/10 border border-on-primary-navy/15 self-start md:self-center shrink-0" role="group" aria-label="Billing cycle">
+              <button id="cycle-monthly-btn" type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-on-primary-navy">
+                Monthly
+              </button>
+              <button id="cycle-annual-btn" type="button" class="px-3 py-1.5 rounded text-on-primary-navy/80 hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-on-primary-navy">
+                Annual
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6 flex flex-col gap-6">
+            <!-- Price & CTA Row -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-5 border-b border-border">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline gap-2">
+                  <span id="premium-price-amount" class="font-headline text-display-lg-mobile text-primary-navy tabular-nums">$9</span>
+                  <span id="premium-price-period" class="font-body text-body-md text-text-secondary">/ month</span>
+                </div>
+                <p id="premium-billing-note" class="font-body text-body-sm text-text-secondary">
+                  Billed monthly. Cancel anytime from Plan &amp; Billing with no cancellation fee.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="#plan-comparison" class="h-10 px-4 inline-flex items-center justify-center rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-lg transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap">
+                  Compare Free vs. Premium
+                </a>
+                <button id="open-upgrade-dialog-btn" type="button" class="h-10 px-5 inline-flex items-center justify-center gap-2 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-lg transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap">
+                  <span>Upgrade to Premium</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Premium Benefits Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="p-4 rounded bg-background border border-border flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-soft-teal text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                  </span>
+                  <h3 class="font-headline text-title-sm text-primary-navy">Expanded AI planning</h3>
+                </div>
+                <p class="font-body text-body-sm text-text-secondary">
+                  Generate and regenerate study plans whenever syllabi shift, with automatic priority rebalancing around upcoming exams.
+                </p>
+              </div>
+
+              <div class="p-4 rounded bg-background border border-border flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-soft-teal text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                  </span>
+                  <h3 class="font-headline text-title-sm text-primary-navy">Higher usage limits</h3>
+                </div>
+                <p class="font-body text-body-sm text-text-secondary">
+                  Expanded capacity for active subjects, concurrent tasks, and weekly AI plan generations across heavy semesters.
+                </p>
+              </div>
+
+              <div class="p-4 rounded bg-background border border-border flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-soft-teal text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+                  </span>
+                  <h3 class="font-headline text-title-sm text-primary-navy">Extended plan history</h3>
+                </div>
+                <p class="font-body text-body-sm text-text-secondary">
+                  Access your complete archive of past weekly study plans, schedule revisions, and completed term records beyond 14 days.
+                </p>
+              </div>
+
+              <div class="p-4 rounded bg-background border border-border flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-soft-teal text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+                  </span>
+                  <h3 class="font-headline text-title-sm text-primary-navy">Advanced analytics</h3>
+                </div>
+                <p class="font-body text-body-sm text-text-secondary">
+                  Review subject-level time distribution, planned vs. actual adherence comparisons, and multi-week study consistency trends.
+                </p>
+              </div>
+
+              <div class="p-4 rounded bg-background border border-border flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-soft-teal text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>
+                  </span>
+                  <h3 class="font-headline text-title-sm text-primary-navy">Configurable reminders</h3>
+                </div>
+                <p class="font-body text-body-sm text-text-secondary">
+                  Set custom lead-time windows for exam prep alerts and multi-stage deadline reminders tailored to each subject.
+                </p>
+              </div>
+
+              <div class="p-4 rounded bg-background border border-border flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-soft-teal text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span>
+                  </span>
+                  <h3 class="font-headline text-title-sm text-primary-navy">Additional export tools</h3>
+                </div>
+                <p class="font-body text-body-sm text-text-secondary">
+                  Export confirmed study timetables and focus session logs in structured PDF or CSV formats where supported.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Free vs. Premium Comparison Table -->
+        <section id="plan-comparison" class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-labelledby="comparison-heading">
+          <div class="px-6 py-4 border-b border-border flex flex-col gap-0.5">
+            <h2 id="comparison-heading" class="font-headline text-title-md text-primary-navy">Compare Free and Premium</h2>
+            <p class="font-body text-body-sm text-text-secondary">
+              Your core workspace stays free. Premium expands limits, AI planning frequency, history depth, and analytics.
+            </p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th scope="col" class="px-6 py-3 font-label text-label-md text-text-secondary">Capability</th>
+                  <th scope="col" class="px-6 py-3 font-label text-label-md text-primary-navy">Free (Current)</th>
+                  <th scope="col" class="px-6 py-3 font-label text-label-md text-primary">Premium</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border bg-surface">
+                <tr>
+                  <td class="px-6 py-3.5 font-body text-body-md text-primary-navy">Subjects, tasks, exams &amp; focus timer</td>
+                  <td class="px-6 py-3.5 font-body text-body-sm text-text-secondary">Up to 6 active subjects</td>
+                  <td class="px-6 py-3.5 font-body text-body-sm text-primary-navy font-medium">Expanded subject &amp; task capacity</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-3.5 font-body text-body-md text-primary-navy">AI study plan generation</td>
+                  <td class="px-6 py-3.5 font-body text-body-sm text-text-secondary">3 generations per week</td>
+                  <td class="px-6 py-3.5 font-body text-body-sm text-primary-navy font-medium">Expanded generations &amp; priority rebalancing</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-3.5 font-body text-body-md text-primary-navy">Plan &amp; session history</td>
+                  <td class="px-6 py-3.5 font-body text-body-sm text-text-secondary">Last 14 days</td>
+                  <td class="px-6 py-3.5 font-body text-body-sm text-primary-navy font-medium">Extended full-term &amp; multi-semester archive</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-3.5 font-body text-body-md text-primary-navy">Progress &amp; analytics</td>
+                  <td class="px-6 py-3.5 font-body text-body-sm text-text-secondary">Basic weekly hours &amp; task summary</td>
+                  <td class="px-6 py-3.5 font-body text-body-sm text-primary-navy font-medium">Subject breakdown, planned vs. actual &amp; trends</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-3.5 font-body text-body-md text-primary-navy">Reminder lead-time controls</td>
+                  <td class="px-6 py-3.5 font-body text-body-sm text-text-secondary">Standard presets</td>
+                  <td class="px-6 py-3.5 font-body text-body-sm text-primary-navy font-medium">Custom per-exam &amp; deadline alert windows</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-3.5 font-body text-body-md text-primary-navy">Schedule &amp; log exports (PDF/CSV)</td>
+                  <td class="px-6 py-3.5 font-body text-body-sm text-text-secondary">Not included</td>
+                  <td class="px-6 py-3.5 font-body text-body-sm text-primary-navy font-medium">Included where supported</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Upgrade Confirmation Dialog -->
+  <div id="upgrade-dialog" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="upgrade-dialog-title">
+    <div class="w-full max-w-md bg-surface border border-border rounded-lg shadow-lg overflow-hidden flex flex-col">
+      <div class="px-5 py-4 bg-primary-navy text-on-primary-navy flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-soft-teal" aria-hidden="true">workspace_premium</span>
+          <h3 id="upgrade-dialog-title" class="font-headline text-title-md text-on-primary-navy">Confirm Premium upgrade</h3>
+        </div>
+        <button id="upgrade-dialog-close" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-5 flex flex-col gap-4">
+        <div class="p-3.5 rounded bg-background border border-border flex items-center justify-between gap-3">
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-primary-navy">Smart AI Study Planner — Premium</span>
+            <span id="dialog-cycle-summary" class="font-body text-body-sm text-text-secondary">Monthly plan for elena.sato@stanford.edu</span>
+          </div>
+          <span id="dialog-price-summary" class="font-headline text-title-md text-primary-navy tabular-nums">$9 / mo</span>
+        </div>
+
+        <ul class="flex flex-col gap-1.5 font-body text-body-sm text-text-secondary list-disc pl-5">
+          <li>Expanded AI planning, higher usage limits, and full history unlock immediately on your existing account.</li>
+          <li>Your current subjects, tasks, exams, and study sessions remain unchanged.</li>
+          <li>You can cancel anytime from Plan &amp; Billing; access continues through the end of the current period.</li>
+        </ul>
+      </div>
+      <div class="px-5 py-4 bg-surface-subtle border-t border-border flex items-center justify-end gap-2.5">
+        <button id="upgrade-dialog-cancel" type="button" class="h-9 px-3.5 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">
+          Cancel
+        </button>
+        <button id="upgrade-dialog-confirm" type="button" class="h-9 px-4 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">
+          Confirm Upgrade
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('workspace-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Billing cycle toggle
+      const monthlyBtn = document.getElementById('cycle-monthly-btn');
+      const annualBtn = document.getElementById('cycle-annual-btn');
+      const priceAmount = document.getElementById('premium-price-amount');
+      const pricePeriod = document.getElementById('premium-price-period');
+      const billingNote = document.getElementById('premium-billing-note');
+      const dialogCycleSummary = document.getElementById('dialog-cycle-summary');
+      const dialogPriceSummary = document.getElementById('dialog-price-summary');
+
+      let selectedCycle = 'monthly';
+
+      function setCycle(cycle) {
+        selectedCycle = cycle;
+        if (cycle === 'monthly') {
+          monthlyBtn.className = 'px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-on-primary-navy';
+          annualBtn.className = 'px-3 py-1.5 rounded text-on-primary-navy/80 hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-on-primary-navy';
+          priceAmount.textContent = '$9';
+          pricePeriod.textContent = '/ month';
+          billingNote.textContent = 'Billed monthly. Cancel anytime from Plan & Billing with no cancellation fee.';
+          dialogCycleSummary.textContent = 'Monthly plan for elena.sato@stanford.edu';
+          dialogPriceSummary.textContent = '$9 / mo';
+        } else {
+          annualBtn.className = 'px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-on-primary-navy';
+          monthlyBtn.className = 'px-3 py-1.5 rounded text-on-primary-navy/80 hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-on-primary-navy';
+          priceAmount.textContent = '$79';
+          pricePeriod.textContent = '/ year';
+          billingNote.textContent = 'Billed annually ($6.58 / month equivalent). Cancel anytime from Plan & Billing.';
+          dialogCycleSummary.textContent = 'Annual plan for elena.sato@stanford.edu';
+          dialogPriceSummary.textContent = '$79 / yr';
+        }
+      }
+
+      monthlyBtn.addEventListener('click', function () { setCycle('monthly'); });
+      annualBtn.addEventListener('click', function () { setCycle('annual'); });
+
+      // Upgrade confirmation dialog
+      const upgradeDialog = document.getElementById('upgrade-dialog');
+      const openUpgradeBtn = document.getElementById('open-upgrade-dialog-btn');
+      const closeUpgradeBtn = document.getElementById('upgrade-dialog-close');
+      const cancelUpgradeBtn = document.getElementById('upgrade-dialog-cancel');
+      const confirmUpgradeBtn = document.getElementById('upgrade-dialog-confirm');
+      const statusBanner = document.getElementById('upgrade-status-banner');
+      const statusText = document.getElementById('upgrade-status-text');
+      const currentPlanHeading = document.getElementById('current-plan-heading');
+      const currentPlanBadge = document.getElementById('current-plan-badge');
+
+      function openUpgradeDialog() {
+        upgradeDialog.classList.remove('hidden');
+        upgradeDialog.classList.add('flex');
+      }
+      function closeUpgradeDialog() {
+        upgradeDialog.classList.add('hidden');
+        upgradeDialog.classList.remove('flex');
+      }
+
+      openUpgradeBtn.addEventListener('click', openUpgradeDialog);
+      closeUpgradeBtn.addEventListener('click', closeUpgradeDialog);
+      cancelUpgradeBtn.addEventListener('click', closeUpgradeDialog);
+
+      confirmUpgradeBtn.addEventListener('click', function () {
+        closeUpgradeDialog();
+        currentPlanHeading.textContent = 'Current plan: Premium';
+        currentPlanBadge.textContent = 'Active';
+        currentPlanBadge.className = 'px-2.5 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm';
+        openUpgradeBtn.disabled = true;
+        openUpgradeBtn.textContent = 'Premium Active';
+        openUpgradeBtn.classList.add('opacity-60', 'cursor-not-allowed');
+        statusText.textContent = 'Your account (elena.sato@stanford.edu) has been upgraded to Premium (' + (selectedCycle === 'annual' ? 'Annual' : 'Monthly') + '). Expanded AI planning, higher limits, and full analytics are now active.';
+        statusBanner.classList.remove('hidden');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeUpgradeDialog();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

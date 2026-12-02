@@ -1,0 +1,586 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner Configuration — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Study Planner</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Configure Draft Generation</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Page Heading -->
+        <section class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-primary-navy">Configure Your Study Plan</h1>
+          <p class="font-body text-body-md text-text-secondary max-w-2xl text-pretty">
+            Select your planning horizon, subjects, priority tasks, and session preferences before generating an editable AI study schedule draft.
+          </p>
+        </section>
+
+        <!-- Draft Generation Feedback Banner -->
+        <div id="draft-banner" class="hidden p-4 rounded bg-soft-green text-on-soft-green flex items-center gap-3" role="status">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+          <span id="draft-banner-text" class="font-body text-body-sm font-medium">Draft study plan generated. Opening editable draft review...</span>
+        </div>
+
+        <!-- 12-Column Split: Configuration Inputs (7 cols) + Summary & Constraints (5 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Column: Inputs -->
+          <div class="lg:col-span-7 flex flex-col gap-6">
+
+            <!-- 1. Planning Horizon & Dates -->
+            <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4" aria-labelledby="horizon-heading">
+              <h2 id="horizon-heading" class="font-headline text-title-md text-primary-navy">1. Planning horizon &amp; dates</h2>
+
+              <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Planning horizon">
+                <label class="hor-opt min-w-0 flex items-center justify-center h-10 px-2 rounded border border-border bg-surface hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <input type="radio" name="horizon" value="7" class="sr-only">
+                  <span class="font-label text-label-md text-on-surface truncate">7 days</span>
+                </label>
+                <label class="hor-opt min-w-0 flex items-center justify-center h-10 px-2 rounded border border-primary bg-soft-teal/40 cursor-pointer transition-colors duration-state-change">
+                  <input type="radio" name="horizon" value="14" checked class="sr-only">
+                  <span class="font-label text-label-md text-primary-navy truncate">14 days</span>
+                </label>
+                <label class="hor-opt min-w-0 flex items-center justify-center h-10 px-2 rounded border border-border bg-surface hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <input type="radio" name="horizon" value="custom" class="sr-only">
+                  <span class="font-label text-label-md text-on-surface truncate">Custom</span>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="plan-start" class="font-label text-label-md text-on-surface">Start date</label>
+                  <input id="plan-start" type="date" value="2026-11-26" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="plan-end" class="font-label text-label-md text-on-surface">End date</label>
+                  <input id="plan-end" type="date" value="2026-12-09" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. Selected Subjects -->
+            <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4" aria-labelledby="subjects-select-heading">
+              <div class="flex items-center justify-between gap-2">
+                <h2 id="subjects-select-heading" class="font-headline text-title-md text-primary-navy">2. Subjects to include</h2>
+                <button id="toggle-all-subjects" type="button" class="font-label text-label-md text-primary hover:text-primary-navy">Deselect all</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="flex items-center justify-between gap-2 p-3 rounded border border-border bg-background/50 cursor-pointer hover:border-primary">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <input type="checkbox" class="subj-chk rounded border-border text-primary focus:ring-primary" value="CS 301" data-hours="6.0" checked>
+                    <span class="font-body text-body-sm text-primary-navy truncate">CS 301 · Algorithms</span>
+                  </span>
+                  <span class="font-label text-label-md text-text-secondary tabular-nums shrink-0">6.0h/wk</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-2 p-3 rounded border border-border bg-background/50 cursor-pointer hover:border-primary">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <input type="checkbox" class="subj-chk rounded border-border text-primary focus:ring-primary" value="CS 340" data-hours="5.5" checked>
+                    <span class="font-body text-body-sm text-primary-navy truncate">CS 340 · Database Systems</span>
+                  </span>
+                  <span class="font-label text-label-md text-text-secondary tabular-nums shrink-0">5.5h/wk</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-2 p-3 rounded border border-border bg-background/50 cursor-pointer hover:border-primary">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <input type="checkbox" class="subj-chk rounded border-border text-primary focus:ring-primary" value="STAT 310" data-hours="4.5" checked>
+                    <span class="font-body text-body-sm text-primary-navy truncate">STAT 310 · Applied Stats</span>
+                  </span>
+                  <span class="font-label text-label-md text-text-secondary tabular-nums shrink-0">4.5h/wk</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-2 p-3 rounded border border-border bg-background/50 cursor-pointer hover:border-primary">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <input type="checkbox" class="subj-chk rounded border-border text-primary focus:ring-primary" value="MATH 240" data-hours="4.0" checked>
+                    <span class="font-body text-body-sm text-primary-navy truncate">MATH 240 · Linear Algebra</span>
+                  </span>
+                  <span class="font-label text-label-md text-text-secondary tabular-nums shrink-0">4.0h/wk</span>
+                </label>
+              </div>
+            </section>
+
+            <!-- 3. Tasks to Prioritize & Upcoming Exams -->
+            <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-5" aria-labelledby="tasks-exams-heading">
+              <h2 id="tasks-exams-heading" class="font-headline text-title-md text-primary-navy">3. Tasks &amp; upcoming exams to prioritize</h2>
+
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-md text-text-secondary">Tasks</span>
+                <ul class="divide-y divide-border border border-border rounded">
+                  <li class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                    <label class="flex items-center gap-2.5 cursor-pointer min-w-0">
+                      <input type="checkbox" class="task-chk rounded border-border text-primary focus:ring-primary" checked>
+                      <span class="font-body text-body-sm text-primary-navy truncate">ER Diagram Schema Revision (CS 340)</span>
+                    </label>
+                    <span class="px-2 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-md shrink-0">Overdue</span>
+                  </li>
+                  <li class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                    <label class="flex items-center gap-2.5 cursor-pointer min-w-0">
+                      <input type="checkbox" class="task-chk rounded border-border text-primary focus:ring-primary" checked>
+                      <span class="font-body text-body-sm text-primary-navy truncate">Problem Set 4: Graph Traversal (CS 301)</span>
+                    </label>
+                    <span class="font-body text-body-sm text-text-secondary tabular-nums shrink-0">Due Nov 27</span>
+                  </li>
+                  <li class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                    <label class="flex items-center gap-2.5 cursor-pointer min-w-0">
+                      <input type="checkbox" class="task-chk rounded border-border text-primary focus:ring-primary" checked>
+                      <span class="font-body text-body-sm text-primary-navy truncate">Linear Regression Lab Report (STAT 310)</span>
+                    </label>
+                    <span class="font-body text-body-sm text-text-secondary tabular-nums shrink-0">Due Nov 29</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-md text-text-secondary">Upcoming exams in horizon</span>
+                <ul class="divide-y divide-border border border-border rounded">
+                  <li class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                    <label class="flex items-center gap-2.5 cursor-pointer min-w-0">
+                      <input type="checkbox" class="exam-chk rounded border-border text-primary focus:ring-primary" checked>
+                      <span class="font-body text-body-sm text-primary-navy truncate">CS 301 · Algorithms Midterm Exam 2</span>
+                    </label>
+                    <span class="px-2 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-md shrink-0 tabular-nums">Dec 2 · 6d</span>
+                  </li>
+                  <li class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                    <label class="flex items-center gap-2.5 cursor-pointer min-w-0">
+                      <input type="checkbox" class="exam-chk rounded border-border text-primary focus:ring-primary" checked>
+                      <span class="font-body text-body-sm text-primary-navy truncate">MATH 240 · Linear Algebra Quiz 3</span>
+                    </label>
+                    <span class="px-2 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-md shrink-0 tabular-nums">Dec 8 · 12d</span>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- 4. Capacity, Session Duration & Priorities -->
+            <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-5" aria-labelledby="prefs-heading">
+              <div class="flex items-center justify-between gap-2">
+                <h2 id="prefs-heading" class="font-headline text-title-md text-primary-navy">4. Capacity, duration &amp; priority</h2>
+                <a href="#availability" class="font-label text-label-md text-primary hover:underline">Edit availability</a>
+              </div>
+
+              <!-- Weekly Availability Summary Strip -->
+              <div class="p-3.5 rounded bg-background border border-border flex flex-wrap items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-text-secondary">Recurring weekly availability</span>
+                <span class="font-label text-label-md text-primary-navy tabular-nums">6 active days (Mon–Sat) · 20.0 hrs/wk</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="daily-cap" class="font-label text-label-md text-on-surface">Daily study capacity (hrs/day)</label>
+                  <input id="daily-cap" type="number" min="0.5" max="10" step="0.5" value="3.5" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="session-dur" class="font-label text-label-md text-on-surface">Preferred session duration</label>
+                  <select id="session-dur" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="25">25 min (Pomodoro)</option>
+                    <option value="45" selected>45 min (Standard)</option>
+                    <option value="60">60 min (Deep work)</option>
+                    <option value="90">90 min (Extended)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="priority-pref" class="font-label text-label-md text-on-surface">Planning priority preference</label>
+                <select id="priority-pref" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="Exam &amp; Deadline-first" selected>Exam &amp; Deadline-first (front-load Dec 2 midterm)</option>
+                  <option value="Balanced workload">Balanced workload across subjects</option>
+                  <option value="Difficulty-weighted">Difficulty-weighted allocation</option>
+                </select>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Input Summary, Constraint Validation & Generate CTA (5 cols) -->
+          <aside class="lg:col-span-5 bg-surface border border-border rounded-md p-6 flex flex-col gap-5 lg:sticky lg:top-24" aria-labelledby="summary-panel-heading">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-border">
+              <h2 id="summary-panel-heading" class="font-headline text-title-md text-primary-navy">Plan configuration summary</h2>
+              <span id="feasibility-pill" class="px-2.5 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-md">Ready</span>
+            </div>
+
+            <dl class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-text-secondary">Horizon</dt>
+                <dd id="sum-horizon" class="font-label text-label-md text-primary-navy tabular-nums">14 days (Nov 26 – Dec 9)</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-text-secondary">Selected subjects</dt>
+                <dd id="sum-subjects" class="font-label text-label-md text-primary-navy tabular-nums">4 courses (20.0 hrs/wk)</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-text-secondary">Prioritized items</dt>
+                <dd id="sum-items" class="font-label text-label-md text-primary-navy tabular-nums">3 tasks · 2 exams</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-text-secondary">Session cadence</dt>
+                <dd id="sum-cadence" class="font-label text-label-md text-primary-navy tabular-nums">45 min · Max 3.5 hrs/day</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-text-secondary">Priority mode</dt>
+                <dd id="sum-priority" class="font-label text-label-md text-primary-navy">Exam &amp; Deadline-first</dd>
+              </div>
+            </dl>
+
+            <!-- Missing Info / Infeasible Constraints Alert -->
+            <div id="constraint-alert" class="hidden p-3.5 rounded bg-soft-amber text-on-soft-amber flex items-start gap-2.5" role="alert">
+              <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+              <div class="flex flex-col gap-0.5">
+                <span id="constraint-title" class="font-label text-label-md">Constraint check</span>
+                <span id="constraint-desc" class="font-body text-body-sm">Check your inputs.</span>
+              </div>
+            </div>
+
+            <!-- Primary CTA -->
+            <button id="generate-plan-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 h-11 px-5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-navy transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span>Generate My Study Plan</span>
+            </button>
+
+            <!-- Draft Explanation Note -->
+            <div class="p-3.5 rounded bg-surface-subtle border border-border flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <p class="font-body text-body-sm text-text-secondary text-pretty">
+                AI recommendations will be presented as an editable draft and will not modify your saved schedules without your confirmation.
+              </p>
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var startInput = document.getElementById('plan-start');
+      var endInput = document.getElementById('plan-end');
+      var capInput = document.getElementById('daily-cap');
+      var durSelect = document.getElementById('session-dur');
+      var prioSelect = document.getElementById('priority-pref');
+
+      var sumHorizon = document.getElementById('sum-horizon');
+      var sumSubjects = document.getElementById('sum-subjects');
+      var sumItems = document.getElementById('sum-items');
+      var sumCadence = document.getElementById('sum-cadence');
+      var sumPriority = document.getElementById('sum-priority');
+      var feasibilityPill = document.getElementById('feasibility-pill');
+      var constraintAlert = document.getElementById('constraint-alert');
+      var constraintTitle = document.getElementById('constraint-title');
+      var constraintDesc = document.getElementById('constraint-desc');
+      var draftBanner = document.getElementById('draft-banner');
+
+      function updateHorizonUI() {
+        document.querySelectorAll('.hor-opt').forEach(function (label) {
+          var input = label.querySelector('input');
+          var span = label.querySelector('span');
+          if (input.checked) {
+            label.classList.add('border-primary', 'bg-soft-teal/40');
+            label.classList.remove('border-border', 'bg-surface');
+            span.classList.add('text-primary-navy');
+            span.classList.remove('text-on-surface');
+          } else {
+            label.classList.remove('border-primary', 'bg-soft-teal/40');
+            label.classList.add('border-border', 'bg-surface');
+            span.classList.remove('text-primary-navy');
+            span.classList.add('text-on-surface');
+          }
+        });
+      }
+
+      function recalc() {
+        updateHorizonUI();
+
+        var sDate = new Date(startInput.value + 'T00:00:00');
+        var eDate = new Date(endInput.value + 'T00:00:00');
+        var days = Math.round((eDate - sDate) / (1000 * 60 * 60 * 24)) + 1;
+
+        var subjChecks = document.querySelectorAll('.subj-chk:checked');
+        var reqWeeklyHrs = 0;
+        subjChecks.forEach(function (c) { reqWeeklyHrs += parseFloat(c.getAttribute('data-hours')) || 0; });
+
+        var taskCount = document.querySelectorAll('.task-chk:checked').length;
+        var examCount = document.querySelectorAll('.exam-chk:checked').length;
+        var dailyCap = parseFloat(capInput.value) || 3.5;
+
+        sumHorizon.textContent = (days > 0 ? days + ' days' : 'Invalid range') + ' (' + startInput.value + ' – ' + endInput.value + ')';
+        sumSubjects.textContent = subjChecks.length + ' courses (' + reqWeeklyHrs.toFixed(1) + ' hrs/wk)';
+        sumItems.textContent = taskCount + ' tasks · ' + examCount + ' exams';
+        sumCadence.textContent = durSelect.value + ' min · Max ' + dailyCap.toFixed(1) + ' hrs/day';
+        sumPriority.textContent = prioSelect.value;
+
+        var issue = null;
+        if (isNaN(days) || days < 1) {
+          issue = { title: 'Invalid date range', desc: 'End date must be on or after the start date.' };
+        } else if (subjChecks.length === 0) {
+          issue = { title: 'Missing subjects', desc: 'Select at least one subject to include in your study plan.' };
+        } else if (dailyCap * 6 < reqWeeklyHrs) {
+          issue = {
+            title: 'Infeasible capacity constraint',
+            desc: 'Selected courses target ' + reqWeeklyHrs.toFixed(1) + ' hrs/wk, but ' + dailyCap.toFixed(1) + ' hrs/day across 6 active days provides ' + (dailyCap * 6).toFixed(1) + ' hrs/wk.'
+          };
+        }
+
+        if (issue) {
+          constraintAlert.classList.remove('hidden');
+          constraintTitle.textContent = issue.title;
+          constraintDesc.textContent = issue.desc;
+          feasibilityPill.className = 'px-2.5 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-md';
+          feasibilityPill.textContent = 'Needs review';
+        } else {
+          constraintAlert.classList.add('hidden');
+          feasibilityPill.className = 'px-2.5 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-md';
+          feasibilityPill.textContent = 'Ready';
+        }
+      }
+
+      document.querySelectorAll('input[name="horizon"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+          if (r.value === '7') endInput.value = '2026-12-02';
+          if (r.value === '14') endInput.value = '2026-12-09';
+          recalc();
+        });
+      });
+
+      document.getElementById('toggle-all-subjects').addEventListener('click', function () {
+        var all = document.querySelectorAll('.subj-chk');
+        var anyChecked = document.querySelectorAll('.subj-chk:checked').length > 0;
+        all.forEach(function (c) { c.checked = !anyChecked; });
+        this.textContent = anyChecked ? 'Select all' : 'Deselect all';
+        recalc();
+      });
+
+      ['plan-start', 'plan-end', 'daily-cap', 'session-dur', 'priority-pref'].forEach(function (id) {
+        document.getElementById(id).addEventListener('change', recalc);
+        document.getElementById(id).addEventListener('input', recalc);
+      });
+
+      document.querySelectorAll('.subj-chk, .task-chk, .exam-chk').forEach(function (el) {
+        el.addEventListener('change', recalc);
+      });
+
+      document.getElementById('generate-plan-btn').addEventListener('click', function () {
+        recalc();
+        if (!constraintAlert.classList.contains('hidden')) {
+          draftBanner.classList.add('hidden');
+          return;
+        }
+        draftBanner.classList.remove('hidden');
+      });
+
+      // Mobile drawer
+      var sidebar = document.getElementById('workspace-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+      if (openBtn) openBtn.addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      if (backdrop) backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+
+      recalc();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Search — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Search</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Subjects, Tasks, Exams &amp; Sessions</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content: Compact Centered Global Search Workspace -->
+      <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 lg:py-8 flex flex-col gap-5">
+
+        <!-- Prominent Search Field -->
+        <section class="flex flex-col gap-3" aria-label="Global search">
+          <h1 class="font-headline text-headline-md text-primary-navy">Search your workspace</h1>
+
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" value="CS 301" placeholder="Search subjects, tasks, exams, or study sessions..." aria-label="Search subjects, tasks, exams, or study sessions" autocomplete="off" class="w-full h-12 pl-11 pr-24 rounded-md border border-border bg-surface font-body text-body-md text-primary-navy placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            <div class="absolute right-2.5 flex items-center gap-1.5">
+              <button id="clear-search-btn" type="button" aria-label="Clear search" class="h-7 px-2 rounded text-text-secondary hover:text-primary-navy hover:bg-surface-subtle font-label text-label-sm">
+                Clear
+              </button>
+              <kbd class="hidden sm:inline-flex items-center h-7 px-2 rounded border border-border bg-surface-subtle font-label text-label-sm text-text-secondary">
+                ⌘K
+              </kbd>
+            </div>
+          </div>
+
+          <!-- Recent Searches & Quick Suggestions -->
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-label text-label-sm text-text-secondary">Recent:</span>
+              <button type="button" data-query="CS 301" class="quick-query-btn h-7 px-2.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                CS 301
+              </button>
+              <button type="button" data-query="ER Diagram" class="quick-query-btn h-7 px-2.5 rounded-full bg-surface border border-border text-primary-navy font-label text-label-sm hover:bg-surface-subtle">
+                ER Diagram
+              </button>
+              <button type="button" data-query="Regression" class="quick-query-btn h-7 px-2.5 rounded-full bg-surface border border-border text-primary-navy font-label text-label-sm hover:bg-surface-subtle">
+                Regression
+              </button>
+              <button type="button" data-query="Midterm" class="quick-query-btn h-7 px-2.5 rounded-full bg-surface border border-border text-primary-navy font-label text-label-sm hover:bg-surface-subtle">
+                Midterm
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-label text-label-sm text-text-secondary">Suggestions:</span>
+              <button type="button" data-query="Overdue" class="quick-query-btn h-7 px-2.5 rounded bg-surface-subtle text-text-secondary hover:text-primary-navy font-label text-label-sm">
+                Overdue tasks
+              </button>
+              <button type="button" data-query="Quiz" class="quick-query-btn h-7 px-2.5 rounded bg-surface-subtle text-text-secondary hover:text-primary-navy font-label text-label-sm">
+                Upcoming quizzes
+              </button>
+              <button type="button" data-query class="quick-query-btn h-7 px-2.5 rounded bg-surface-subtle text-text-secondary hover:text-primary-navy font-label text-label-sm">
+                Show all items
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grouped Results Container -->
+        <section id="search-results-container" class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-label="Search results">
+
+          <!-- Group 1: Subjects -->
+          <div class="result-group border-b border-border" data-group="subjects">
+            <div class="px-4 py-2.5 bg-surface-subtle/60 border-b border-border flex items-center justify-between">
+              <span class="font-label text-label-md text-text-secondary">Subjects</span>
+              <span class="group-count font-label text-label-sm text-text-secondary tabular-nums">1</span>
+            </div>
+            <div class="divide-y divide-border">
+              <a href="#subject-cs301" class="search-result-row px-4 py-3 flex items-center justify-between gap-3 bg-soft-teal/35 hover:bg-soft-teal/40 focus:bg-soft-teal/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" data-search="CS 301 Algorithms Hard 6.0h/wk" data-selected="true">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                  <div class="min-w-0 flex flex-col">
+                    <span class="font-body text-body-md font-medium text-primary-navy truncate">CS 301 · Algorithms &amp; Data Structures</span>
+                    <span class="font-body text-body-sm text-text-secondary truncate">Active · Hard · Target 6.0 hrs/wk</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-primary-navy shrink-0">Subject</span>
+              </a>
+
+              <a href="#subject-cs340" class="search-result-row px-4 py-3 flex items-center justify-between gap-3 hover:bg-surface-subtle focus:bg-surface-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" data-search="CS 340 Database Systems Medium 5.5h/wk">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+                  <div class="min-w-0 flex flex-col">
+                    <span class="font-body text-body-md font-medium text-primary-navy truncate">CS 340 · Database Systems</span>
+                    <span class="font-body text-body-sm text-text-secondary truncate">Active · Medium · Target 5.5 hrs/wk</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-text-secondary shrink-0">Subject</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 2: Tasks -->
+          <div class="result-group border-b border-border" data-group="tasks">
+            <div class="px-4 py-2.5 bg-surface-subtle/60 border-b border-border flex items-center justify-between">
+              <span class="font-label text-label-md text-text-secondary">Tasks</span>
+              <span class="group-count font-label text-label-sm text-text-secondary tabular-nums">2</span>
+            </div>
+            <div class="divide-y divide-border">
+              <a href="#task-ps4" class="search-result-row px-4 py-3 flex items-center justify-between gap-3 hover:bg-surface-subtle focus:bg-surface-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" data-search="Problem Set 4 Graph Traversal CS 301 High Due Nov 27">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">assignment</span>
+                  <div class="min-w-0 flex flex-col">
+                    <span class="font-body text-body-md font-medium text-primary-navy truncate">Problem Set 4: Graph Traversal</span>
+                    <span class="font-body text-body-sm text-text-secondary truncate">CS 301 · Due Fri, Nov 27 · High Priority</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-sm shrink-0">In Progress</span>
+              </a>
+
+              <a href="#task-er" class="search-result-row px-4 py-3 flex items-center justify-between gap-3 hover:bg-surface-subtle focus:bg-surface-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" data-search="ER Diagram Schema Revision CS 340 Overdue">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-error shrink-0" aria-hidden="true">assignment_late</span>
+                  <div class="min-w-0 flex flex-col">
+                    <span class="font-body text-body-md font-medium text-primary-navy truncate">ER Diagram Schema Revision</span>
+                    <span class="font-body text-body-sm text-text-secondary truncate">CS 340 · Due Nov 25 · High Priority</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-sm shrink-0">Overdue</span>
+              </a>
+
+              <a href="#task-reg" class="search-result-row px-4 py-3 flex items-center justify-between gap-3 hover:bg-surface-subtle focus:bg-surface-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" data-search="Linear Regression Lab Report STAT 310 Due Nov 29">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-primary-navy shrink-0" aria-hidden="true">assignment</span>
+                  <div class="min-w-0 flex flex-col">
+                    <span class="font-body text-body-md font-medium text-primary-navy truncate">Linear Regression Lab Report</span>
+                    <span class="font-body text-body-sm text-text-secondary truncate">STAT 310 · Due Sun, Nov 29 · Medium Priority</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm shrink-0">Pending</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 3: Exams -->
+          <div class="result-group border-b border-border" data-group="exams">
+            <div class="px-4 py-2.5 bg-surface-subtle/60 border-b border-border flex items-center justify-between">
+              <span class="font-label text-label-md text-text-secondary">Exams</span>
+              <span class="group-count font-label text-label-sm text-text-secondary tabular-nums">1</span>
+            </div>
+            <div class="divide-y divide-border">
+              <a href="#exam-cs301" class="search-result-row px-4 py-3 flex items-center justify-between gap-3 hover:bg-surface-subtle focus:bg-surface-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" data-search="CS 301 Midterm 2 Exam Dec 2 Hall B">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-primary-navy shrink-0" aria-hidden="true">school</span>
+                  <div class="min-w-0 flex flex-col">
+                    <span class="font-body text-body-md font-medium text-primary-navy truncate">CS 301 Midterm 2</span>
+                    <span class="font-body text-body-sm text-text-secondary truncate">Wed, Dec 2 · 14:00–16:00 · Hall B · High Importance</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm tabular-nums shrink-0">In 6 days</span>
+              </a>
+
+              <a href="#exam-stat310" class="search-result-row px-4 py-3 flex items-center justify-between gap-3 hover:bg-surface-subtle focus:bg-surface-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" data-search="STAT 310 Quiz 3 Exam Dec 5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-primary-navy shrink-0" aria-hidden="true">school</span>
+                  <div class="min-w-0 flex flex-col">
+                    <span class="font-body text-body-md font-medium text-primary-navy truncate">STAT 310 Quiz 3</span>
+                    <span class="font-body text-body-sm text-text-secondary truncate">Sat, Dec 5 · 10:00–11:00 · Online</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm tabular-nums shrink-0">In 9 days</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 4: Study Sessions -->
+          <div class="result-group" data-group="sessions">
+            <div class="px-4 py-2.5 bg-surface-subtle/60 border-b border-border flex items-center justify-between">
+              <span class="font-label text-label-md text-text-secondary">Study Sessions</span>
+              <span class="group-count font-label text-label-sm text-text-secondary tabular-nums">2</span>
+            </div>
+            <div class="divide-y divide-border">
+              <a href="#session-today" class="search-result-row px-4 py-3 flex items-center justify-between gap-3 hover:bg-surface-subtle focus:bg-surface-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" data-search="CS 301 Problem Set 4 Graph Traversal Prep Today 14:00 90 min">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">timer</span>
+                  <div class="min-w-0 flex flex-col">
+                    <span class="font-body text-body-md font-medium text-primary-navy truncate">Problem Set 4: Graph Traversal Prep</span>
+                    <span class="font-body text-body-sm text-text-secondary truncate">CS 301 · Today 14:00–15:30 · 90 min · Main Library 3F</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-primary shrink-0">Up Next</span>
+              </a>
+
+              <a href="#session-sat" class="search-result-row px-4 py-3 flex items-center justify-between gap-3 hover:bg-surface-subtle focus:bg-surface-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" data-search="CS 301 Midterm 2 Prep Dynamic Programming Sat 10:00 120 min">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">timer</span>
+                  <div class="min-w-0 flex flex-col">
+                    <span class="font-body text-body-md font-medium text-primary-navy truncate">Midterm 2 Prep: Dynamic Programming</span>
+                    <span class="font-body text-body-sm text-text-secondary truncate">CS 301 · Sat, Nov 28 · 10:00–12:00 · 120 min</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-text-secondary shrink-0">Scheduled</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Keyboard Navigation Footer -->
+          <div class="px-4 py-2.5 bg-surface-subtle/60 border-t border-border flex flex-wrap items-center justify-between gap-2 font-label text-label-sm text-text-secondary">
+            <span>Use <strong class="text-primary-navy">↑ ↓</strong> to navigate · <strong class="text-primary-navy">↵</strong> to open · <strong class="text-primary-navy">Esc</strong> to clear</span>
+            <span id="total-results-count" class="tabular-nums">4 matching results</span>
+          </div>
+        </section>
+
+        <!-- Empty Result State (Hidden until query has 0 matches) -->
+        <section id="empty-search-state" class="hidden bg-surface border border-border rounded-md p-10 text-center flex flex-col items-center gap-4" aria-label="No search results">
+          <div class="w-12 h-12 rounded-full bg-surface-subtle text-text-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search_off</span>
+          </div>
+          <div class="flex flex-col gap-1 max-w-sm">
+            <h2 class="font-headline text-headline-sm text-primary-navy">No matching results</h2>
+            <p class="font-body text-body-sm text-text-secondary text-pretty">
+              We couldn&#39;t find any subjects, tasks, exams, or study sessions matching &#34;<span id="empty-query-label" class="font-medium text-primary-navy"></span>&#34;.
+            </p>
+          </div>
+          <button id="empty-clear-btn" type="button" class="h-9 px-4 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md">
+            Clear search
+          </button>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('workspace-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      var input = document.getElementById('global-search-input');
+      var clearBtn = document.getElementById('clear-search-btn');
+      var emptyClearBtn = document.getElementById('empty-clear-btn');
+      var resultsContainer = document.getElementById('search-results-container');
+      var emptyState = document.getElementById('empty-search-state');
+      var emptyQueryLabel = document.getElementById('empty-query-label');
+      var totalCountEl = document.getElementById('total-results-count');
+      var selectedIdx = 0;
+
+      function getVisibleRows() {
+        return Array.prototype.slice.call(document.querySelectorAll('.search-result-row')).filter(function (row) {
+          return !row.classList.contains('hidden');
+        });
+      }
+
+      function highlightSelected() {
+        var visible = getVisibleRows();
+        visible.forEach(function (row, idx) {
+          if (idx === selectedIdx) {
+            row.classList.add('bg-soft-teal/35');
+          } else {
+            row.classList.remove('bg-soft-teal/35');
+          }
+        });
+      }
+
+      function filterResults() {
+        var q = (input.value || '').trim().toLowerCase();
+        var totalVisible = 0;
+
+        document.querySelectorAll('.result-group').forEach(function (group) {
+          var rows = Array.prototype.slice.call(group.querySelectorAll('.search-result-row'));
+          var groupVisible = 0;
+          rows.forEach(function (row) {
+            var hay = (row.getAttribute('data-search') || '').toLowerCase();
+            var match = !q || hay.indexOf(q) !== -1;
+            row.classList.toggle('hidden', !match);
+            if (match) groupVisible += 1;
+          });
+          group.classList.toggle('hidden', groupVisible === 0);
+          var countBadge = group.querySelector('.group-count');
+          if (countBadge) countBadge.textContent = String(groupVisible);
+          totalVisible += groupVisible;
+        });
+
+        totalCountEl.textContent = totalVisible + (totalVisible === 1 ? ' matching result' : ' matching results');
+        resultsContainer.classList.toggle('hidden', totalVisible === 0);
+        emptyState.classList.toggle('hidden', totalVisible > 0);
+        if (emptyQueryLabel) emptyQueryLabel.textContent = input.value;
+        selectedIdx = 0;
+        highlightSelected();
+      }
+
+      input.addEventListener('input', filterResults);
+
+      input.addEventListener('keydown', function (e) {
+        var visible = getVisibleRows();
+        if (e.key === 'ArrowDown' && visible.length) {
+          e.preventDefault();
+          selectedIdx = (selectedIdx + 1) % visible.length;
+          highlightSelected();
+        } else if (e.key === 'ArrowUp' && visible.length) {
+          e.preventDefault();
+          selectedIdx = (selectedIdx - 1 + visible.length) % visible.length;
+          highlightSelected();
+        } else if (e.key === 'Escape') {
+          input.value = '';
+          filterResults();
+        }
+      });
+
+      function clearSearch() {
+        input.value = '';
+        filterResults();
+        input.focus();
+      }
+      clearBtn.addEventListener('click', clearSearch);
+      emptyClearBtn.addEventListener('click', clearSearch);
+
+      document.querySelectorAll('.quick-query-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          input.value = btn.getAttribute('data-query') || '';
+          filterResults();
+          input.focus();
+        });
+      });
+
+      // Run initial filter for "CS 301"
+      filterResults();
+    })();
+  </script>
+
+
+</body></html>

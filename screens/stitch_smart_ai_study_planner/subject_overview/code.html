@@ -1,0 +1,557 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS 301: Algorithms &amp; Complexity — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header with Contextual Breadcrumb -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 min-w-0">
+            <a href="#subjects" class="font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">My Subjects</a>
+            <span class="text-border" aria-hidden="true">/</span>
+            <span class="font-headline text-title-sm text-primary-navy truncate">CS 301 · Algorithms &amp; Complexity</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Subject Workspace Content -->
+      <main class="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Subject Identity Hero Card -->
+        <section class="bg-surface border border-border rounded-md overflow-hidden" aria-labelledby="subject-title">
+          <!-- Subject Color Accent Strip -->
+          <div class="h-1.5 w-full bg-primary" aria-hidden="true"></div>
+
+          <div class="p-6 flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+            <div class="flex flex-col gap-2.5 max-w-2xl">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="w-3 h-3 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+                <span class="px-2.5 py-0.5 rounded bg-surface-subtle text-primary-navy font-label text-label-md">CS 301</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-md">Intensive</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-md">Active</span>
+              </div>
+              <h1 id="subject-title" class="font-headline text-headline-lg text-primary-navy">Algorithms &amp; Complexity</h1>
+              <p class="font-body text-body-md text-text-secondary text-pretty">
+                Focus on graph traversal, dynamic programming, amortized analysis, and NP-completeness ahead of Midterm 2 and the final examination.
+              </p>
+            </div>
+
+            <!-- Actions & Target Study Hours Summary -->
+            <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
+              <div class="flex items-center gap-2.5">
+                <a href="#edit-subject" class="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded bg-surface border border-border font-label text-label-md text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                  <span>Edit Subject</span>
+                </a>
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-navy transition-colors duration-state-change whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                  <span>Start Session</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-2 text-right">
+                <span class="font-body text-body-sm text-text-secondary">Weekly target:</span>
+                <span class="font-headline text-title-sm text-primary-navy tabular-nums">4.5 / 6.0 hrs (75%)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contextual Sub-Navigation Tabs -->
+          <nav aria-label="Subject sections" class="px-6 border-t border-border bg-background/50 flex items-center gap-1 overflow-x-auto">
+            <button type="button" data-tab="overview" class="subj-tab px-3.5 py-3 border-b-2 border-primary font-label text-label-md text-primary-navy whitespace-nowrap">Overview</button>
+            <button type="button" data-tab="tasks" class="subj-tab px-3.5 py-3 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Tasks (5)</button>
+            <button type="button" data-tab="exams" class="subj-tab px-3.5 py-3 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Exams (2)</button>
+            <button type="button" data-tab="sessions" class="subj-tab px-3.5 py-3 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Study Sessions (12)</button>
+            <button type="button" data-tab="topics" class="subj-tab px-3.5 py-3 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Topics (14)</button>
+          </nav>
+        </section>
+
+        <!-- Main 12-Column Subject Workspace Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Column (7 cols): Tasks & Topics Breakdown -->
+          <div class="lg:col-span-7 flex flex-col gap-6">
+
+            <!-- Completed & Pending Tasks -->
+            <section id="panel-tasks" class="bg-surface border border-border rounded-md overflow-hidden" aria-labelledby="subj-tasks-heading">
+              <header class="px-5 py-4 border-b border-border flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <h2 id="subj-tasks-heading" class="font-headline text-title-md text-primary-navy">Tasks &amp; assignments</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-md tabular-nums">3 pending · 2 done</span>
+                </div>
+                <button type="button" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-navy">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  <span>Add task</span>
+                </button>
+              </header>
+
+              <ul id="subject-tasks-list" class="divide-y divide-border">
+                <li class="px-5 py-3.5 flex items-center justify-between gap-3">
+                  <label class="flex items-start gap-3 cursor-pointer min-w-0">
+                    <input type="checkbox" class="task-check mt-0.5 rounded border-border text-primary focus:ring-primary">
+                    <div class="flex flex-col min-w-0">
+                      <span class="task-title font-body text-body-md text-primary-navy">Problem Set 4: Graph Traversal</span>
+                      <span class="font-body text-body-sm text-text-secondary tabular-nums">Due Nov 27, 23:59</span>
+                    </div>
+                  </label>
+                  <span class="px-2.5 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-md shrink-0">Pending</span>
+                </li>
+
+                <li class="px-5 py-3.5 flex items-center justify-between gap-3">
+                  <label class="flex items-start gap-3 cursor-pointer min-w-0">
+                    <input type="checkbox" class="task-check mt-0.5 rounded border-border text-primary focus:ring-primary">
+                    <div class="flex flex-col min-w-0">
+                      <span class="task-title font-body text-body-md text-primary-navy">Dynamic Programming Practice Set</span>
+                      <span class="font-body text-body-sm text-text-secondary tabular-nums">Due Nov 30, 18:00</span>
+                    </div>
+                  </label>
+                  <span class="px-2.5 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-md shrink-0">Pending</span>
+                </li>
+
+                <li class="px-5 py-3.5 flex items-center justify-between gap-3">
+                  <label class="flex items-start gap-3 cursor-pointer min-w-0">
+                    <input type="checkbox" class="task-check mt-0.5 rounded border-border text-primary focus:ring-primary">
+                    <div class="flex flex-col min-w-0">
+                      <span class="task-title font-body text-body-md text-primary-navy">Amortized Analysis Reading (Ch. 17)</span>
+                      <span class="font-body text-body-sm text-text-secondary tabular-nums">Due Dec 01, 12:00</span>
+                    </div>
+                  </label>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-text-secondary font-label text-label-md shrink-0">Pending</span>
+                </li>
+
+                <li class="px-5 py-3.5 flex items-center justify-between gap-3 bg-background/40">
+                  <label class="flex items-start gap-3 cursor-pointer min-w-0">
+                    <input type="checkbox" checked class="task-check mt-0.5 rounded border-border text-primary focus:ring-primary">
+                    <div class="flex flex-col min-w-0">
+                      <span class="task-title font-body text-body-md text-text-secondary line-through">Big-O &amp; Recurrence Worksheet</span>
+                      <span class="font-body text-body-sm text-text-secondary tabular-nums">Completed Nov 22</span>
+                    </div>
+                  </label>
+                  <span class="px-2.5 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-md shrink-0">Completed</span>
+                </li>
+
+                <li class="px-5 py-3.5 flex items-center justify-between gap-3 bg-background/40">
+                  <label class="flex items-start gap-3 cursor-pointer min-w-0">
+                    <input type="checkbox" checked class="task-check mt-0.5 rounded border-border text-primary focus:ring-primary">
+                    <div class="flex flex-col min-w-0">
+                      <span class="task-title font-body text-body-md text-text-secondary line-through">Greedy Algorithms Lab</span>
+                      <span class="font-body text-body-sm text-text-secondary tabular-nums">Completed Nov 18</span>
+                    </div>
+                  </label>
+                  <span class="px-2.5 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-md shrink-0">Completed</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Topics Breakdown (When Enabled) -->
+            <section id="panel-topics" class="bg-surface border border-border rounded-md p-5 flex flex-col gap-4" aria-labelledby="topics-heading">
+              <header class="flex items-center justify-between gap-2 pb-3 border-b border-border">
+                <div class="flex items-center gap-2">
+                  <h2 id="topics-heading" class="font-headline text-title-md text-primary-navy">Topics breakdown</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-md tabular-nums">10 / 14 completed (71%)</span>
+                </div>
+                <span class="font-body text-body-sm text-text-secondary">Syllabus tracking enabled</span>
+              </header>
+
+              <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100" aria-label="Course topic completion">
+                <div class="h-full bg-primary rounded-full" style="width: 71%;"></div>
+              </div>
+
+              <ul class="divide-y divide-border">
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <span class="font-body text-body-md text-primary-navy">1. Divide &amp; Conquer / Master Theorem</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-md shrink-0">Completed</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <span class="font-body text-body-md text-primary-navy">2. Graph Traversal (BFS, DFS, Topological Sort)</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-md shrink-0">Completed</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <span class="font-body text-body-md text-primary-navy">3. Dynamic Programming &amp; Memoization</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-md shrink-0">In progress</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <span class="font-body text-body-md text-primary-navy">4. Network Flow &amp; NP-Completeness</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-text-secondary font-label text-label-md shrink-0">Not started</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Right Column (5 cols): Related Exams, Study Time History & Sessions -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+
+            <!-- Related Examinations -->
+            <section id="panel-exams" class="bg-surface border border-border rounded-md p-5 flex flex-col gap-3" aria-labelledby="subj-exams-heading">
+              <header class="flex items-center justify-between gap-2 pb-2 border-b border-border">
+                <h2 id="subj-exams-heading" class="font-headline text-title-md text-primary-navy">Related examinations</h2>
+                <button type="button" class="font-label text-label-md text-primary hover:underline">Add exam</button>
+              </header>
+
+              <ul class="divide-y divide-border">
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-title-sm text-primary-navy">Midterm Exam 2</span>
+                    <span class="font-body text-body-sm text-text-secondary tabular-nums">Dec 2, 2026 · 09:00 – 10:30 · Room 204</span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-md shrink-0 tabular-nums">6 days</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-title-sm text-primary-navy">Final Examination</span>
+                    <span class="font-body text-body-sm text-text-secondary tabular-nums">Dec 16, 2026 · 13:30 – 15:30 · Hall B</span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-md shrink-0 tabular-nums">20 days</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Study Time History Chart -->
+            <section class="bg-surface border border-border rounded-md p-5 flex flex-col gap-4" aria-labelledby="history-heading">
+              <header class="flex items-start justify-between gap-2">
+                <div class="flex flex-col gap-0.5">
+                  <h2 id="history-heading" class="font-headline text-title-md text-primary-navy">Study time history</h2>
+                  <span class="font-body text-body-sm text-text-secondary tabular-nums">Nov 3 – Nov 30, 2026 · 22.0h total</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-md tabular-nums">6.0h target</span>
+              </header>
+
+              <div class="pt-2">
+                <div class="relative h-32 flex items-end justify-between gap-3 border-b border-border pb-2 px-2">
+                  <div class="absolute inset-x-0 border-t border-dashed border-primary/50 pointer-events-none" style="bottom: 85%;" aria-hidden="true"></div>
+                  <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                    <span class="font-label text-label-md text-text-secondary tabular-nums">5.5h</span>
+                    <div class="w-full max-w-[36px] rounded-t bg-primary" style="height: 78%;"></div>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                    <span class="font-label text-label-md text-text-secondary tabular-nums">6.2h</span>
+                    <div class="w-full max-w-[36px] rounded-t bg-primary" style="height: 88%;"></div>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                    <span class="font-label text-label-md text-text-secondary tabular-nums">5.8h</span>
+                    <div class="w-full max-w-[36px] rounded-t bg-primary" style="height: 82%;"></div>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                    <span class="font-label text-label-md text-primary-navy tabular-nums">4.5h</span>
+                    <div class="w-full max-w-[36px] rounded-t bg-primary-navy" style="height: 64%;"></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-4 gap-3 pt-1.5 text-center font-label text-label-md text-text-secondary">
+                  <span>Wk 8</span>
+                  <span>Wk 9</span>
+                  <span>Wk 10</span>
+                  <span class="text-primary-navy">Wk 11</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Recent Study Sessions -->
+            <section id="panel-sessions" class="bg-surface border border-border rounded-md p-5 flex flex-col gap-3" aria-labelledby="subj-sessions-heading">
+              <header class="flex items-center justify-between gap-2 pb-2 border-b border-border">
+                <h2 id="subj-sessions-heading" class="font-headline text-title-md text-primary-navy">Recent study sessions</h2>
+                <a href="#sessions" class="font-label text-label-md text-primary hover:underline">View all (12)</a>
+              </header>
+
+              <ul class="divide-y divide-border">
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-body text-body-md text-primary-navy truncate">Dynamic Programming Practice</span>
+                    <span class="font-body text-body-sm text-text-secondary tabular-nums">Nov 25 · 14:00 – 15:30</span>
+                  </div>
+                  <span class="font-label text-label-md text-primary-navy tabular-nums shrink-0">1h 30m</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-body text-body-md text-primary-navy truncate">Graph Traversal &amp; Shortest Paths</span>
+                    <span class="font-body text-body-sm text-text-secondary tabular-nums">Nov 24 · 09:00 – 10:15</span>
+                  </div>
+                  <span class="font-label text-label-md text-primary-navy tabular-nums shrink-0">1h 15m</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-body text-body-md text-primary-navy truncate">Dijkstra &amp; Bellman-Ford Proofs</span>
+                    <span class="font-body text-body-sm text-text-secondary tabular-nums">Nov 22 · 11:00 – 12:45</span>
+                  </div>
+                  <span class="font-label text-label-md text-primary-navy tabular-nums shrink-0">1h 45m</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Task checkbox toggle
+      document.querySelectorAll('.task-check').forEach(function (chk) {
+        chk.addEventListener('change', function () {
+          var li = chk.closest('li');
+          var title = li.querySelector('.task-title');
+          var badge = li.querySelector('span.rounded-full');
+          if (chk.checked) {
+            title.classList.add('line-through', 'text-text-secondary');
+            title.classList.remove('text-primary-navy');
+            li.classList.add('bg-background/40');
+            if (badge) {
+              badge.className = 'px-2.5 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-md shrink-0';
+              badge.textContent = 'Completed';
+            }
+          } else {
+            title.classList.remove('line-through', 'text-text-secondary');
+            title.classList.add('text-primary-navy');
+            li.classList.remove('bg-background/40');
+            if (badge) {
+              badge.className = 'px-2.5 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-md shrink-0';
+              badge.textContent = 'Pending';
+            }
+          }
+        });
+      });
+
+      // Contextual tab highlight & section focus
+      var tabs = document.querySelectorAll('.subj-tab');
+      var panelTasks = document.getElementById('panel-tasks');
+      var panelTopics = document.getElementById('panel-topics');
+      var panelExams = document.getElementById('panel-exams');
+      var panelSessions = document.getElementById('panel-sessions');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            t.classList.remove('border-primary', 'text-primary-navy');
+            t.classList.add('border-transparent', 'text-text-secondary');
+          });
+          tab.classList.add('border-primary', 'text-primary-navy');
+          tab.classList.remove('border-transparent', 'text-text-secondary');
+
+          if (target === 'overview') {
+            [panelTasks, panelTopics, panelExams, panelSessions].forEach(function (p) { p.classList.remove('hidden'); });
+          } else if (target === 'tasks') {
+            panelTasks.classList.remove('hidden');
+            panelTopics.classList.add('hidden');
+            panelExams.classList.add('hidden');
+            panelSessions.classList.add('hidden');
+          } else if (target === 'topics') {
+            panelTopics.classList.remove('hidden');
+            panelTasks.classList.add('hidden');
+            panelExams.classList.add('hidden');
+            panelSessions.classList.add('hidden');
+          } else if (target === 'exams') {
+            panelExams.classList.remove('hidden');
+            panelTasks.classList.add('hidden');
+            panelTopics.classList.add('hidden');
+            panelSessions.classList.add('hidden');
+          } else if (target === 'sessions') {
+            panelSessions.classList.remove('hidden');
+            panelTasks.classList.add('hidden');
+            panelTopics.classList.add('hidden');
+            panelExams.classList.add('hidden');
+          }
+        });
+      });
+
+      // Mobile drawer
+      var sidebar = document.getElementById('workspace-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+      if (openBtn) openBtn.addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      if (backdrop) backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+    })();
+  </script>
+
+
+</body></html>

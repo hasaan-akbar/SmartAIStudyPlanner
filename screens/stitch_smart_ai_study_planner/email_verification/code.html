@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Your Email Address — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col items-center justify-center px-4 py-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-md flex flex-col gap-6">
+      <!-- Brand Logo -->
+      <div class="flex justify-center">
+        <a href="#home" class="flex items-center gap-2.5 text-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-navy text-on-primary-navy shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Smart AI Study Planner</span>
+        </a>
+      </div>
+
+      <!-- Interactive State Switcher -->
+      <div role="tablist" aria-label="Verification states" class="bg-surface border border-border rounded-md p-1 grid grid-cols-4 gap-1">
+        <button type="button" role="tab" aria-selected="true" data-vstate="pending" class="vstate-tab px-2 py-1.5 rounded bg-primary-navy text-on-primary-navy font-label text-label-md transition-colors duration-state-change">Pending</button>
+        <button type="button" role="tab" aria-selected="false" data-vstate="resent" class="vstate-tab px-2 py-1.5 rounded text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Resent</button>
+        <button type="button" role="tab" aria-selected="false" data-vstate="expired" class="vstate-tab px-2 py-1.5 rounded text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Expired</button>
+        <button type="button" role="tab" aria-selected="false" data-vstate="verified" class="vstate-tab px-2 py-1.5 rounded text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Verified</button>
+      </div>
+
+      <!-- Main Email Verification Card -->
+      <main class="bg-surface border border-border rounded-md p-6 sm:p-8 flex flex-col gap-6">
+        <!-- Restrained Envelope / Checkmark Visual -->
+        <div class="flex justify-center">
+          <div id="verify-visual" class="relative inline-flex items-center justify-center w-14 h-14 rounded-full bg-soft-teal text-primary-navy">
+            <span id="verify-icon" class="material-symbols-outlined text-[28px]" aria-hidden="true">mail</span>
+            <span id="verify-badge" class="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-surface border border-border flex items-center justify-center text-primary">
+              <span id="verify-badge-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">mark_email_unread</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Heading & Explanation -->
+        <header class="text-center flex flex-col gap-2">
+          <h1 id="verify-heading" class="font-headline text-headline-md text-primary-navy">Verify Your Email Address.</h1>
+          <p id="verify-subtitle" class="font-body text-body-md text-text-secondary text-pretty">
+            We sent a verification link to your email address. Open the link in your inbox to activate your student workspace.
+          </p>
+        </header>
+
+        <!-- Masked Destination Email -->
+        <div id="masked-email-box" class="px-4 py-3 rounded bg-background border border-border flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary shrink-0" aria-hidden="true">alternate_email</span>
+            <span id="masked-email-text" class="font-label text-label-lg text-on-surface truncate">el***@university.edu</span>
+          </div>
+          <button type="button" id="change-email-toggle" class="font-label text-label-md text-primary hover:underline shrink-0">
+            Change Email
+          </button>
+        </div>
+
+        <!-- Inline Change Email Form (hidden until toggled) -->
+        <form id="change-email-form" class="hidden bg-background border border-border rounded p-4 flex flex-col gap-3">
+          <label for="new-email-input" class="font-label text-label-md text-on-surface">Update email address</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="new-email-input" type="email" placeholder="name@university.edu" class="flex-1 px-3 py-1.5 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            <button type="submit" class="px-3 py-1.5 rounded bg-primary-navy text-on-primary-navy font-label text-label-md hover:bg-primary transition-colors duration-state-change whitespace-nowrap">
+              Update
+            </button>
+          </div>
+          <p id="err-new-email" class="hidden font-body text-body-sm text-error">Please enter a valid email address.</p>
+        </form>
+
+        <!-- State Feedback Banners -->
+        <div id="banner-resent" class="hidden p-3.5 rounded bg-soft-teal text-primary-navy flex items-start gap-2.5" role="status">
+          <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-sm">A new verification email has been sent to <strong id="resent-email-label">el***@university.edu</strong>.</span>
+        </div>
+
+        <div id="banner-expired" class="hidden p-3.5 rounded bg-soft-amber text-on-soft-amber flex items-start gap-2.5" role="alert">
+          <span class="material-symbols-outlined text-[18px] text-warning shrink-0 mt-0.5" aria-hidden="true">schedule</span>
+          <span class="font-body text-body-sm">Your previous verification link has expired. Request a new email below to verify your account.</span>
+        </div>
+
+        <div id="banner-verified" class="hidden p-3.5 rounded bg-soft-green text-on-soft-green flex items-start gap-2.5" role="status">
+          <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">verified</span>
+          <span class="font-body text-body-sm">Your email address is verified. You can now continue to your Smart AI Study Planner workspace.</span>
+        </div>
+
+        <!-- Primary & Secondary Actions -->
+        <div class="flex flex-col gap-3">
+          <!-- Continue Button (Disabled until verified, Enabled when verified) -->
+          <!-- COMPONENT: button-primary -->
+          <button id="continue-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" disabled class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change disabled:bg-surface-subtle disabled:text-text-secondary disabled:border disabled:border-border disabled:cursor-not-allowed">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue</span>
+          </button>
+
+          <!-- Resend Verification Email Button -->
+          <!-- COMPONENT: button-secondary -->
+          <button id="resend-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change disabled:opacity-60 disabled:cursor-not-allowed">
+            <span id="resend-spinner" class="hidden material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span>
+            <span id="resend-label" class="font-label text-label-lg" data-design-text-token="label-lg">Resend Verification Email</span>
+          </button>
+        </div>
+
+        <!-- Back to Login -->
+        <footer class="pt-4 border-t border-border text-center">
+          <a href="#login" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors duration-state-change">
+            Back to Login
+          </a>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.vstate-tab');
+      var continueBtn = document.getElementById('continue-btn');
+      var resendBtn = document.getElementById('resend-btn');
+      var resendSpinner = document.getElementById('resend-spinner');
+      var resendLabel = document.getElementById('resend-label');
+
+      var bannerResent = document.getElementById('banner-resent');
+      var bannerExpired = document.getElementById('banner-expired');
+      var bannerVerified = document.getElementById('banner-verified');
+
+      var heading = document.getElementById('verify-heading');
+      var subtitle = document.getElementById('verify-subtitle');
+      var verifyVisual = document.getElementById('verify-visual');
+      var verifyIcon = document.getElementById('verify-icon');
+      var verifyBadgeIcon = document.getElementById('verify-badge-icon');
+      var maskedBox = document.getElementById('masked-email-box');
+
+      function setVerificationState(state) {
+        tabs.forEach(function (t) {
+          var active = t.getAttribute('data-vstate') === state;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className = active
+            ? 'vstate-tab px-2 py-1.5 rounded bg-primary-navy text-on-primary-navy font-label text-label-md transition-colors duration-state-change'
+            : 'vstate-tab px-2 py-1.5 rounded text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+        });
+
+        bannerResent.classList.add('hidden');
+        bannerExpired.classList.add('hidden');
+        bannerVerified.classList.add('hidden');
+
+        if (state === 'verified') {
+          heading.textContent = 'Email Verified.';
+          subtitle.textContent = 'Your email address has been confirmed and your account is ready.';
+          verifyVisual.className = 'relative inline-flex items-center justify-center w-14 h-14 rounded-full bg-soft-green text-on-soft-green';
+          verifyIcon.textContent = 'mark_email_read';
+          verifyBadgeIcon.textContent = 'check_circle';
+          bannerVerified.classList.remove('hidden');
+          continueBtn.disabled = false;
+          resendBtn.classList.add('hidden');
+          maskedBox.classList.add('hidden');
+        } else {
+          heading.textContent = 'Verify Your Email Address.';
+          subtitle.textContent = 'We sent a verification link to your email address. Open the link in your inbox to activate your student workspace.';
+          verifyVisual.className = 'relative inline-flex items-center justify-center w-14 h-14 rounded-full bg-soft-teal text-primary-navy';
+          verifyIcon.textContent = 'mail';
+          verifyBadgeIcon.textContent = 'mark_email_unread';
+          continueBtn.disabled = true;
+          resendBtn.classList.remove('hidden');
+          maskedBox.classList.remove('hidden');
+
+          if (state === 'resent') bannerResent.classList.remove('hidden');
+          if (state === 'expired') bannerExpired.classList.remove('hidden');
+        }
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          setVerificationState(t.getAttribute('data-vstate'));
+        });
+      });
+
+      // Resend action with sending -> resent state
+      if (resendBtn) {
+        resendBtn.addEventListener('click', function () {
+          resendBtn.disabled = true;
+          resendSpinner.classList.remove('hidden');
+          resendLabel.textContent = 'Sending...';
+          setTimeout(function () {
+            resendSpinner.classList.add('hidden');
+            resendLabel.textContent = 'Resend Verification Email';
+            resendBtn.disabled = false;
+            setVerificationState('resent');
+          }, 700);
+        });
+      }
+
+      // Change email toggle & update
+      var changeToggle = document.getElementById('change-email-toggle');
+      var changeForm = document.getElementById('change-email-form');
+      var newEmailInput = document.getElementById('new-email-input');
+      var errNewEmail = document.getElementById('err-new-email');
+      var maskedText = document.getElementById('masked-email-text');
+      var resentLabel = document.getElementById('resent-email-label');
+
+      if (changeToggle && changeForm) {
+        changeToggle.addEventListener('click', function () {
+          changeForm.classList.toggle('hidden');
+        });
+      }
+
+      if (changeForm) {
+        changeForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = newEmailInput.value.trim();
+          var invalid = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+          errNewEmail.classList.toggle('hidden', !invalid);
+          if (invalid) return;
+
+          var parts = val.split('@');
+          var masked = parts[0].slice(0, 2) + '***@' + parts[1];
+          maskedText.textContent = masked;
+          resentLabel.textContent = masked;
+          changeForm.classList.add('hidden');
+          setVerificationState('resent');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

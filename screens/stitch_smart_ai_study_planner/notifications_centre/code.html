@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications Centre — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Notifications</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Reminders, Deadlines &amp; Account Activity</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-primary bg-soft-teal text-primary-navy transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span id="header-unread-dot" class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Page Heading & Mark All as Read -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2.5">
+              <h1 class="font-headline text-headline-lg text-primary-navy">Notifications Centre</h1>
+              <span id="unread-count-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">
+                3 unread
+              </span>
+            </div>
+            <p class="font-body text-body-md text-text-secondary">
+              Stay on top of upcoming study reminders, task deadlines, exam alerts, and billing updates.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button id="mark-all-read-btn" type="button" class="h-10 px-4 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">done_all</span>
+              <span>Mark All as Read</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Filter Bar: All / Unread + Category Filters -->
+        <section class="bg-surface border border-border rounded-md p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" aria-label="Notification filters">
+          <!-- All vs Unread -->
+          <div class="inline-flex p-1 rounded bg-surface-subtle border border-border self-start" role="tablist" aria-label="Read status filter">
+            <button id="filter-all-btn" type="button" data-read-filter="all" role="tab" aria-selected="true" class="read-tab h-8 px-3 rounded bg-surface text-primary-navy font-label text-label-md shadow-sm whitespace-nowrap">
+              All (6)
+            </button>
+            <button id="filter-unread-btn" type="button" data-read-filter="unread" role="tab" aria-selected="false" class="read-tab h-8 px-3 rounded text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap">
+              Unread (3)
+            </button>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Notification categories">
+            <button type="button" data-cat="all" class="cat-btn h-8 px-2.5 rounded-full bg-primary-navy text-on-primary-navy font-label text-label-md whitespace-nowrap">All categories</button>
+            <button type="button" data-cat="reminder" class="cat-btn h-8 px-2.5 rounded-full bg-surface-subtle text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap">Reminders</button>
+            <button type="button" data-cat="deadline" class="cat-btn h-8 px-2.5 rounded-full bg-surface-subtle text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap">Deadlines</button>
+            <button type="button" data-cat="subscription" class="cat-btn h-8 px-2.5 rounded-full bg-surface-subtle text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap">Subscription</button>
+            <button type="button" data-cat="account" class="cat-btn h-8 px-2.5 rounded-full bg-surface-subtle text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap">Account</button>
+          </div>
+        </section>
+
+        <!-- Chronological Notification Feed -->
+        <section id="notification-feed" class="bg-surface border border-border rounded-md divide-y divide-border overflow-hidden" aria-label="Notification feed">
+
+          <!-- 1. Unread Reminder -->
+          <article class="notif-item p-4 sm:p-5 bg-soft-teal/25 flex flex-col sm:flex-row sm:items-start justify-between gap-4" data-read="false" data-cat="reminder">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-teal text-primary-navy shrink-0 mt-0.5">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">alarm</span>
+              </span>
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="unread-dot w-2 h-2 rounded-full bg-primary shrink-0" aria-label="Unread"></span>
+                  <span class="px-2 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-sm">Reminder</span>
+                  <span class="font-label text-label-sm text-text-secondary tabular-nums">24m ago · Today, 13:36</span>
+                </div>
+                <h2 class="font-headline text-title-sm text-primary-navy">Study session starting in 24 minutes</h2>
+                <p class="font-body text-body-sm text-text-secondary text-pretty">
+                  CS 301 · Problem Set 4: Graph Traversal Prep is scheduled from 14:00 to 15:30 at Main Library 3F.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a href="#sessions" class="font-label text-label-md text-primary hover:text-primary-navy underline">Open Focus Session</a>
+                  <a href="#calendar" class="font-label text-label-md text-text-secondary hover:text-primary-navy">View on Calendar</a>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="mark-read-btn h-8 px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md shrink-0 self-start whitespace-nowrap">
+              Mark as Read
+            </button>
+          </article>
+
+          <!-- 2. Unread Deadline -->
+          <article class="notif-item p-4 sm:p-5 bg-soft-teal/25 flex flex-col sm:flex-row sm:items-start justify-between gap-4" data-read="false" data-cat="deadline">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-red text-on-soft-red shrink-0 mt-0.5">
+                <span class="material-symbols-outlined text-[18px] text-error" aria-hidden="true">flag</span>
+              </span>
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="unread-dot w-2 h-2 rounded-full bg-primary shrink-0" aria-label="Unread"></span>
+                  <span class="px-2 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-sm">Deadline</span>
+                  <span class="font-label text-label-sm text-text-secondary tabular-nums">2h ago · Today, 11:30</span>
+                </div>
+                <h2 class="font-headline text-title-sm text-primary-navy">Task due tomorrow: Problem Set 4 (CS 301)</h2>
+                <p class="font-body text-body-sm text-text-secondary text-pretty">
+                  Due Fri, Nov 27 at 23:59. 2 of 4 subtasks are still pending.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a href="#task-detail" class="font-label text-label-md text-primary hover:text-primary-navy underline">Open Task</a>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="mark-read-btn h-8 px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md shrink-0 self-start whitespace-nowrap">
+              Mark as Read
+            </button>
+          </article>
+
+          <!-- 3. Unread Deadline (Exam) -->
+          <article class="notif-item p-4 sm:p-5 bg-soft-teal/25 flex flex-col sm:flex-row sm:items-start justify-between gap-4" data-read="false" data-cat="deadline">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-red text-on-soft-red shrink-0 mt-0.5">
+                <span class="material-symbols-outlined text-[18px] text-error" aria-hidden="true">school</span>
+              </span>
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="unread-dot w-2 h-2 rounded-full bg-primary shrink-0" aria-label="Unread"></span>
+                  <span class="px-2 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-sm">Deadline</span>
+                  <span class="font-label text-label-sm text-text-secondary tabular-nums">Today, 08:00</span>
+                </div>
+                <h2 class="font-headline text-title-sm text-primary-navy">CS 301 Midterm 2 is 6 days away</h2>
+                <p class="font-body text-body-sm text-text-secondary text-pretty">
+                  Scheduled for Wed, Dec 2 at 14:00 in Hall B. 6.0 hours of review blocks are queued in your draft plan.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a href="#exams" class="font-label text-label-md text-primary hover:text-primary-navy underline">View Exam Details</a>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="mark-read-btn h-8 px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md shrink-0 self-start whitespace-nowrap">
+              Mark as Read
+            </button>
+          </article>
+
+          <!-- 4. Read Subscription Event -->
+          <article class="notif-item p-4 sm:p-5 bg-surface flex flex-col sm:flex-row sm:items-start justify-between gap-4" data-read="true" data-cat="subscription">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-amber text-on-soft-amber shrink-0 mt-0.5">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+              </span>
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm">Subscription</span>
+                  <span class="font-label text-label-sm text-text-secondary tabular-nums">Yesterday, 18:15</span>
+                </div>
+                <h2 class="font-headline text-title-sm text-primary-navy">Student Pro monthly renewal upcoming</h2>
+                <p class="font-body text-body-sm text-text-secondary text-pretty">
+                  Your Student Pro plan ($9.00/mo) renews on Dec 1, 2026 using Visa ending in 4242.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a href="#billing" class="font-label text-label-md text-primary hover:text-primary-navy underline">Manage Subscription</a>
+                </div>
+              </div>
+            </div>
+            <span class="read-label font-label text-label-md text-text-secondary shrink-0 self-start">Read</span>
+          </article>
+
+          <!-- 5. Read Account Notification -->
+          <article class="notif-item p-4 sm:p-5 bg-surface flex flex-col sm:flex-row sm:items-start justify-between gap-4" data-read="true" data-cat="account">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-subtle text-primary-navy shrink-0 mt-0.5">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+              </span>
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm">Account</span>
+                  <span class="font-label text-label-sm text-text-secondary tabular-nums">Nov 24, 14:20</span>
+                </div>
+                <h2 class="font-headline text-title-sm text-primary-navy">New sign-in from macOS Chrome</h2>
+                <p class="font-body text-body-sm text-text-secondary text-pretty">
+                  Signed in to your account from Seattle, WA. If this wasn&#39;t you, update your password.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a href="#settings" class="font-label text-label-md text-primary hover:text-primary-navy underline">Account Security</a>
+                </div>
+              </div>
+            </div>
+            <span class="read-label font-label text-label-md text-text-secondary shrink-0 self-start">Read</span>
+          </article>
+
+          <!-- 6. Read Reminder -->
+          <article class="notif-item p-4 sm:p-5 bg-surface flex flex-col sm:flex-row sm:items-start justify-between gap-4" data-read="true" data-cat="reminder">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-teal text-primary-navy shrink-0 mt-0.5">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              </span>
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-sm">Reminder</span>
+                  <span class="font-label text-label-sm text-text-secondary tabular-nums">Nov 23, 09:00</span>
+                </div>
+                <h2 class="font-headline text-title-sm text-primary-navy">Weekly study plan ready for review</h2>
+                <p class="font-body text-body-sm text-text-secondary text-pretty">
+                  Your 14-day AI-assisted draft plan for Nov 26 – Dec 9 is waiting for confirmation.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a href="#planner-review" class="font-label text-label-md text-primary hover:text-primary-navy underline">Review Draft Plan</a>
+                </div>
+              </div>
+            </div>
+            <span class="read-label font-label text-label-md text-text-secondary shrink-0 self-start">Read</span>
+          </article>
+
+        </section>
+
+        <!-- Empty State (Shown when filtered list has 0 matching items) -->
+        <section id="empty-notifications" class="hidden bg-surface border border-border rounded-md p-10 text-center flex flex-col items-center gap-4" aria-label="No matching notifications">
+          <div class="w-12 h-12 rounded-full bg-soft-teal text-primary-navy flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">notifications_off</span>
+          </div>
+          <div class="flex flex-col gap-1 max-w-sm">
+            <h2 class="font-headline text-headline-sm text-primary-navy">You&#39;re all caught up</h2>
+            <p class="font-body text-body-sm text-text-secondary text-pretty">
+              There are no notifications matching this filter right now. New study reminders, deadline alerts, and account updates will appear here.
+            </p>
+          </div>
+          <button id="reset-filters-btn" type="button" class="h-9 px-4 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md">
+            Show all notifications
+          </button>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('workspace-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      var readFilter = 'all';
+      var catFilter = 'all';
+      var feed = document.getElementById('notification-feed');
+      var emptyState = document.getElementById('empty-notifications');
+      var unreadPill = document.getElementById('unread-count-pill');
+      var headerDot = document.getElementById('header-unread-dot');
+      var filterAllBtn = document.getElementById('filter-all-btn');
+      var filterUnreadBtn = document.getElementById('filter-unread-btn');
+
+      function updateCountsAndFilter() {
+        var items = Array.prototype.slice.call(document.querySelectorAll('.notif-item'));
+        var total = items.length;
+        var unreadCount = items.filter(function (el) { return el.getAttribute('data-read') === 'false'; }).length;
+
+        unreadPill.textContent = unreadCount + ' unread';
+        unreadPill.className = unreadCount > 0
+          ? 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums'
+          : 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-subtle text-text-secondary font-label text-label-md tabular-nums';
+        if (headerDot) headerDot.classList.toggle('hidden', unreadCount === 0);
+
+        filterAllBtn.textContent = 'All (' + total + ')';
+        filterUnreadBtn.textContent = 'Unread (' + unreadCount + ')';
+
+        var visible = 0;
+        items.forEach(function (el) {
+          var isUnread = el.getAttribute('data-read') === 'false';
+          var cat = el.getAttribute('data-cat');
+          var matchRead = readFilter === 'all' || (readFilter === 'unread' && isUnread);
+          var matchCat = catFilter === 'all' || cat === catFilter;
+          var show = matchRead && matchCat;
+          el.classList.toggle('hidden', !show);
+          if (show) visible += 1;
+        });
+
+        feed.classList.toggle('hidden', visible === 0);
+        emptyState.classList.toggle('hidden', visible > 0);
+      }
+
+      function markItemRead(article) {
+        article.setAttribute('data-read', 'true');
+        article.classList.remove('bg-soft-teal/25');
+        article.classList.add('bg-surface');
+        var dot = article.querySelector('.unread-dot');
+        if (dot) dot.remove();
+        var btn = article.querySelector('.mark-read-btn');
+        if (btn) {
+          var span = document.createElement('span');
+          span.className = 'read-label font-label text-label-md text-text-secondary shrink-0 self-start';
+          span.textContent = 'Read';
+          btn.replaceWith(span);
+        }
+      }
+
+      document.querySelectorAll('.mark-read-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          markItemRead(btn.closest('.notif-item'));
+          updateCountsAndFilter();
+        });
+      });
+
+      document.getElementById('mark-all-read-btn').addEventListener('click', function () {
+        document.querySelectorAll('.notif-item[data-read="false"]').forEach(markItemRead);
+        updateCountsAndFilter();
+      });
+
+      document.querySelectorAll('.read-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          readFilter = tab.getAttribute('data-read-filter');
+          document.querySelectorAll('.read-tab').forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'read-tab h-8 px-3 rounded bg-surface text-primary-navy font-label text-label-md shadow-sm whitespace-nowrap'
+              : 'read-tab h-8 px-3 rounded text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap';
+          });
+          updateCountsAndFilter();
+        });
+      });
+
+      document.querySelectorAll('.cat-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          catFilter = btn.getAttribute('data-cat');
+          document.querySelectorAll('.cat-btn').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'cat-btn h-8 px-2.5 rounded-full bg-primary-navy text-on-primary-navy font-label text-label-md whitespace-nowrap'
+              : 'cat-btn h-8 px-2.5 rounded-full bg-surface-subtle text-text-secondary hover:text-primary-navy font-label text-label-md whitespace-nowrap';
+          });
+          updateCountsAndFilter();
+        });
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', function () {
+        readFilter = 'all';
+        catFilter = 'all';
+        filterAllBtn.click();
+        document.querySelector('.cat-btn[data-cat="all"]').click();
+      });
+    })();
+  </script>
+
+
+</body></html>

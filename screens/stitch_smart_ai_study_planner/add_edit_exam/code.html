@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Exam — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#exams" aria-current="page" class="flex items-center justify-between gap-2 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_upcoming</span>
+              <span class="font-label text-label-lg">Exams &amp; Tasks</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary-navy text-on-primary-navy font-label text-label-md tabular-nums">4</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header with Breadcrumb & Mode Switcher -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 min-w-0">
+            <a href="#exams" class="font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Exams</a>
+            <span class="text-border" aria-hidden="true">/</span>
+            <span id="breadcrumb-current" class="font-headline text-title-sm text-primary-navy truncate">Edit Exam</span>
+          </nav>
+        </div>
+
+        <div class="inline-flex p-0.5 rounded bg-background border border-border shrink-0" role="tablist" aria-label="Exam form mode">
+          <button type="button" data-form-mode="edit" class="mode-btn px-2.5 py-1 rounded font-label text-label-md bg-primary text-on-primary whitespace-nowrap">Edit</button>
+          <button type="button" data-form-mode="add" class="mode-btn px-2.5 py-1 rounded font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">New</button>
+        </div>
+      </header>
+
+      <!-- Main Form Content -->
+      <main class="flex-1 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto flex flex-col gap-6">
+
+          <section class="bg-surface border border-border rounded-md p-6 sm:p-8 flex flex-col gap-6" aria-labelledby="exam-form-heading">
+            <header class="flex flex-col gap-1 pb-4 border-b border-border">
+              <h1 id="exam-form-heading" class="font-headline text-headline-md text-primary-navy">Edit Examination</h1>
+              <p id="exam-form-subtitle" class="font-body text-body-sm text-text-secondary">
+                Update examination schedule, location, importance, and syllabus topics.
+              </p>
+            </header>
+
+            <!-- Save Confirmation Banner -->
+            <div id="save-banner" class="hidden p-3.5 rounded bg-soft-green text-on-soft-green flex items-center gap-2.5" role="status">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+              <span id="save-banner-text" class="font-body text-body-sm font-medium">Examination saved.</span>
+            </div>
+
+            <form id="exam-form" novalidate class="flex flex-col gap-6">
+
+              <!-- Group 1: Examination Details -->
+              <fieldset class="flex flex-col gap-4">
+                <legend class="font-headline text-title-sm text-primary-navy pb-1">Examination details</legend>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="exam-title" class="font-label text-label-md text-on-surface">
+                    Exam title <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="exam-title" type="text" required aria-required="true" value="Algorithms Midterm Exam 2" placeholder="e.g., Midterm Exam 1 or Final Examination" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <p id="err-title" class="hidden font-body text-body-sm text-error">Please enter an exam title.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="exam-subject" class="font-label text-label-md text-on-surface">Subject</label>
+                    <select id="exam-subject" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                      <option value="CS 301" selected>CS 301 · Algorithms &amp; Complexity</option>
+                      <option value="CS 340">CS 340 · Database Systems</option>
+                      <option value="MATH 240">MATH 240 · Linear Algebra II</option>
+                      <option value="STAT 310">STAT 310 · Applied Statistics</option>
+                    </select>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Importance level</span>
+                    <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Importance level">
+                      <label class="imp-opt min-w-0 flex items-center justify-center h-10 px-2 rounded border border-border bg-surface hover:border-primary cursor-pointer transition-colors duration-state-change">
+                        <input type="radio" name="importance" value="Quiz" class="sr-only">
+                        <span class="font-label text-label-md text-on-surface truncate">Quiz</span>
+                      </label>
+                      <label class="imp-opt min-w-0 flex items-center justify-center h-10 px-2 rounded border border-primary bg-soft-teal/40 cursor-pointer transition-colors duration-state-change">
+                        <input type="radio" name="importance" value="Midterm" checked class="sr-only">
+                        <span class="font-label text-label-md text-primary-navy truncate">Midterm</span>
+                      </label>
+                      <label class="imp-opt min-w-0 flex items-center justify-center h-10 px-2 rounded border border-border bg-surface hover:border-primary cursor-pointer transition-colors duration-state-change">
+                        <input type="radio" name="importance" value="Final" class="sr-only">
+                        <span class="font-label text-label-md text-on-surface truncate">Final</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Group 2: Date, Time & Location -->
+              <fieldset class="flex flex-col gap-4 pt-5 border-t border-border">
+                <legend class="font-headline text-title-sm text-primary-navy pb-1">Date, time &amp; location</legend>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="exam-date" class="font-label text-label-md text-on-surface">
+                      Examination date <span class="text-error" aria-hidden="true">*</span>
+                    </label>
+                    <input id="exam-date" type="date" required value="2026-12-02" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    <p id="err-date" class="hidden font-body text-body-sm text-error">Please select an examination date.</p>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="exam-time" class="font-label text-label-md text-on-surface">Start time</label>
+                    <input id="exam-time" type="time" value="09:00" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                  </div>
+                </div>
+
+                <!-- Non-blocking Past-Date Warning (Supports backlog records) -->
+                <div id="past-date-warning" class="hidden p-3.5 rounded bg-soft-amber text-on-soft-amber flex items-start gap-2.5" role="status">
+                  <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">history</span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-md">Past examination date selected</span>
+                    <span class="font-body text-body-sm">
+                      This date is before today (Nov 26, 2026). You can still save it as a completed or backlog academic record.
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="exam-location" class="font-label text-label-md text-on-surface">
+                    Location <span class="font-body text-body-sm text-text-secondary">(optional)</span>
+                  </label>
+                  <input id="exam-location" type="text" value="Room 204, Engineering Hall" placeholder="e.g., Hall B or Online (Proctored)" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </fieldset>
+
+              <!-- Group 3: Syllabus Topics & Additional Notes -->
+              <fieldset class="flex flex-col gap-4 pt-5 border-t border-border">
+                <legend class="font-headline text-title-sm text-primary-navy pb-1">Syllabus topics &amp; notes</legend>
+
+                <div class="flex flex-col gap-2">
+                  <span class="font-label text-label-md text-on-surface">Covered syllabus topics</span>
+                  <div id="topics-chips" class="flex flex-wrap gap-2">
+                    <!-- Populated by script -->
+                  </div>
+                  <div class="flex items-center gap-2 pt-1">
+                    <label for="new-topic-input" class="sr-only">Add syllabus topic</label>
+                    <input id="new-topic-input" type="text" placeholder="Add a syllabus topic (e.g., Dijkstra&#39;s Algorithm)..." class="flex-1 h-9 px-3 rounded border border-border bg-background font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <button id="add-topic-btn" type="button" class="inline-flex items-center gap-1 h-9 px-3 rounded bg-surface border border-border font-label text-label-md text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                      <span>Add</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="exam-notes" class="font-label text-label-md text-on-surface">
+                    Additional notes <span class="font-body text-body-sm text-text-secondary">(optional)</span>
+                  </label>
+                  <textarea id="exam-notes" rows="3" placeholder="Allowed formula sheets, calculator rules, or exam format details..." class="w-full px-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">Closed-book exam. One double-sided handwritten reference sheet permitted; no calculators.</textarea>
+                </div>
+              </fieldset>
+
+              <!-- Form Actions -->
+              <div class="flex items-center justify-end gap-3 pt-4 border-t border-border">
+                <a href="#exams" class="inline-flex items-center justify-center h-10 px-4 rounded bg-surface border border-border font-label text-label-lg text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change">
+                  Cancel
+                </a>
+                <button type="submit" id="save-exam-btn" class="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                  <span>Save Exam</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var TODAY_ISO = '2026-11-26';
+      var topics = [
+        'Graph Traversal (BFS & DFS)',
+        'Shortest Paths (Dijkstra & Bellman-Ford)',
+        'Dynamic Programming',
+        'Amortized Analysis'
+      ];
+
+      var form = document.getElementById('exam-form');
+      var titleInput = document.getElementById('exam-title');
+      var dateInput = document.getElementById('exam-date');
+      var pastWarning = document.getElementById('past-date-warning');
+      var errTitle = document.getElementById('err-title');
+      var errDate = document.getElementById('err-date');
+      var saveBanner = document.getElementById('save-banner');
+      var saveBannerText = document.getElementById('save-banner-text');
+
+      var topicsChips = document.getElementById('topics-chips');
+      var newTopicInput = document.getElementById('new-topic-input');
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function checkPastDate() {
+        var val = dateInput.value;
+        if (val && val < TODAY_ISO) {
+          pastWarning.classList.remove('hidden');
+        } else {
+          pastWarning.classList.add('hidden');
+        }
+      }
+
+      function updateImportanceUI() {
+        document.querySelectorAll('.imp-opt').forEach(function (label) {
+          var input = label.querySelector('input');
+          var span = label.querySelector('span');
+          if (input.checked) {
+            label.classList.add('border-primary', 'bg-soft-teal/40');
+            label.classList.remove('border-border', 'bg-surface');
+            span.classList.add('text-primary-navy');
+            span.classList.remove('text-on-surface');
+          } else {
+            label.classList.remove('border-primary', 'bg-soft-teal/40');
+            label.classList.add('border-border', 'bg-surface');
+            span.classList.remove('text-primary-navy');
+            span.classList.add('text-on-surface');
+          }
+        });
+      }
+
+      function renderTopics() {
+        if (topics.length === 0) {
+          topicsChips.innerHTML = '<span class="font-body text-body-sm text-text-secondary">No syllabus topics added yet.</span>';
+          return;
+        }
+        topicsChips.innerHTML = topics.map(function (t, idx) {
+          return (
+            '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-soft-teal text-primary-navy font-label text-label-md">' +
+              '<span>' + escapeHtml(t) + '</span>' +
+              '<button type="button" data-topic-idx="' + idx + '" aria-label="Remove ' + escapeHtml(t) + '" class="hover:text-error">' +
+                '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>' +
+              '</button>' +
+            '</span>'
+          );
+        }).join('');
+      }
+
+      topicsChips.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-topic-idx]');
+        if (!btn) return;
+        topics.splice(parseInt(btn.getAttribute('data-topic-idx'), 10), 1);
+        renderTopics();
+      });
+
+      document.getElementById('add-topic-btn').addEventListener('click', function () {
+        var val = newTopicInput.value.trim();
+        if (!val) return;
+        topics.push(val);
+        newTopicInput.value = '';
+        renderTopics();
+      });
+
+      dateInput.addEventListener('change', checkPastDate);
+      document.querySelectorAll('input[name="importance"]').forEach(function (el) {
+        el.addEventListener('change', updateImportanceUI);
+      });
+
+      // Mode switcher (Edit vs New)
+      document.querySelectorAll('.mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-form-mode');
+          document.querySelectorAll('.mode-btn').forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('text-text-secondary');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('text-text-secondary');
+          saveBanner.classList.add('hidden');
+          errTitle.classList.add('hidden');
+          errDate.classList.add('hidden');
+
+          if (mode === 'add') {
+            document.getElementById('exam-form-heading').textContent = 'Add Examination';
+            document.getElementById('exam-form-subtitle').textContent = 'Schedule an upcoming midterm, quiz, or final exam—or log a past exam record.';
+            document.getElementById('breadcrumb-current').textContent = 'New Exam';
+            titleInput.value = '';
+            document.getElementById('exam-location').value = '';
+            document.getElementById('exam-notes').value = '';
+            topics = [];
+          } else {
+            document.getElementById('exam-form-heading').textContent = 'Edit Examination';
+            document.getElementById('exam-form-subtitle').textContent = 'Update examination schedule, location, importance, and syllabus topics.';
+            document.getElementById('breadcrumb-current').textContent = 'Edit Exam';
+            titleInput.value = 'Algorithms Midterm Exam 2';
+            dateInput.value = '2026-12-02';
+            document.getElementById('exam-location').value = 'Room 204, Engineering Hall';
+            document.getElementById('exam-notes').value = 'Closed-book exam. One double-sided handwritten reference sheet permitted; no calculators.';
+            topics = ['Graph Traversal (BFS & DFS)', 'Shortest Paths (Dijkstra & Bellman-Ford)', 'Dynamic Programming', 'Amortized Analysis'];
+          }
+          checkPastDate();
+          renderTopics();
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var title = titleInput.value.trim();
+        var dateVal = dateInput.value;
+        var valid = true;
+
+        if (!title) { errTitle.classList.remove('hidden'); valid = false; } else { errTitle.classList.add('hidden'); }
+        if (!dateVal) { errDate.classList.remove('hidden'); valid = false; } else { errDate.classList.add('hidden'); }
+
+        if (!valid) return;
+
+        saveBanner.classList.remove('hidden');
+        saveBannerText.textContent = dateVal < TODAY_ISO
+          ? 'Saved "' + title + '" as a past/backlog examination record.'
+          : 'Saved "' + title + '" for ' + dateVal + '.';
+      });
+
+      // Mobile drawer
+      var sidebar = document.getElementById('workspace-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+      if (openBtn) openBtn.addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      if (backdrop) backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+
+      updateImportanceUI();
+      checkPastDate();
+      renderTopics();
+    })();
+  </script>
+
+
+</body></html>

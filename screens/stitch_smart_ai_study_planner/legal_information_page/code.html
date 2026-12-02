@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal Information — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Public Editorial Navigation Header (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-2.5 text-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-navy text-on-primary-navy shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Smart AI Study Planner</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7">
+          <a href="#features" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">Features</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">How It Works</a>
+          <a href="#pricing" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">Pricing</a>
+          <a href="#faq" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">FAQ</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3 shrink-0">
+          <a href="#login" class="px-3 py-2 rounded font-label text-label-lg text-on-surface hover:bg-surface-subtle transition-colors duration-state-change whitespace-nowrap">
+            Login
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#get-started" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Get Started</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-surface px-4 py-4 flex flex-col gap-3">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+          <a href="#features" class="px-3 py-2 rounded font-label text-label-lg text-text-secondary hover:bg-surface-subtle hover:text-on-surface">Features</a>
+          <a href="#how-it-works" class="px-3 py-2 rounded font-label text-label-lg text-text-secondary hover:bg-surface-subtle hover:text-on-surface">How It Works</a>
+          <a href="#pricing" class="px-3 py-2 rounded font-label text-label-lg text-text-secondary hover:bg-surface-subtle hover:text-on-surface">Pricing</a>
+          <a href="#faq" class="px-3 py-2 rounded font-label text-label-lg text-text-secondary hover:bg-surface-subtle hover:text-on-surface">FAQ</a>
+        </nav>
+        <div class="pt-3 border-t border-border flex items-center gap-3">
+          <a href="#login" class="flex-1 text-center px-4 py-2 rounded border border-border bg-surface font-label text-label-lg text-on-surface">Login</a>
+          <a href="#get-started" class="flex-1 text-center px-4 py-2 rounded bg-primary font-label text-label-lg text-on-primary">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Legal Document Header -->
+      <section class="bg-surface border-b border-border">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 flex flex-col gap-6">
+          <!-- Document Switcher Tabs -->
+          <div role="tablist" aria-label="Legal documents" class="inline-flex self-start p-1 rounded-md bg-background border border-border gap-1">
+            <button id="tab-privacy" role="tab" type="button" aria-selected="true" aria-controls="panel-privacy" class="doc-tab px-4 py-1.5 rounded bg-primary-navy text-on-primary-navy font-label text-label-lg transition-colors duration-state-change">
+              Privacy Policy
+            </button>
+            <button id="tab-terms" role="tab" type="button" aria-selected="false" aria-controls="panel-terms" class="doc-tab px-4 py-1.5 rounded text-text-secondary hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              Terms of Service
+            </button>
+          </div>
+
+          <!-- Document Title & Metadata -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-md">Template Placeholder · Pending Legal Review</span>
+              </div>
+              <h1 id="doc-title" class="font-display text-display-lg-mobile sm:text-display-lg text-primary-navy">
+                Privacy Policy
+              </h1>
+              <p class="font-body text-body-md text-text-secondary tabular-nums">
+                Last updated: [Month DD, YYYY]
+              </p>
+            </div>
+
+            <!-- In-Document Search -->
+            <div class="w-full md:w-72 shrink-0">
+              <label for="doc-search" class="sr-only">Search within this legal document</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                <input id="doc-search" type="search" placeholder="Search within document..." class="w-full pl-9 pr-3 py-2 rounded border border-border bg-background font-body text-body-md text-on-surface placeholder:text-text-muted focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Document Body + Sticky Table of Contents -->
+      <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Sticky Table of Contents (Desktop) / Mobile Jump Select -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-4">
+            <div class="bg-surface border border-border rounded-md p-5 flex flex-col gap-3">
+              <h2 class="font-label text-label-md text-text-secondary uppercase tracking-wider">Table of Contents</h2>
+
+              <!-- Privacy TOC -->
+              <nav id="toc-privacy" aria-label="Privacy Policy sections" class="flex flex-col gap-1.5">
+                <a href="#priv-1" class="font-body text-body-sm text-on-surface hover:text-primary py-1">1. Account Data</a>
+                <a href="#priv-2" class="font-body text-body-sm text-on-surface hover:text-primary py-1">2. Academic Information</a>
+                <a href="#priv-2-1" class="font-body text-body-sm text-text-secondary hover:text-primary py-0.5 pl-4">2.1 Subjects &amp; Syllabus Topics</a>
+                <a href="#priv-2-2" class="font-body text-body-sm text-text-secondary hover:text-primary py-0.5 pl-4">2.2 Tasks, Exams &amp; Study Logs</a>
+                <a href="#priv-3" class="font-body text-body-sm text-on-surface hover:text-primary py-1">3. AI Provider Data Processing</a>
+                <a href="#priv-4" class="font-body text-body-sm text-on-surface hover:text-primary py-1">4. Data Retention</a>
+                <a href="#priv-5" class="font-body text-body-sm text-on-surface hover:text-primary py-1">5. Security Measures</a>
+                <a href="#priv-6" class="font-body text-body-sm text-on-surface hover:text-primary py-1">6. Account Deletion</a>
+              </nav>
+
+              <!-- Terms TOC (hidden initially) -->
+              <nav id="toc-terms" aria-label="Terms of Service sections" class="hidden flex-col gap-1.5">
+                <a href="#terms-1" class="font-body text-body-sm text-on-surface hover:text-primary py-1">1. Account Responsibilities</a>
+                <a href="#terms-2" class="font-body text-body-sm text-on-surface hover:text-primary py-1">2. Acceptable Use</a>
+                <a href="#terms-3" class="font-body text-body-sm text-on-surface hover:text-primary py-1">3. Subscriptions &amp; Plan Tiers</a>
+                <a href="#terms-4" class="font-body text-body-sm text-on-surface hover:text-primary py-1">4. Billing &amp; Commercial Terms</a>
+                <a href="#terms-5" class="font-body text-body-sm text-on-surface hover:text-primary py-1">5. AI Limitations &amp; User Control</a>
+                <a href="#terms-6" class="font-body text-body-sm text-on-surface hover:text-primary py-1">6. Service Availability</a>
+              </nav>
+            </div>
+          </aside>
+
+          <!-- Main Readable Legal Document Column -->
+          <div class="lg:col-span-8 min-w-0">
+            <!-- PRIVACY POLICY PANEL -->
+            <article id="panel-privacy" role="tabpanel" aria-labelledby="tab-privacy" class="bg-surface border border-border rounded-md p-6 sm:p-10 flex flex-col gap-8">
+              <div class="p-4 rounded bg-background border border-border font-body text-body-sm text-text-secondary">
+                [Placeholder Notice: Replace this template text with counsel-approved Privacy Policy language before production launch.]
+              </div>
+
+              <section id="priv-1" class="legal-section flex flex-col gap-3 max-w-prose">
+                <h2 class="font-headline text-headline-md text-primary-navy">1. Account Data</h2>
+                <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                  [Placeholder: Describe the account registration information collected when a student creates a Smart AI Study Planner account, such as name, email address, authentication credentials, and subscription tier status.]
+                </p>
+              </section>
+
+              <section id="priv-2" class="legal-section flex flex-col gap-4 max-w-prose pt-6 border-t border-border">
+                <h2 class="font-headline text-headline-md text-primary-navy">2. Academic Information</h2>
+                <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                  [Placeholder: Explain how user-entered academic planning records are stored and used solely to provide workspace functionality.]
+                </p>
+
+                <div id="priv-2-1" class="pl-4 border-l-2 border-border flex flex-col gap-2">
+                  <h3 class="font-headline text-title-md text-primary-navy">2.1 Subjects &amp; Syllabus Topics</h3>
+                  <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                    [Placeholder: Detail storage of course names, course codes, syllabus topics, and topic completion states.]
+                  </p>
+                </div>
+
+                <div id="priv-2-2" class="pl-4 border-l-2 border-border flex flex-col gap-2">
+                  <h3 class="font-headline text-title-md text-primary-navy">2.2 Tasks, Exams &amp; Study Logs</h3>
+                  <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                    [Placeholder: Detail storage of assignment due dates, examination dates, weekly availability preferences, saved timetables, and logged focus session durations.]
+                  </p>
+                </div>
+              </section>
+
+              <section id="priv-3" class="legal-section flex flex-col gap-3 max-w-prose pt-6 border-t border-border">
+                <h2 class="font-headline text-headline-md text-primary-navy">3. AI Provider Data Processing</h2>
+                <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                  [Placeholder: Specify what minimum scheduling parameters—such as subject titles, deadlines, and available hours—are sent to the AI planning provider to generate study plan suggestions, and state any data-training or retention restrictions.]
+                </p>
+              </section>
+
+              <section id="priv-4" class="legal-section flex flex-col gap-3 max-w-prose pt-6 border-t border-border">
+                <h2 class="font-headline text-headline-md text-primary-navy">4. Data Retention</h2>
+                <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                  [Placeholder: Define how long account records, study plans, and session logs are retained while an account remains active, and retention timelines following account closure.]
+                </p>
+              </section>
+
+              <section id="priv-5" class="legal-section flex flex-col gap-3 max-w-prose pt-6 border-t border-border">
+                <h2 class="font-headline text-headline-md text-primary-navy">5. Security Measures</h2>
+                <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                  [Placeholder: Outline technical and organizational safeguards—such as encrypted transport, hashed credentials, and access controls—used to protect student data.]
+                </p>
+              </section>
+
+              <section id="priv-6" class="legal-section flex flex-col gap-3 max-w-prose pt-6 border-t border-border">
+                <h2 class="font-headline text-headline-md text-primary-navy">6. Account Deletion</h2>
+                <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                  [Placeholder: Explain how users can request or initiate permanent account deletion from workspace settings or via support, and what data is removed upon confirmation.]
+                </p>
+              </section>
+            </article>
+
+            <!-- TERMS OF SERVICE PANEL (hidden by default) -->
+            <article id="panel-terms" role="tabpanel" aria-labelledby="tab-terms" class="hidden bg-surface border border-border rounded-md p-6 sm:p-10 flex flex-col gap-8">
+              <div class="p-4 rounded bg-background border border-border font-body text-body-sm text-text-secondary">
+                [Placeholder Notice: Replace this template text with counsel-approved Terms of Service language before production launch.]
+              </div>
+
+              <section id="terms-1" class="legal-section flex flex-col gap-3 max-w-prose">
+                <h2 class="font-headline text-headline-md text-primary-navy">1. Account Responsibilities</h2>
+                <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                  [Placeholder: Define user responsibilities for maintaining accurate registration information, safeguarding login credentials, and activity occurring under their student account.]
+                </p>
+              </section>
+
+              <section id="terms-2" class="legal-section flex flex-col gap-3 max-w-prose pt-6 border-t border-border">
+                <h2 class="font-headline text-headline-md text-primary-navy">2. Acceptable Use</h2>
+                <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                  [Placeholder: Set forth acceptable use rules prohibiting unauthorized access, automated scraping, interference with platform stability, or misuse of AI planning endpoints.]
+                </p>
+              </section>
+
+              <section id="terms-3" class="legal-section flex flex-col gap-3 max-w-prose pt-6 border-t border-border">
+                <h2 class="font-headline text-headline-md text-primary-navy">3. Subscriptions &amp; Plan Tiers</h2>
+                <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                  [Placeholder: Describe the Free and Premium plan tiers, noting that Premium upgrades apply to the user&#39;s existing account and unlock higher configurable limits and expanded features.]
+                </p>
+              </section>
+
+              <section id="terms-4" class="legal-section flex flex-col gap-3 max-w-prose pt-6 border-t border-border">
+                <h2 class="font-headline text-headline-md text-primary-navy">4. Billing &amp; Commercial Terms</h2>
+                <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                  [Placeholder: Insert confirmed pricing, billing cycle, renewal, cancellation, and refund terms once commercial terms are finalized.]
+                </p>
+              </section>
+
+              <section id="terms-5" class="legal-section flex flex-col gap-3 max-w-prose pt-6 border-t border-border">
+                <h2 class="font-headline text-headline-md text-primary-navy">5. AI Limitations &amp; User Control</h2>
+                <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                  [Placeholder: Clarify that AI-generated study plans are automated scheduling suggestions only; students remain responsible for verifying academic deadlines, exam dates, and saved schedules.]
+                </p>
+              </section>
+
+              <section id="terms-6" class="legal-section flex flex-col gap-3 max-w-prose pt-6 border-t border-border">
+                <h2 class="font-headline text-headline-md text-primary-navy">6. Service Availability</h2>
+                <p class="font-body text-body-md text-text-secondary leading-relaxed">
+                  [Placeholder: Address planned maintenance windows, service updates, and standard disclaimers regarding uninterrupted availability.]
+                </p>
+              </section>
+            </article>
+
+            <!-- Search Empty State -->
+            <div id="doc-empty" class="hidden bg-surface border border-border rounded-md p-8 text-center flex flex-col items-center gap-2 mt-4">
+              <span class="material-symbols-outlined text-[24px] text-text-secondary" aria-hidden="true">search_off</span>
+              <p class="font-body text-body-md text-text-secondary">No sections in this document match your search query.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Comprehensive Editorial Footer (Shell Parity) -->
+    <footer class="bg-surface border-t border-border">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col gap-10">
+        <div class="grid grid-cols-2 md:grid-cols-12 gap-8">
+          <div class="col-span-2 md:col-span-5 flex flex-col gap-3">
+            <div class="flex items-center gap-2.5 text-primary-navy">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary-navy text-on-primary-navy shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+              </span>
+              <span class="font-headline text-title-md text-primary-navy">Smart AI Study Planner</span>
+            </div>
+            <p class="font-body text-body-sm text-text-secondary max-w-sm text-pretty">
+              Personalized academic planning, deadline management, and study session analytics for university students.
+            </p>
+          </div>
+
+          <div class="col-span-1 md:col-span-2 flex flex-col gap-2.5">
+            <span class="font-label text-label-md text-on-surface">Product</span>
+            <a href="#features" class="font-body text-body-sm text-text-secondary hover:text-primary">Features</a>
+            <a href="#how-it-works" class="font-body text-body-sm text-text-secondary hover:text-primary">How It Works</a>
+            <a href="#pricing" class="font-body text-body-sm text-text-secondary hover:text-primary">Pricing</a>
+          </div>
+
+          <div class="col-span-1 md:col-span-2 flex flex-col gap-2.5">
+            <span class="font-label text-label-md text-on-surface">Workspace</span>
+            <a href="#login" class="font-body text-body-sm text-text-secondary hover:text-primary">Student Login</a>
+            <a href="#get-started" class="font-body text-body-sm text-text-secondary hover:text-primary">Create Account</a>
+            <a href="#faq" class="font-body text-body-sm text-text-secondary hover:text-primary">FAQ</a>
+          </div>
+
+          <div class="col-span-2 md:col-span-3 flex flex-col gap-2.5">
+            <span class="font-label text-label-md text-on-surface">Legal</span>
+            <button type="button" id="footer-privacy-link" class="text-left font-body text-body-sm text-text-secondary hover:text-primary">Privacy Policy</button>
+            <button type="button" id="footer-terms-link" class="text-left font-body text-body-sm text-text-secondary hover:text-primary">Terms of Service</button>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="font-body text-body-sm text-text-secondary">© 2026 Smart AI Study Planner. All rights reserved.</span>
+          <span class="font-body text-body-sm text-text-secondary">Designed for academic focus.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      var btn = document.getElementById('mobile-menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          var isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      // Document tab switching (Privacy Policy <-> Terms of Service)
+      var tabPrivacy = document.getElementById('tab-privacy');
+      var tabTerms = document.getElementById('tab-terms');
+      var panelPrivacy = document.getElementById('panel-privacy');
+      var panelTerms = document.getElementById('panel-terms');
+      var tocPrivacy = document.getElementById('toc-privacy');
+      var tocTerms = document.getElementById('toc-terms');
+      var docTitle = document.getElementById('doc-title');
+      var docSearch = document.getElementById('doc-search');
+      var docEmpty = document.getElementById('doc-empty');
+
+      function showDoc(which) {
+        var isPrivacy = which === 'privacy';
+        tabPrivacy.setAttribute('aria-selected', isPrivacy ? 'true' : 'false');
+        tabTerms.setAttribute('aria-selected', isPrivacy ? 'false' : 'true');
+
+        tabPrivacy.className = isPrivacy
+          ? 'doc-tab px-4 py-1.5 rounded bg-primary-navy text-on-primary-navy font-label text-label-lg transition-colors duration-state-change'
+          : 'doc-tab px-4 py-1.5 rounded text-text-secondary hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+
+        tabTerms.className = !isPrivacy
+          ? 'doc-tab px-4 py-1.5 rounded bg-primary-navy text-on-primary-navy font-label text-label-lg transition-colors duration-state-change'
+          : 'doc-tab px-4 py-1.5 rounded text-text-secondary hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+
+        panelPrivacy.classList.toggle('hidden', !isPrivacy);
+        panelTerms.classList.toggle('hidden', isPrivacy);
+
+        tocPrivacy.classList.toggle('hidden', !isPrivacy);
+        tocPrivacy.classList.toggle('flex', isPrivacy);
+        tocTerms.classList.toggle('hidden', isPrivacy);
+        tocTerms.classList.toggle('flex', !isPrivacy);
+
+        docTitle.textContent = isPrivacy ? 'Privacy Policy' : 'Terms of Service';
+        filterSections();
+      }
+
+      function filterSections() {
+        var query = (docSearch ? docSearch.value : '').trim().toLowerCase();
+        var activePanel = !panelPrivacy.classList.contains('hidden') ? panelPrivacy : panelTerms;
+        var sections = activePanel.querySelectorAll('.legal-section');
+        var visible = 0;
+
+        sections.forEach(function (sec) {
+          var match = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+          sec.classList.toggle('hidden', !match);
+          if (match) visible += 1;
+        });
+
+        if (docEmpty) {
+          docEmpty.classList.toggle('hidden', visible > 0);
+        }
+      }
+
+      if (tabPrivacy) tabPrivacy.addEventListener('click', function () { showDoc('privacy'); });
+      if (tabTerms) tabTerms.addEventListener('click', function () { showDoc('terms'); });
+      if (docSearch) docSearch.addEventListener('input', filterSections);
+
+      var footerPrivacy = document.getElementById('footer-privacy-link');
+      var footerTerms = document.getElementById('footer-terms-link');
+      if (footerPrivacy) footerPrivacy.addEventListener('click', function () { showDoc('privacy'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      if (footerTerms) footerTerms.addEventListener('click', function () { showDoc('terms'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    })();
+  </script>
+
+
+</body></html>

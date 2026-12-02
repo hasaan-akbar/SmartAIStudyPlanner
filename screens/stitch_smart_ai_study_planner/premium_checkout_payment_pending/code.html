@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Checkout &amp; Payment Pending — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Settings</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Premium Checkout</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Page Heading & State Switcher -->
+        <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-border">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2">
+              <a href="#upgrade" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-navy">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                <span>Back to Plan &amp; Billing</span>
+              </a>
+            </div>
+            <h1 class="font-headline text-headline-lg text-primary-navy">Premium Checkout</h1>
+            <p class="font-body text-body-md text-text-secondary">
+              Review your subscription order and complete payment through a compliant hosted provider.
+            </p>
+          </div>
+
+          <!-- View State Switcher (Checkout vs Payment Pending) -->
+          <div class="inline-flex items-center p-1 rounded bg-surface-subtle border border-border self-start sm:self-end shrink-0" role="group" aria-label="Checkout state preview">
+            <button id="show-checkout-btn" type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">
+              Checkout Review
+            </button>
+            <button id="show-pending-btn" type="button" class="px-3 py-1.5 rounded text-text-secondary hover:text-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">
+              Payment Pending
+            </button>
+          </div>
+        </section>
+
+        <!-- STATE 1: CHECKOUT REVIEW -->
+        <div id="checkout-view" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Column: Payment Provider & Verification Policy -->
+          <div class="lg:col-span-7 flex flex-col gap-5">
+            <!-- Selected Plan & Account Card -->
+            <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4" aria-labelledby="selected-plan-heading">
+              <div class="flex items-center justify-between gap-3 pb-3 border-b border-border">
+                <h2 id="selected-plan-heading" class="font-headline text-title-md text-primary-navy">Selected subscription plan</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-sm">Premium</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-headline text-title-sm text-primary-navy">Expanded AI &amp; Analytics</span>
+                  <span class="font-body text-body-sm text-text-secondary">Upgrading account: <span class="font-medium text-primary-navy">elena.sato@stanford.edu</span></span>
+                </div>
+                <div class="flex flex-col sm:items-end">
+                  <span class="font-headline text-title-md text-primary-navy">[Price Placeholder]</span>
+                  <span class="font-body text-body-sm text-text-secondary">[Billing Interval Placeholder]</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Supported Payment Provider Placeholder (No raw card form) -->
+            <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4" aria-labelledby="provider-heading">
+              <div class="flex items-center justify-between gap-3 pb-3 border-b border-border">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">lock</span>
+                  <h2 id="provider-heading" class="font-headline text-title-md text-primary-navy">Hosted payment method</h2>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-text-secondary font-label text-label-sm">Hosted Flow</span>
+              </div>
+
+              <div class="p-4 rounded bg-background border border-border flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-lg text-primary-navy">[Supported Payment Provider Placeholder]</span>
+                  <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">verified_user</span>
+                </div>
+                <p class="font-body text-body-sm text-text-secondary">
+                  Payment credentials are collected exclusively inside the compliant payment provider&#39;s hosted checkout session. Smart AI Study Planner does not collect, process, or store raw card numbers or security codes.
+                </p>
+              </div>
+
+              <!-- Secure Payment & Server-Side Verification Explanation -->
+              <div class="p-4 rounded bg-soft-teal/40 border border-primary/25 flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">shield</span>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-md text-primary-navy">Server-side verification required</span>
+                  <p class="font-body text-body-sm text-text-secondary">
+                    Premium access is granted only after server-side payment verification is confirmed by our billing backend. Returning from the provider without confirmed verification will keep your account in a pending state.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Order Summary & Confirm Payment CTA -->
+          <aside class="lg:col-span-5 bg-surface border border-border rounded-md p-6 flex flex-col gap-5" aria-labelledby="order-summary-heading">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-border">
+              <h2 id="order-summary-heading" class="font-headline text-title-md text-primary-navy">Order summary</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm">Unpaid</span>
+            </div>
+
+            <dl class="flex flex-col gap-3 font-body text-body-sm">
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-text-secondary">Subscription plan</dt>
+                <dd class="font-medium text-primary-navy text-right">Premium</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-text-secondary">Billing interval</dt>
+                <dd class="font-medium text-primary-navy text-right">[Billing Interval Placeholder]</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-text-secondary">Plan rate</dt>
+                <dd class="font-medium text-primary-navy text-right">[Price Placeholder]</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-text-secondary">Applicable taxes</dt>
+                <dd class="text-text-secondary text-right">[Calculated at provider]</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-border">
+                <dt class="font-headline text-title-sm text-primary-navy">Payment status</dt>
+                <dd class="font-label text-label-md text-primary-navy">Awaiting confirmation</dd>
+              </div>
+            </dl>
+
+            <div class="flex flex-col gap-2.5 pt-1">
+              <button id="confirm-payment-btn" type="button" class="w-full h-11 px-4 inline-flex items-center justify-center gap-2 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-lg transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+                <span>Confirm Payment</span>
+              </button>
+              <a href="#compare" class="w-full h-10 px-4 inline-flex items-center justify-center rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">
+                Cancel &amp; Return
+              </a>
+            </div>
+
+            <p class="font-body text-body-sm text-text-secondary text-center">
+              You will be redirected to [Supported Payment Provider Placeholder] to authorize payment.
+            </p>
+          </aside>
+        </div>
+
+        <!-- STATE 2: SEPARATE PAYMENT PENDING STATE -->
+        <section id="pending-view" class="hidden flex-col gap-5" aria-labelledby="pending-heading">
+          <div class="bg-surface border border-warning/40 rounded-md overflow-hidden flex flex-col">
+            <div class="px-6 py-4 bg-soft-amber text-on-soft-amber border-b border-warning/25 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[22px] text-warning shrink-0" aria-hidden="true">hourglass_top</span>
+                <h2 id="pending-heading" class="font-headline text-title-md text-on-soft-amber">Payment verification in progress</h2>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface text-primary-navy border border-warning/30 font-label text-label-sm">
+                Status: Pending Verification
+              </span>
+            </div>
+
+            <div class="p-6 flex flex-col gap-5">
+              <p class="font-body text-body-md text-primary-navy">
+                We have received your checkout submission and are awaiting server-side confirmation from <span class="font-medium">[Supported Payment Provider Placeholder]</span>.
+              </p>
+
+              <div class="p-4 rounded bg-background border border-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-text-secondary uppercase">Checkout Reference</span>
+                  <span class="font-body text-body-sm font-medium text-primary-navy tabular-nums">CHK-2026-9041</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-text-secondary uppercase">Selected Plan</span>
+                  <span class="font-body text-body-sm font-medium text-primary-navy">Premium</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-text-secondary uppercase">Rate &amp; Interval</span>
+                  <span class="font-body text-body-sm font-medium text-primary-navy">[Price] / [Interval]</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-text-secondary uppercase">Payment Status</span>
+                  <span class="font-body text-body-sm font-medium text-primary-navy">Verifying server-side</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded bg-soft-teal/40 border border-primary/25 flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-md text-primary-navy">Access granted only after server-side verification</span>
+                  <p class="font-body text-body-sm text-text-secondary">
+                    Your account (<span class="font-medium text-primary-navy">elena.sato@stanford.edu</span>) remains on the Free plan while verification completes. Once our server confirms the signed payment webhook, Premium features will activate automatically and a receipt will be emailed to you.
+                  </p>
+                </div>
+              </div>
+
+              <div id="pending-refresh-status" class="hidden p-3 rounded bg-surface-subtle border border-border font-body text-body-sm text-primary-navy" role="status">
+                Checked just now: still awaiting final webhook confirmation from [Supported Payment Provider Placeholder].
+              </div>
+
+              <div class="pt-2 border-t border-border flex flex-wrap items-center justify-between gap-3">
+                <button id="back-to-checkout-btn" type="button" class="h-10 px-4 inline-flex items-center justify-center rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">
+                  Back to Checkout Review
+                </button>
+                <div class="flex flex-wrap items-center gap-3">
+                  <a href="#dashboard" class="h-10 px-4 inline-flex items-center justify-center rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">
+                    Return to Dashboard
+                  </a>
+                  <button id="check-status-btn" type="button" class="h-10 px-4 inline-flex items-center justify-center gap-2 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                    <span>Check Verification Status</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('workspace-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const checkoutView = document.getElementById('checkout-view');
+      const pendingView = document.getElementById('pending-view');
+      const showCheckoutBtn = document.getElementById('show-checkout-btn');
+      const showPendingBtn = document.getElementById('show-pending-btn');
+      const confirmPaymentBtn = document.getElementById('confirm-payment-btn');
+      const backToCheckoutBtn = document.getElementById('back-to-checkout-btn');
+      const checkStatusBtn = document.getElementById('check-status-btn');
+      const pendingRefreshStatus = document.getElementById('pending-refresh-status');
+
+      function switchView(mode) {
+        if (mode === 'pending') {
+          checkoutView.classList.add('hidden');
+          pendingView.classList.remove('hidden');
+          pendingView.classList.add('flex');
+          showPendingBtn.className = 'px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary';
+          showCheckoutBtn.className = 'px-3 py-1.5 rounded text-text-secondary hover:text-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary';
+        } else {
+          pendingView.classList.add('hidden');
+          pendingView.classList.remove('flex');
+          checkoutView.classList.remove('hidden');
+          showCheckoutBtn.className = 'px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary';
+          showPendingBtn.className = 'px-3 py-1.5 rounded text-text-secondary hover:text-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary';
+        }
+      }
+
+      showCheckoutBtn.addEventListener('click', function () { switchView('checkout'); });
+      showPendingBtn.addEventListener('click', function () { switchView('pending'); });
+      confirmPaymentBtn.addEventListener('click', function () { switchView('pending'); });
+      backToCheckoutBtn.addEventListener('click', function () { switchView('checkout'); });
+      checkStatusBtn.addEventListener('click', function () {
+        pendingRefreshStatus.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Plan &amp; Pricing Configuration — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Dedicated Administrative Navigation Sidebar -->
+    <aside class="hidden lg:flex w-64 bg-primary-navy text-on-primary-navy flex-col justify-between min-h-[1024px] shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center gap-2.5 px-2 pt-1 min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+            <span class="font-label text-label-sm text-on-primary-navy/75 uppercase tracking-wider truncate">Admin Console</span>
+          </div>
+        </div>
+
+        <nav aria-label="Administrative navigation" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="#users" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg">Users &amp; Accounts</span>
+          </a>
+          <a href="#subscriptions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+            <span class="font-label text-label-lg">Subscriptions</span>
+          </a>
+          <a href="#plan-config" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span>
+            <span class="font-label text-label-lg">Plans &amp; Pricing</span>
+          </a>
+          <a href="#ai-usage" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg">AI Usage &amp; Quotas</span>
+          </a>
+          <a href="#audit-log" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg">Audit Log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">EV</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Vance</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">Operations Admin</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Enterprise Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-10">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-title-md text-primary-navy leading-tight">Plan &amp; Pricing Configuration</h1>
+          <span class="font-body text-body-sm text-text-secondary">Manage configured subscription plans, intervals, and catalog status</span>
+        </div>
+
+        <button type="button" id="create-plan-btn" class="h-10 px-4 inline-flex items-center gap-1.5 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span>Create Plan</span>
+        </button>
+      </header>
+
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
+
+        <!-- Business Rule Scope Notice -->
+        <section class="bg-soft-amber border border-border rounded-md p-4 flex items-start gap-3" aria-label="Configuration impact notice">
+          <span class="material-symbols-outlined text-[20px] text-on-soft-amber shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-sm text-on-soft-amber">Scope of Plan &amp; Pricing Changes</span>
+            <p class="font-body text-body-sm text-on-soft-amber">
+              Configuration updates affect future subscription operations (new checkouts and subsequent renewals) according to the implemented business rules. Settled invoices and current active billing periods are not retroactively modified.
+            </p>
+          </div>
+        </section>
+
+        <!-- Action Feedback Banner -->
+        <div id="config-toast" class="hidden p-3.5 rounded bg-soft-green text-on-soft-green border border-success/30 flex items-center justify-between gap-3" role="status">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span id="config-toast-text" class="font-body text-body-sm font-medium">Plan configuration saved and logged.</span>
+          </div>
+          <button type="button" id="toast-close-btn" class="font-label text-label-sm underline">Dismiss</button>
+        </div>
+
+        <!-- Create / Edit Plan Form Panel (Hidden until Create or Edit is clicked) -->
+        <section id="plan-editor-panel" class="hidden bg-surface border border-border rounded-md overflow-hidden flex-col shadow-sm" role="region" aria-labelledby="editor-title">
+          <div class="px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+            <h2 id="editor-title" class="font-headline text-title-md text-primary-navy">Edit Subscription Plan</h2>
+            <button type="button" id="close-editor-btn" aria-label="Close plan editor" class="text-text-secondary hover:text-primary-navy p-1 rounded">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <form id="plan-form" class="p-5 flex flex-col gap-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="plan-name" class="font-label text-label-md text-primary-navy">Plan Name <span class="text-error" aria-hidden="true">*</span></label>
+                <input id="plan-name" type="text" required placeholder="e.g. Premium Monthly" class="h-10 px-3 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="plan-code" class="font-label text-label-md text-primary-navy">Plan Code <span class="text-error" aria-hidden="true">*</span></label>
+                <input id="plan-code" type="text" required placeholder="e.g. plan_premium_monthly" class="h-10 px-3 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="plan-status" class="font-label text-label-md text-primary-navy">Catalog Status</label>
+                <select id="plan-status" class="h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="plan-price" class="font-label text-label-md text-primary-navy">Configured Price <span class="text-error" aria-hidden="true">*</span></label>
+                <input id="plan-price" type="number" step="0.01" min="0" required placeholder="0.00" class="h-10 px-3 rounded border border-border bg-surface font-body text-body-sm text-primary-navy tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="plan-currency" class="font-label text-label-md text-primary-navy">Currency</label>
+                <select id="plan-currency" class="h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="plan-interval" class="font-label text-label-md text-primary-navy">Billing Interval</label>
+                <select id="plan-interval" class="h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="Monthly">Monthly</option>
+                  <option value="Annual">Annual</option>
+                  <option value="Semester">Semester</option>
+                  <option value="None">None</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Sensitive Change Confirmation -->
+            <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-2">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input id="confirm-business-rules" type="checkbox" class="mt-0.5 rounded border-border text-primary focus:ring-primary">
+                <span class="font-body text-body-sm text-primary-navy">
+                  I confirm that saving this plan configuration affects future subscription operations according to the implemented business rules.
+                </span>
+              </label>
+              <p id="form-error" class="hidden font-body text-body-sm text-error">Please complete all required fields with valid values and confirm the business-rule notice.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-border">
+              <button type="button" id="cancel-editor-btn" class="h-9 px-3.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md">Cancel</button>
+              <button type="submit" id="save-plan-btn" class="h-9 px-4 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md">Save Plan Configuration</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Existing Subscription Plans Table -->
+        <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-labelledby="plans-heading">
+          <div class="px-5 py-3.5 bg-surface-subtle border-b border-border flex flex-wrap items-center justify-between gap-2">
+            <h2 id="plans-heading" class="font-headline text-title-md text-primary-navy">Configured Subscription Plans</h2>
+            <span class="font-body text-body-sm text-text-secondary">Server-defined catalog</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-background">
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Plan Name</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Plan Code</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider text-right">Price &amp; Currency</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Billing Interval</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Status</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="plans-tbody" class="divide-y divide-border font-body text-body-sm">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Configuration History Table -->
+        <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-labelledby="history-heading">
+          <div class="px-5 py-3.5 bg-surface-subtle border-b border-border flex flex-wrap items-center justify-between gap-2">
+            <h2 id="history-heading" class="font-headline text-title-md text-primary-navy">Configuration History</h2>
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Audit Trail</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-background">
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Timestamp (UTC)</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Administrator</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Plan Code</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Change Summary</th>
+                </tr>
+              </thead>
+              <tbody id="config-history-tbody" class="divide-y divide-border font-body text-body-sm">
+                <tr>
+                  <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">Nov 12, 2026 · 15:20</td>
+                  <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Elena Vance</td>
+                  <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">plan_legacy_semester</td>
+                  <td class="px-4 py-3 text-text-secondary">Marked plan Inactive for new checkouts; existing semester subscribers retain access until period end.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">Sep 01, 2026 · 10:05</td>
+                  <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Marcus Chen</td>
+                  <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">plan_premium_annual</td>
+                  <td class="px-4 py-3 text-text-secondary">Activated annual billing interval configuration (79.00 USD / Annual).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const plans = [
+        { name: 'Free Core Workspace', code: 'plan_free_core', price: '0.00', currency: 'USD', interval: 'None', status: 'Active' },
+        { name: 'Premium Monthly', code: 'plan_premium_monthly', price: '9.00', currency: 'USD', interval: 'Monthly', status: 'Active' },
+        { name: 'Premium Annual', code: 'plan_premium_annual', price: '79.00', currency: 'USD', interval: 'Annual', status: 'Active' },
+        { name: 'Legacy Semester Pass', code: 'plan_legacy_semester', price: '39.00', currency: 'USD', interval: 'Semester', status: 'Inactive' }
+      ];
+
+      const tbody = document.getElementById('plans-tbody');
+      const historyTbody = document.getElementById('config-history-tbody');
+      const editorPanel = document.getElementById('plan-editor-panel');
+      const editorTitle = document.getElementById('editor-title');
+      const createBtn = document.getElementById('create-plan-btn');
+      const closeEditorBtn = document.getElementById('close-editor-btn');
+      const cancelEditorBtn = document.getElementById('cancel-editor-btn');
+      const planForm = document.getElementById('plan-form');
+
+      const nameInput = document.getElementById('plan-name');
+      const codeInput = document.getElementById('plan-code');
+      const statusSelect = document.getElementById('plan-status');
+      const priceInput = document.getElementById('plan-price');
+      const currencySelect = document.getElementById('plan-currency');
+      const intervalSelect = document.getElementById('plan-interval');
+      const confirmBox = document.getElementById('confirm-business-rules');
+      const formError = document.getElementById('form-error');
+
+      const configToast = document.getElementById('config-toast');
+      const configToastText = document.getElementById('config-toast-text');
+      const toastCloseBtn = document.getElementById('toast-close-btn');
+
+      let editingIndex = null;
+
+      function renderPlans() {
+        tbody.innerHTML = plans.map((p, idx) => {
+          const badge = p.status === 'Active'
+            ? '<span class="px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm">Active</span>'
+            : '<span class="px-2 py-0.5 rounded-full bg-surface-subtle text-text-secondary font-label text-label-sm">Inactive</span>';
+
+          return `
+            <tr class="hover:bg-background/60">
+              <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">${p.name}</td>
+              <td class="px-4 py-3 text-text-secondary whitespace-nowrap">${p.code}</td>
+              <td class="px-4 py-3 text-right font-medium text-primary-navy whitespace-nowrap tabular-nums">${p.price} ${p.currency}</td>
+              <td class="px-4 py-3 text-text-secondary whitespace-nowrap">${p.interval}</td>
+              <td class="px-4 py-3 whitespace-nowrap">${badge}</td>
+              <td class="px-4 py-3 text-right whitespace-nowrap">
+                <button type="button" data-edit-idx="${idx}" class="edit-plan-btn font-label text-label-sm text-primary hover:underline">Edit</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.edit-plan-btn').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.dataset.editIdx);
+            const p = plans[idx];
+            editingIndex = idx;
+            editorTitle.textContent = `Edit Plan: ${p.name}`;
+            nameInput.value = p.name;
+            codeInput.value = p.code;
+            statusSelect.value = p.status;
+            priceInput.value = p.price;
+            currencySelect.value = p.currency;
+            intervalSelect.value = p.interval;
+            confirmBox.checked = false;
+            formError.classList.add('hidden');
+            editorPanel.classList.remove('hidden');
+            editorPanel.classList.add('flex');
+          });
+        });
+      }
+
+      createBtn.addEventListener('click', function () {
+        editingIndex = null;
+        editorTitle.textContent = 'Create Subscription Plan';
+        nameInput.value = '';
+        codeInput.value = '';
+        statusSelect.value = 'Active';
+        priceInput.value = '';
+        currencySelect.value = 'USD';
+        intervalSelect.value = 'Monthly';
+        confirmBox.checked = false;
+        formError.classList.add('hidden');
+        editorPanel.classList.remove('hidden');
+        editorPanel.classList.add('flex');
+      });
+
+      [closeEditorBtn, cancelEditorBtn].forEach((btn) => {
+        btn.addEventListener('click', function () {
+          editorPanel.classList.add('hidden');
+          editorPanel.classList.remove('flex');
+        });
+      });
+
+      planForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        const code = codeInput.value.trim();
+        const priceVal = parseFloat(priceInput.value);
+        const validCode = /^[a-z0-9_]+$/.test(code);
+
+        if (!name || !validCode || isNaN(priceVal) || priceVal < 0 || !confirmBox.checked) {
+          formError.classList.remove('hidden');
+          return;
+        }
+        formError.classList.add('hidden');
+
+        const updated = {
+          name,
+          code,
+          price: priceVal.toFixed(2),
+          currency: currencySelect.value,
+          interval: intervalSelect.value,
+          status: statusSelect.value
+        };
+
+        const isNew = editingIndex === null;
+        if (isNew) {
+          plans.push(updated);
+        } else {
+          plans[editingIndex] = updated;
+        }
+
+        renderPlans();
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">Nov 27, 2026 · 01:53</td>
+          <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Elena Vance</td>
+          <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">${updated.code}</td>
+          <td class="px-4 py-3 text-text-secondary">${isNew ? 'Created' : 'Updated'} plan (${updated.price} ${updated.currency} / ${updated.interval}, ${updated.status}). Applies to future operations.</td>
+        `;
+        historyTbody.prepend(row);
+
+        configToastText.textContent = `${updated.name} (${updated.code}) saved. Changes apply to future subscription operations.`;
+        configToast.classList.remove('hidden');
+        editorPanel.classList.add('hidden');
+        editorPanel.classList.remove('flex');
+      });
+
+      toastCloseBtn.addEventListener('click', () => configToast.classList.add('hidden'));
+
+      renderPlans();
+    })();
+  </script>
+
+
+</body></html>

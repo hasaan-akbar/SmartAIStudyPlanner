@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration Dashboard — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Dedicated Administrative Navigation Sidebar -->
+    <aside class="hidden lg:flex w-64 bg-primary-navy text-on-primary-navy flex-col justify-between min-h-[1024px] shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center gap-2.5 px-2 pt-1 min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+            <span class="font-label text-label-sm text-on-primary-navy/75 uppercase tracking-wider truncate">Admin Console</span>
+          </div>
+        </div>
+
+        <nav aria-label="Administrative navigation" class="flex flex-col gap-1">
+          <a href="#overview" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="#users" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+              <span class="font-label text-label-lg">Users &amp; Accounts</span>
+            </span>
+          </a>
+          <a href="#subscriptions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+            <span class="font-label text-label-lg">Subscriptions</span>
+          </a>
+          <a href="#ai-usage" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg">AI Usage &amp; Quotas</span>
+          </a>
+          <a href="#api-health" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dns</span>
+              <span class="font-label text-label-lg">API &amp; Errors</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm tabular-nums">18</span>
+          </a>
+          <a href="#audit-log" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg">Audit Log</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">System Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">EV</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Vance</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">Operations Admin</span>
+          </div>
+        </div>
+        <a href="#admin-sign-out" class="flex items-center gap-2 px-2 py-1.5 rounded text-on-primary-navy/80 hover:text-on-primary-navy font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Enterprise Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Top Operational Bar -->
+      <header class="bg-surface border-b border-border px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded bg-primary-navy text-on-primary-navy shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-title-md text-primary-navy leading-tight">Operations Overview</h1>
+            <span class="font-body text-body-sm text-text-secondary">Reporting window: <span id="window-label" class="font-medium text-primary-navy">Nov 20 – Nov 27, 2026 (UTC)</span></span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Date Range Filter -->
+          <div class="flex items-center gap-1.5">
+            <label for="date-range-filter" class="font-label text-label-sm text-text-secondary uppercase tracking-wider hidden sm:inline">Period</label>
+            <select id="date-range-filter" class="h-9 pl-3 pr-8 rounded border border-border bg-surface font-label text-label-md text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="7d" selected>Last 7 days</option>
+              <option value="30d">Last 30 days</option>
+              <option value="90d">Last 90 days</option>
+            </select>
+          </div>
+
+          <!-- Financial Ledger Verification Toggle -->
+          <button type="button" id="ledger-toggle-btn" class="h-9 px-3 inline-flex items-center gap-1.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[16px] text-success" id="ledger-icon" aria-hidden="true">verified</span>
+            <span id="ledger-btn-text">Ledger: Verified</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Grid -->
+      <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
+
+        <!-- KPI Summary Row -->
+        <section aria-label="Key platform metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Total Registered Users -->
+          <div class="bg-surface border border-border rounded-md p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Total Registered Users</span>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">group</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span id="kpi-users" class="font-headline text-headline-lg text-primary-navy tabular-nums">18,420</span>
+              <span id="kpi-users-delta" class="px-2 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-sm tabular-nums">+412</span>
+            </div>
+            <span class="font-body text-body-sm text-text-secondary">17,895 email-verified accounts</span>
+          </div>
+
+          <!-- Active & Suspended Accounts -->
+          <div class="bg-surface border border-border rounded-md p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Account Status</span>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">shield_person</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-primary-navy tabular-nums">17,984</span>
+                <span class="font-label text-label-sm text-on-soft-green">Active (97.6%)</span>
+              </div>
+              <span class="h-8 w-px bg-border" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-primary-navy tabular-nums">436</span>
+                <span class="font-label text-label-sm text-error">Suspended</span>
+              </div>
+            </div>
+            <span class="font-body text-body-sm text-text-secondary">Policy &amp; abuse holds included</span>
+          </div>
+
+          <!-- Free vs Premium Subscriptions -->
+          <div class="bg-surface border border-border rounded-md p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Free vs. Premium</span>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">workspace_premium</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-primary-navy tabular-nums">15,810</span>
+                <span class="font-label text-label-sm text-text-secondary">Free (85.8%)</span>
+              </div>
+              <span class="h-8 w-px bg-border" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-primary-navy tabular-nums">2,610</span>
+                <span class="font-label text-label-sm text-primary">Premium (14.2%)</span>
+              </div>
+            </div>
+            <span class="font-body text-body-sm text-text-secondary">124 pending or past-due renewals</span>
+          </div>
+
+          <!-- Verified Subscription Revenue (Withheld if unverified) -->
+          <div class="bg-surface border border-border rounded-md p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Verified Revenue</span>
+              <span id="rev-badge" class="px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm">Verified</span>
+            </div>
+            <div id="rev-verified-view" class="flex flex-col gap-1">
+              <span id="kpi-revenue" class="font-headline text-headline-lg text-primary-navy tabular-nums">$23,490.00</span>
+              <span class="font-body text-body-sm text-text-secondary">USD · Settled via payment webhooks</span>
+            </div>
+            <div id="rev-unverified-view" class="hidden flex-col gap-1">
+              <span class="font-title text-title-md text-primary-navy">Unavailable</span>
+              <span class="font-body text-body-sm text-text-secondary">Awaiting verified financial ledger sync</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Middle Row: AI Usage Overview + API Error Summaries -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- AI Usage Overview -->
+          <div class="lg:col-span-5 bg-surface border border-border rounded-md overflow-hidden flex flex-col">
+            <div class="px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-md text-primary-navy">AI Usage Overview</h2>
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Period Totals</span>
+            </div>
+            <div class="p-5 flex flex-col gap-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-text-secondary">Plan Generations</span>
+                  <span id="ai-plans" class="font-headline text-headline-md text-primary-navy tabular-nums">42,810</span>
+                </div>
+                <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-text-secondary">Assistant Prompts</span>
+                  <span id="ai-prompts" class="font-headline text-headline-md text-primary-navy tabular-nums">118,450</span>
+                </div>
+                <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-text-secondary">Quota Limit Hits</span>
+                  <span class="font-headline text-headline-md text-primary-navy tabular-nums">1,240</span>
+                </div>
+                <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-text-secondary">Completion Rate</span>
+                  <span class="font-headline text-headline-md text-primary-navy tabular-nums">99.1%</span>
+                </div>
+              </div>
+
+              <div class="border-t border-border pt-3 flex flex-col gap-2">
+                <div class="flex items-center justify-between font-body text-body-sm">
+                  <span class="text-text-secondary">Free tier share of AI requests</span>
+                  <span class="font-medium text-primary-navy tabular-nums">38.4%</span>
+                </div>
+                <div class="flex items-center justify-between font-body text-body-sm">
+                  <span class="text-text-secondary">Premium tier share of AI requests</span>
+                  <span class="font-medium text-primary-navy tabular-nums">61.6%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- API Error Summaries -->
+          <div class="lg:col-span-7 bg-surface border border-border rounded-md overflow-hidden flex flex-col">
+            <div class="px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-md text-primary-navy">API Error Summaries</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm tabular-nums">62 errors in period</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border bg-background">
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Endpoint</th>
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Code</th>
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider text-right">Count</th>
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border font-body text-body-sm">
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">POST /v1/ai/generate-plan</td>
+                    <td class="px-4 py-3 text-text-secondary whitespace-nowrap">504 Timeout</td>
+                    <td class="px-4 py-3 text-right font-medium text-primary-navy tabular-nums">18</td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm">Investigating</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">POST /v1/auth/mfa-verify</td>
+                    <td class="px-4 py-3 text-text-secondary whitespace-nowrap">429 Rate Limit</td>
+                    <td class="px-4 py-3 text-right font-medium text-primary-navy tabular-nums">31</td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm">Expected</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">POST /v1/ai/assistant</td>
+                    <td class="px-4 py-3 text-text-secondary whitespace-nowrap">503 Upstream</td>
+                    <td class="px-4 py-3 text-right font-medium text-primary-navy tabular-nums">9</td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm">Mitigated</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">POST /v1/billing/webhook</td>
+                    <td class="px-4 py-3 text-text-secondary whitespace-nowrap">400 Signature</td>
+                    <td class="px-4 py-3 text-right font-medium text-primary-navy tabular-nums">4</td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm">Resolved</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Row: Payment Event Status + Recent Administrative Activity -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Payment Event Status -->
+          <div class="lg:col-span-5 bg-surface border border-border rounded-md overflow-hidden flex flex-col">
+            <div class="px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-md text-primary-navy">Payment Event Status</h2>
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Webhooks</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border bg-background">
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Event Type</th>
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider text-right">Count</th>
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">State</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border font-body text-body-sm">
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">charge.succeeded</td>
+                    <td class="px-4 py-3 text-right tabular-nums text-primary-navy">2,486</td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm">Verified</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">invoice.payment_failed</td>
+                    <td class="px-4 py-3 text-right tabular-nums text-primary-navy">48</td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-sm">Retrying</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">subscription.cancelled</td>
+                    <td class="px-4 py-3 text-right tabular-nums text-primary-navy">62</td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm">Recorded</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">checkout.expired</td>
+                    <td class="px-4 py-3 text-right tabular-nums text-primary-navy">115</td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm">Neutral</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Administrative Activity -->
+          <div class="lg:col-span-7 bg-surface border border-border rounded-md overflow-hidden flex flex-col">
+            <div class="px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-md text-primary-navy">Recent Administrative Activity</h2>
+              <a href="#audit-log" class="font-label text-label-md text-primary hover:underline">View full audit log</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border bg-background">
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Time (UTC)</th>
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Administrator</th>
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Action</th>
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Target</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border font-body text-body-sm">
+                  <tr>
+                    <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">Nov 27, 01:18</td>
+                    <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Elena Vance</td>
+                    <td class="px-4 py-3 text-primary-navy">Suspended account</td>
+                    <td class="px-4 py-3 text-text-secondary whitespace-nowrap">usr_88412</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">Nov 26, 22:40</td>
+                    <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Marcus Chen</td>
+                    <td class="px-4 py-3 text-primary-navy">Verified webhook key rotation</td>
+                    <td class="px-4 py-3 text-text-secondary whitespace-nowrap">billing_prod</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">Nov 26, 18:05</td>
+                    <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Elena Vance</td>
+                    <td class="px-4 py-3 text-primary-navy">Updated Free AI quota config</td>
+                    <td class="px-4 py-3 text-text-secondary whitespace-nowrap">tier_free</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">Nov 26, 14:12</td>
+                    <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Priya Nair</td>
+                    <td class="px-4 py-3 text-primary-navy">Exported compliance audit log</td>
+                    <td class="px-4 py-3 text-text-secondary whitespace-nowrap">nov_2026_w4</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const dateSelect = document.getElementById('date-range-filter');
+      const windowLabel = document.getElementById('window-label');
+      const kpiUsers = document.getElementById('kpi-users');
+      const kpiUsersDelta = document.getElementById('kpi-users-delta');
+      const kpiRevenue = document.getElementById('kpi-revenue');
+      const aiPlans = document.getElementById('ai-plans');
+      const aiPrompts = document.getElementById('ai-prompts');
+
+      const ledgerBtn = document.getElementById('ledger-toggle-btn');
+      const ledgerIcon = document.getElementById('ledger-icon');
+      const ledgerBtnText = document.getElementById('ledger-btn-text');
+      const revBadge = document.getElementById('rev-badge');
+      const revVerifiedView = document.getElementById('rev-verified-view');
+      const revUnverifiedView = document.getElementById('rev-unverified-view');
+
+      const periods = {
+        '7d': {
+          label: 'Nov 20 – Nov 27, 2026 (UTC)',
+          users: '18,420',
+          delta: '+412',
+          revenue: '$23,490.00',
+          plans: '42,810',
+          prompts: '118,450'
+        },
+        '30d': {
+          label: 'Oct 28 – Nov 27, 2026 (UTC)',
+          users: '18,420',
+          delta: '+1,680',
+          revenue: '$94,120.00',
+          plans: '176,340',
+          prompts: '482,910'
+        },
+        '90d': {
+          label: 'Aug 29 – Nov 27, 2026 (UTC)',
+          users: '18,420',
+          delta: '+4,910',
+          revenue: '$271,840.00',
+          plans: '512,090',
+          prompts: '1,390,220'
+        }
+      };
+
+      dateSelect.addEventListener('change', function () {
+        const p = periods[dateSelect.value];
+        if (!p) return;
+        windowLabel.textContent = p.label;
+        kpiUsers.textContent = p.users;
+        kpiUsersDelta.textContent = p.delta;
+        kpiRevenue.textContent = p.revenue;
+        aiPlans.textContent = p.plans;
+        aiPrompts.textContent = p.prompts;
+      });
+
+      let ledgerVerified = true;
+      ledgerBtn.addEventListener('click', function () {
+        ledgerVerified = !ledgerVerified;
+        if (ledgerVerified) {
+          ledgerIcon.textContent = 'verified';
+          ledgerIcon.className = 'material-symbols-outlined text-[16px] text-success';
+          ledgerBtnText.textContent = 'Ledger: Verified';
+          revBadge.textContent = 'Verified';
+          revBadge.className = 'px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm';
+          revVerifiedView.classList.remove('hidden');
+          revVerifiedView.classList.add('flex');
+          revUnverifiedView.classList.add('hidden');
+          revUnverifiedView.classList.remove('flex');
+        } else {
+          ledgerIcon.textContent = 'sync_problem';
+          ledgerIcon.className = 'material-symbols-outlined text-[16px] text-warning';
+          ledgerBtnText.textContent = 'Ledger: Unverified';
+          revBadge.textContent = 'Pending Sync';
+          revBadge.className = 'px-2 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm';
+          revVerifiedView.classList.add('hidden');
+          revVerifiedView.classList.remove('flex');
+          revUnverifiedView.classList.remove('hidden');
+          revUnverifiedView.classList.add('flex');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

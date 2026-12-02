@@ -1,0 +1,743 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart AI Study Planner — Make Every Study Hour Count</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Public Editorial Navigation Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 text-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-navy text-on-primary-navy shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Smart AI Study Planner</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7">
+          <a href="#features" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">Features</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">How It Works</a>
+          <a href="#pricing" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">Pricing</a>
+          <a href="#faq" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">FAQ</a>
+        </nav>
+
+        <!-- Auth & Primary CTA -->
+        <div class="hidden md:flex items-center gap-3 shrink-0">
+          <a href="#login" class="px-3 py-2 rounded font-label text-label-lg text-on-surface hover:bg-surface-subtle transition-colors duration-state-change whitespace-nowrap">
+            Login
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#get-started" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Get Started</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Panel -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-surface px-4 py-4 flex flex-col gap-3">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+          <a href="#features" class="px-3 py-2 rounded font-label text-label-lg text-text-secondary hover:bg-surface-subtle hover:text-on-surface">Features</a>
+          <a href="#how-it-works" class="px-3 py-2 rounded font-label text-label-lg text-text-secondary hover:bg-surface-subtle hover:text-on-surface">How It Works</a>
+          <a href="#pricing" class="px-3 py-2 rounded font-label text-label-lg text-text-secondary hover:bg-surface-subtle hover:text-on-surface">Pricing</a>
+          <a href="#faq" class="px-3 py-2 rounded font-label text-label-lg text-text-secondary hover:bg-surface-subtle hover:text-on-surface">FAQ</a>
+        </nav>
+        <div class="pt-3 border-t border-border flex items-center gap-3">
+          <a href="#login" class="flex-1 text-center px-4 py-2 rounded border border-border bg-surface font-label text-label-lg text-on-surface">Login</a>
+          <a href="#get-started" class="flex-1 text-center px-4 py-2 rounded bg-primary font-label text-label-lg text-on-primary">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Editorial Hero Section -->
+      <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Editorial Copy (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="flex flex-col gap-4">
+              <span class="font-label text-label-md text-primary uppercase tracking-wider">Academic Planning Platform</span>
+              <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-primary-navy text-balance">
+                Make Every Study Hour Count.
+              </h1>
+              <p class="font-body text-body-lg text-text-secondary text-pretty max-w-prose">
+                Organize university subjects, track assignment and exam deadlines, and generate balanced weekly study schedules tailored to your academic workload.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- COMPONENT: button-primary -->
+              <a href="#get-started" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Planning for Free</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#features" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Features</span>
+              </a>
+            </div>
+
+            <p class="font-body text-body-sm text-text-secondary">
+              Built for university students · Free tier available with no credit card required
+            </p>
+          </div>
+
+          <!-- Right Realistic Product Dashboard Preview (7 cols) -->
+          <div class="lg:col-span-7">
+            <div class="bg-surface border border-border rounded-lg overflow-hidden shadow-sm">
+              <!-- Browser / Workspace Chrome Bar -->
+              <div class="bg-primary-navy text-on-primary-navy px-4 py-2.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px] text-soft-teal" aria-hidden="true">school</span>
+                  <span class="font-label text-label-md text-on-primary-navy">Student Workspace · Week 11</span>
+                </div>
+                <span class="font-label text-label-sm text-on-primary-navy/80 tabular-nums">Nov 23 – Nov 29</span>
+              </div>
+
+              <!-- Preview Body -->
+              <div class="bg-background p-4 sm:p-5 flex flex-col gap-4">
+                <!-- Top Summary Strip -->
+                <div class="grid grid-cols-3 gap-3">
+                  <div class="bg-surface border border-border rounded p-3 flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-text-muted">Weekly goal</span>
+                    <span class="font-headline text-title-md text-on-surface tabular-nums">14.5 / 20h</span>
+                    <div class="w-full h-1 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-primary rounded-full" style="width: 73%;"></div>
+                    </div>
+                  </div>
+                  <div class="bg-surface border border-border rounded p-3 flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-text-muted">Due this week</span>
+                    <span class="font-headline text-title-md text-on-surface tabular-nums">4 tasks</span>
+                    <span class="inline-flex items-center self-start px-2 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm">1 due tomorrow</span>
+                  </div>
+                  <div class="bg-surface border border-border rounded p-3 flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-text-muted">Next exam</span>
+                    <span class="font-headline text-title-md text-on-surface tabular-nums">Dec 2</span>
+                    <span class="font-body text-body-sm text-text-secondary">CS 301 Midterm</span>
+                  </div>
+                </div>
+
+                <!-- Timetable & Upcoming Tasks Split -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                  <!-- Academic Timetable Preview -->
+                  <div class="sm:col-span-7 bg-surface border border-border rounded p-3.5 flex flex-col gap-2.5">
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-border">
+                      <span class="font-title text-title-sm text-on-surface">Today&#39;s AI Study Plan</span>
+                      <span class="font-label text-label-sm text-primary">Balanced</span>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                      <div class="flex items-center justify-between gap-2 text-body-sm">
+                        <span class="text-text-muted tabular-nums whitespace-nowrap">09:00 – 10:30</span>
+                        <span class="text-on-surface font-medium truncate flex-1">MATH 240 · Eigenvalues</span>
+                        <span class="px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm whitespace-nowrap">Done</span>
+                      </div>
+                      <div class="flex items-center justify-between gap-2 text-body-sm bg-background px-2 py-1.5 rounded">
+                        <span class="text-on-surface font-medium tabular-nums whitespace-nowrap">14:00 – 15:30</span>
+                        <span class="text-on-surface font-medium truncate flex-1">CS 301 · Dynamic Prog.</span>
+                        <span class="px-2 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-sm whitespace-nowrap">Up next</span>
+                      </div>
+                      <div class="flex items-center justify-between gap-2 text-body-sm">
+                        <span class="text-text-muted tabular-nums whitespace-nowrap">17:00 – 18:00</span>
+                        <span class="text-text-secondary truncate flex-1">PHYS 202 · Gauss&#39;s Law</span>
+                        <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-text-secondary font-label text-label-sm whitespace-nowrap">Planned</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Subject Progress & Tasks Preview -->
+                  <div class="sm:col-span-5 bg-surface border border-border rounded p-3.5 flex flex-col gap-2.5">
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-border">
+                      <span class="font-title text-title-sm text-on-surface">Subject Progress</span>
+                      <span class="font-label text-label-sm text-text-muted">Topics</span>
+                    </div>
+                    <div class="flex flex-col gap-2.5">
+                      <div class="flex flex-col gap-1">
+                        <div class="flex justify-between text-label-md">
+                          <span class="text-on-surface">CS 301</span>
+                          <span class="text-text-muted tabular-nums">71%</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-surface-subtle overflow-hidden">
+                          <div class="h-full bg-primary rounded-full" style="width: 71%;"></div>
+                        </div>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <div class="flex justify-between text-label-md">
+                          <span class="text-on-surface">MATH 240</span>
+                          <span class="text-text-muted tabular-nums">67%</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-surface-subtle overflow-hidden">
+                          <div class="h-full bg-primary rounded-full" style="width: 67%;"></div>
+                        </div>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <div class="flex justify-between text-label-md">
+                          <span class="text-on-surface">STAT 310</span>
+                          <span class="text-text-muted tabular-nums">90%</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-surface-subtle overflow-hidden">
+                          <div class="h-full bg-success rounded-full" style="width: 90%;"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust / Core Value Pillars Strip -->
+      <section class="bg-surface border-y border-border">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-border">
+            <div class="flex flex-col gap-2 md:pr-6">
+              <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_managed</span>
+                <h2 class="font-headline text-title-md text-on-surface">Organized learning</h2>
+              </div>
+              <p class="font-body text-body-md text-text-secondary text-pretty">
+                Keep every course, syllabus topic, assignment, and exam date structured in one calm academic workspace.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-6 md:pt-0 md:px-6">
+              <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+                <h2 class="font-headline text-title-md text-on-surface">Smarter scheduling</h2>
+              </div>
+              <p class="font-body text-body-md text-text-secondary text-pretty">
+                Generate realistic weekly study plans weighted by exam proximity, topic difficulty, and your available hours.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-6 md:pt-0 md:pl-6">
+              <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">insights</span>
+                <h2 class="font-headline text-title-md text-on-surface">Measurable progress</h2>
+              </div>
+              <p class="font-body text-body-md text-text-secondary text-pretty">
+                Log focus sessions, monitor topic completion across subjects, and review weekly productivity trends.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Product Capabilities (Distinct Editorial Layouts) -->
+      <section id="features" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 flex flex-col gap-20">
+        <div class="max-w-2xl flex flex-col gap-3">
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">Platform Capabilities</span>
+          <h2 class="font-headline text-headline-lg text-primary-navy text-balance">
+            Built around how university semesters actually work
+          </h2>
+          <p class="font-body text-body-lg text-text-secondary text-pretty">
+            No generic to-do lists. Every view connects your subjects, deadlines, and available study time.
+          </p>
+        </div>
+
+        <!-- Capability 1: Asymmetric Split — AI Weekly Study Plan -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <h3 class="font-headline text-headline-md text-primary-navy">AI-assisted weekly study plans</h3>
+            <p class="font-body text-body-md text-text-secondary text-pretty">
+              Set your target study hours and upcoming exam dates. Smart AI Study Planner allocates focused study blocks across your week so high-priority topics never get crowded out.
+            </p>
+            <ul class="flex flex-col gap-2.5 pt-2">
+              <li class="flex items-start gap-2.5 text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
+                <span>Balances heavy technical subjects with reading-intensive courses</span>
+              </li>
+              <li class="flex items-start gap-2.5 text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
+                <span>Adjusts schedules when new assignments or exams are added</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7 bg-surface border border-border rounded-md p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-border">
+              <span class="font-title text-title-sm text-on-surface">Weekly Schedule · Nov 24 – Nov 28</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-md">20 hrs planned</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-background border border-border rounded p-3 flex flex-col gap-2">
+                <span class="font-label text-label-md text-text-secondary">Mon, Nov 24</span>
+                <div class="bg-surface border border-border rounded p-2.5 flex flex-col gap-1">
+                  <span class="font-label text-label-md text-primary">CS 301</span>
+                  <span class="font-body text-body-sm text-on-surface">Graph Traversal</span>
+                  <span class="font-label text-label-sm text-text-muted tabular-nums">14:00 – 16:00</span>
+                </div>
+                <div class="bg-surface border border-border rounded p-2.5 flex flex-col gap-1">
+                  <span class="font-label text-label-md text-primary-navy">MATH 240</span>
+                  <span class="font-body text-body-sm text-on-surface">Vector Spaces</span>
+                  <span class="font-label text-label-sm text-text-muted tabular-nums">17:00 – 18:30</span>
+                </div>
+              </div>
+              <div class="bg-background border border-border rounded p-3 flex flex-col gap-2">
+                <span class="font-label text-label-md text-text-secondary">Tue, Nov 25</span>
+                <div class="bg-surface border border-border rounded p-2.5 flex flex-col gap-1">
+                  <span class="font-label text-label-md text-success">STAT 310</span>
+                  <span class="font-body text-body-sm text-on-surface">Regression Lab</span>
+                  <span class="font-label text-label-sm text-text-muted tabular-nums">10:00 – 12:00</span>
+                </div>
+                <div class="bg-surface border border-border rounded p-2.5 flex flex-col gap-1">
+                  <span class="font-label text-label-md text-primary">PHIL 215</span>
+                  <span class="font-body text-body-sm text-on-surface">Ethics Outline</span>
+                  <span class="font-label text-label-sm text-text-muted tabular-nums">15:30 – 17:00</span>
+                </div>
+              </div>
+              <div class="bg-background border border-border rounded p-3 flex flex-col gap-2">
+                <span class="font-label text-label-md text-on-surface font-semibold">Wed, Nov 26</span>
+                <div class="bg-surface border border-primary rounded p-2.5 flex flex-col gap-1">
+                  <span class="font-label text-label-md text-primary">CS 301</span>
+                  <span class="font-body text-body-sm text-on-surface">Dynamic Prog.</span>
+                  <span class="font-label text-label-sm text-text-muted tabular-nums">14:00 – 15:30</span>
+                </div>
+                <div class="bg-surface border border-border rounded p-2.5 flex flex-col gap-1">
+                  <span class="font-label text-label-md text-primary-navy">PHYS 202</span>
+                  <span class="font-body text-body-sm text-on-surface">Gauss&#39;s Law</span>
+                  <span class="font-label text-label-sm text-text-muted tabular-nums">17:00 – 18:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capability 2: Reversed Split — Assignments, Exams & Topics -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 order-2 lg:order-1 bg-surface border border-border rounded-md overflow-hidden">
+            <div class="px-4 py-3 bg-surface-subtle border-b border-border flex items-center justify-between">
+              <span class="font-title text-title-sm text-on-surface">Assignments &amp; Examinations</span>
+              <span class="font-label text-label-md text-text-secondary">Sorted by due date</span>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <tbody class="divide-y divide-border">
+                <tr>
+                  <td class="px-4 py-3 font-body text-body-md text-on-surface">Problem Set 4: Graph Traversal</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-text-secondary whitespace-nowrap">CS 301</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-text-muted tabular-nums whitespace-nowrap">Nov 27</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-md">Due tomorrow</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-body text-body-md text-on-surface">Linear Regression Lab Report</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-text-secondary whitespace-nowrap">STAT 310</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-text-muted tabular-nums whitespace-nowrap">Nov 29</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-md">In progress</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-body text-body-md text-on-surface">Midterm Exam: Algorithms</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-text-secondary whitespace-nowrap">CS 301</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-text-muted tabular-nums whitespace-nowrap">Dec 02</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-md">Exam · 6d</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col gap-4">
+            <h3 class="font-headline text-headline-md text-primary-navy">Subjects, topics, and deadlines in one place</h3>
+            <p class="font-body text-body-md text-text-secondary text-pretty">
+              Break each course down into syllabus topics, attach assignments and exam dates, and see immediately what needs attention next.
+            </p>
+            <ul class="flex flex-col gap-2.5 pt-2">
+              <li class="flex items-start gap-2.5 text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
+                <span>Clear status indicators for due-soon tasks and upcoming exams</span>
+              </li>
+              <li class="flex items-start gap-2.5 text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
+                <span>Track topic-by-topic mastery across every enrolled subject</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Capability 3: Wide Editorial Strip — Study Sessions & Analytics -->
+        <div class="bg-surface border border-border rounded-md p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-3">
+            <h3 class="font-headline text-headline-md text-primary-navy">Focus session tracking &amp; productivity analytics</h3>
+            <p class="font-body text-body-md text-text-secondary text-pretty">
+              Run a built-in focus timer or log completed study hours manually. Review how your actual study time compares against your weekly target across subjects.
+            </p>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+            <div class="bg-background border border-border rounded p-4 flex flex-col gap-1">
+              <span class="font-label text-label-md text-text-secondary">Focus timer</span>
+              <span class="font-headline text-headline-md text-primary-navy tabular-nums">25:00</span>
+              <span class="font-body text-body-sm text-text-secondary">Linked to active topic</span>
+            </div>
+            <div class="bg-background border border-border rounded p-4 flex flex-col gap-1">
+              <span class="font-label text-label-md text-text-secondary">Weekly consistency</span>
+              <span class="font-headline text-headline-md text-success tabular-nums">6-day streak</span>
+              <span class="font-body text-body-sm text-text-secondary tabular-nums">Avg 2h 25m / day</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works (3 Clear Steps) -->
+      <section id="how-it-works" class="bg-surface border-y border-border">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 flex flex-col gap-10">
+          <div class="max-w-xl flex flex-col gap-2">
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">How It Works</span>
+            <h2 class="font-headline text-headline-lg text-primary-navy">From syllabus to structured week in three steps</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-background border border-border rounded-md p-6 flex flex-col gap-3">
+              <span class="font-label text-label-md text-primary">Step 1</span>
+              <h3 class="font-headline text-headline-sm text-primary-navy">Add courses and deadlines</h3>
+              <p class="font-body text-body-md text-text-secondary text-pretty">
+                Enter your semester courses, syllabus topics, upcoming assignments, and exam dates in a few minutes.
+              </p>
+            </div>
+
+            <div class="bg-background border border-border rounded-md p-6 flex flex-col gap-3">
+              <span class="font-label text-label-md text-primary">Step 2</span>
+              <h3 class="font-headline text-headline-sm text-primary-navy">Build your weekly plan</h3>
+              <p class="font-body text-body-md text-text-secondary text-pretty">
+                Choose your weekly study hour target and let the AI planner arrange balanced study blocks around your priorities.
+              </p>
+            </div>
+
+            <div class="bg-background border border-border rounded-md p-6 flex flex-col gap-3">
+              <span class="font-label text-label-md text-primary">Step 3</span>
+              <h3 class="font-headline text-headline-sm text-primary-navy">Track sessions and adjust</h3>
+              <p class="font-body text-body-md text-text-secondary text-pretty">
+                Log study sessions as you work, mark topics complete, and review weekly analytics to stay ahead of exams.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Preview (Free & Premium without invented pricing) -->
+      <section id="pricing" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 flex flex-col gap-10">
+        <div class="max-w-xl flex flex-col gap-2">
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">Plans</span>
+          <h2 class="font-headline text-headline-lg text-primary-navy">Start free, upgrade when you need more</h2>
+          <p class="font-body text-body-md text-text-secondary">
+            Every student starts with core academic organization. Upgrade to Premium for expanded AI planning and deeper analytics.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- Free Plan -->
+          <article class="bg-surface border border-border rounded-md p-6 sm:p-8 flex flex-col justify-between gap-6 h-full">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-headline text-headline-md text-primary-navy">Free</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-text-secondary font-label text-label-md">Core Plan</span>
+              </div>
+              <p class="font-body text-body-md text-text-secondary">
+                Essential tools to organize subjects, track deadlines, and build weekly study habits.
+              </p>
+              <ul class="flex flex-col gap-2.5 pt-2 border-t border-border">
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check</span>
+                  <span>Subject and topic organization</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check</span>
+                  <span>Assignment and examination tracking</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check</span>
+                  <span>Monthly AI-assisted study plan generation</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check</span>
+                  <span>Study session timer and progress overview</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#get-started" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+              Start Planning for Free
+            </a>
+          </article>
+
+          <!-- Premium Plan -->
+          <article class="bg-surface border-2 border-primary rounded-md p-6 sm:p-8 flex flex-col justify-between gap-6 h-full">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-headline text-headline-md text-primary-navy">Premium</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-md">Full Access</span>
+              </div>
+              <p class="font-body text-body-md text-text-secondary">
+                Designed for demanding semesters with unlimited AI schedule updates and full productivity analytics.
+              </p>
+              <ul class="flex flex-col gap-2.5 pt-2 border-t border-border">
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check</span>
+                  <span>Everything in Free</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check</span>
+                  <span>Unlimited AI study plan generations and rebalancing</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check</span>
+                  <span>Detailed subject-by-subject productivity analytics</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check</span>
+                  <span>Flexible subscription management in your workspace</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#get-started" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-navy transition-colors duration-state-change">
+              View Premium in Workspace
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Illustrative Student Testimonials -->
+      <section id="faq" class="bg-surface border-y border-border">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 flex flex-col gap-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-primary uppercase tracking-wider">Student Stories</span>
+              <h2 class="font-headline text-headline-lg text-primary-navy">Designed for focused university study</h2>
+            </div>
+            <span class="font-body text-body-sm text-text-secondary">Illustrative student examples</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <blockquote class="bg-background border border-border rounded-md p-6 flex flex-col justify-between gap-4">
+              <p class="font-body text-body-md text-on-surface text-pretty">
+                &#34;Having my algorithms midterm, lab reports, and weekly study blocks in one place stopped me from cramming the night before.&#34;
+              </p>
+              <footer class="flex items-center gap-3 pt-2 border-t border-border">
+                <div class="w-8 h-8 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+                <div class="flex flex-col">
+                  <cite class="not-italic font-title text-title-sm text-on-surface">Elena Sato</cite>
+                  <span class="font-body text-body-sm text-text-secondary">B.S. Computer Science (Sample)</span>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote class="bg-background border border-border rounded-md p-6 flex flex-col justify-between gap-4">
+              <p class="font-body text-body-md text-on-surface text-pretty">
+                &#34;The weekly planner splits my organic chemistry chapters into realistic 90-minute sessions instead of overwhelming to-do lists.&#34;
+              </p>
+              <footer class="flex items-center gap-3 pt-2 border-t border-border">
+                <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">MR</div>
+                <div class="flex flex-col">
+                  <cite class="not-italic font-title text-title-sm text-on-surface">Marcus Reid</cite>
+                  <span class="font-body text-body-sm text-text-secondary">B.S. Biochemistry (Sample)</span>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote class="bg-background border border-border rounded-md p-6 flex flex-col justify-between gap-4">
+              <p class="font-body text-body-md text-on-surface text-pretty">
+                &#34;Logging my study sessions showed me I was spending twice as much time on one seminar and neglecting statistics.&#34;
+              </p>
+              <footer class="flex items-center gap-3 pt-2 border-t border-border">
+                <div class="w-8 h-8 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">NP</div>
+                <div class="flex flex-col">
+                  <cite class="not-italic font-title text-title-sm text-on-surface">Nadia Patel</cite>
+                  <span class="font-body text-body-sm text-text-secondary">B.A. Economics (Sample)</span>
+                </div>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Call to Action -->
+      <section id="get-started" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div class="bg-primary-navy text-on-primary-navy rounded-lg p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex flex-col gap-2 max-w-xl">
+            <h2 class="font-headline text-headline-lg text-on-primary-navy text-balance">
+              Ready to bring structure to your semester?
+            </h2>
+            <p class="font-body text-body-lg text-on-primary-navy/80 text-pretty">
+              Create your free student workspace, organize your subjects, and build your first weekly study plan today.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="#top" class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-surface hover:text-primary-navy transition-colors duration-state-change whitespace-nowrap">
+              Start Planning for Free
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Comprehensive Editorial Footer -->
+    <footer class="bg-surface border-t border-border">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col gap-10">
+        <div class="grid grid-cols-2 md:grid-cols-12 gap-8">
+          <div class="col-span-2 md:col-span-5 flex flex-col gap-3">
+            <div class="flex items-center gap-2.5 text-primary-navy">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary-navy text-on-primary-navy shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+              </span>
+              <span class="font-headline text-title-md text-primary-navy">Smart AI Study Planner</span>
+            </div>
+            <p class="font-body text-body-sm text-text-secondary max-w-sm text-pretty">
+              Personalized academic planning, deadline management, and study session analytics for university students.
+            </p>
+          </div>
+
+          <div class="col-span-1 md:col-span-2 flex flex-col gap-2.5">
+            <span class="font-label text-label-md text-on-surface">Product</span>
+            <a href="#features" class="font-body text-body-sm text-text-secondary hover:text-primary">Features</a>
+            <a href="#how-it-works" class="font-body text-body-sm text-text-secondary hover:text-primary">How It Works</a>
+            <a href="#pricing" class="font-body text-body-sm text-text-secondary hover:text-primary">Pricing</a>
+          </div>
+
+          <div class="col-span-1 md:col-span-2 flex flex-col gap-2.5">
+            <span class="font-label text-label-md text-on-surface">Workspace</span>
+            <a href="#login" class="font-body text-body-sm text-text-secondary hover:text-primary">Student Login</a>
+            <a href="#get-started" class="font-body text-body-sm text-text-secondary hover:text-primary">Create Account</a>
+            <a href="#faq" class="font-body text-body-sm text-text-secondary hover:text-primary">FAQ</a>
+          </div>
+
+          <div class="col-span-2 md:col-span-3 flex flex-col gap-2.5">
+            <span class="font-label text-label-md text-on-surface">Legal</span>
+            <a href="#privacy" class="font-body text-body-sm text-text-secondary hover:text-primary">Privacy Policy</a>
+            <a href="#terms" class="font-body text-body-sm text-text-secondary hover:text-primary">Terms of Service</a>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="font-body text-body-sm text-text-muted">© 2026 Smart AI Study Planner. All rights reserved.</span>
+          <span class="font-body text-body-sm text-text-muted">Designed for academic focus.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          var isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

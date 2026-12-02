@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Audit Log — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Dedicated Administrative Navigation Sidebar -->
+    <aside class="hidden lg:flex w-64 bg-primary-navy text-on-primary-navy flex-col justify-between min-h-[1024px] shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center gap-2.5 px-2 pt-1 min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+            <span class="font-label text-label-sm text-on-primary-navy/75 uppercase tracking-wider truncate">Admin Console</span>
+          </div>
+        </div>
+
+        <nav aria-label="Administrative navigation" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="#users" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg">Users &amp; Accounts</span>
+          </a>
+          <a href="#subscriptions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+            <span class="font-label text-label-lg">Subscriptions</span>
+          </a>
+          <a href="#feature-quotas" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg">Features &amp; Quotas</span>
+          </a>
+          <a href="#ai-logs" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dns</span>
+            <span class="font-label text-label-lg">AI Usage &amp; Logs</span>
+          </a>
+          <a href="#audit-log" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg">Audit Log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">EV</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Vance</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">Operations Admin</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Enterprise Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-10">
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-md text-primary-navy leading-tight truncate">Administrative Audit Log</h1>
+          <span class="font-body text-body-sm text-text-secondary truncate">Chronological traceability ledger of administrative and governance actions</span>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-subtle text-primary-navy font-label text-label-sm whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">lock</span>
+          <span>Read-Only Ledger</span>
+        </span>
+      </header>
+
+      <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-5">
+
+        <!-- Traceability & Immutability Notice -->
+        <section class="bg-surface border border-border rounded-md p-4 flex items-start gap-3" aria-label="Audit immutability notice">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-soft-teal text-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+          </span>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-sm text-primary-navy">Immutable Governance Traceability</span>
+            <p class="font-body text-body-sm text-text-secondary">
+              Audit records are append-only traceability entries retained for security and compliance verification. Editing or deleting audit history is disabled.
+            </p>
+          </div>
+        </section>
+
+        <!-- Detailed Metadata Inspection Panel (Read-Only, hidden until Inspect is clicked) -->
+        <section id="metadata-panel" class="hidden bg-surface border border-border rounded-md overflow-hidden flex-col shadow-sm" role="region" aria-labelledby="meta-title">
+          <div class="px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">fact_check</span>
+              <h2 id="meta-title" class="font-headline text-title-sm text-primary-navy">Audit Record Metadata Inspection</h2>
+            </div>
+            <button type="button" id="meta-close-btn" aria-label="Close metadata inspection" class="text-text-secondary hover:text-primary-navy p-1 rounded">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="p-5 flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-body text-body-sm">
+              <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Audit Event ID</span>
+                <span id="meta-id" class="font-medium text-primary-navy tabular-nums">aud_77490</span>
+              </div>
+              <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Administrative Actor</span>
+                <span id="meta-actor" class="font-medium text-primary-navy">Elena Vance (adm_01)</span>
+              </div>
+              <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Target Type &amp; Ref</span>
+                <span id="meta-target" class="font-medium text-primary-navy">User Account · usr_88412</span>
+              </div>
+              <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Timestamp (UTC)</span>
+                <span id="meta-time" class="font-medium text-primary-navy tabular-nums">Nov 27, 2026 · 01:18:04</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Recorded Reason &amp; State Transition</span>
+              <p id="meta-detail" class="font-body text-body-sm text-primary-navy">
+                Reason: Policy violation / automated quota abuse (SEC-4092). Transition: account_status &#34;Active&#34; → &#34;Suspended&#34;.
+              </p>
+              <span class="font-body text-body-sm text-text-secondary">
+                Verification: MFA-authenticated admin session · Integrity hash recorded.
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section class="bg-surface border border-border rounded-md p-4 flex flex-col lg:flex-row items-stretch lg:items-end gap-3" aria-label="Search and filter audit records">
+          <div class="flex-1 flex flex-col gap-1">
+            <label for="audit-search" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Search Audit Records</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="audit-search" type="search" placeholder="Search actor, target reference, or reason..." class="w-full pl-9 pr-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <div class="flex flex-col gap-1 min-w-[170px]">
+              <label for="target-type-filter" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Target Type</label>
+              <select id="target-type-filter" class="h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="all">All Target Types</option>
+                <option value="User Account">User Account</option>
+                <option value="Feature Entitlement">Feature Entitlement</option>
+                <option value="Subscription Plan">Subscription Plan</option>
+                <option value="Support Request">Support Request</option>
+                <option value="Security Policy">Security Policy</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1 min-w-[170px]">
+              <label for="actor-filter" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Actor</label>
+              <select id="actor-filter" class="h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="all">All Administrators</option>
+                <option value="Elena Vance">Elena Vance</option>
+                <option value="Marcus Chen">Marcus Chen</option>
+                <option value="Priya Nair">Priya Nair</option>
+              </select>
+            </div>
+
+            <button type="button" id="reset-audit-btn" class="h-10 px-3.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md self-end">
+              Reset
+            </button>
+          </div>
+        </section>
+
+        <!-- Chronological Audit Log Table -->
+        <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-label="Chronological audit log table">
+          <div class="px-5 py-3 bg-surface-subtle border-b border-border flex flex-wrap items-center justify-between gap-2">
+            <span id="audit-count" class="font-label text-label-md text-primary-navy">Showing 1–6 of 4,128 audit records</span>
+            <span class="font-body text-body-sm text-text-secondary">Sorted newest first (UTC)</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-background">
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Timestamp (UTC)</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Administrative Actor</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Action Performed</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Target Type</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Target Ref</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Reason</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider text-right">Metadata</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody" class="divide-y divide-border font-body text-body-sm">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="audit-empty" class="hidden p-8 flex-col items-center text-center gap-2">
+            <span class="font-headline text-title-md text-primary-navy">No matching audit records</span>
+            <p class="font-body text-body-sm text-text-secondary">Adjust your search query or actor and target type filters.</p>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="px-5 py-3 bg-surface-subtle border-t border-border flex flex-wrap items-center justify-between gap-3">
+            <span class="font-body text-body-sm text-text-secondary tabular-nums">Page 1 of 688</span>
+            <nav aria-label="Audit log pagination" class="inline-flex items-center gap-1.5">
+              <button type="button" disabled class="h-8 px-3 rounded border border-border bg-surface disabled:bg-surface-subtle disabled:text-text-secondary font-label text-label-sm">
+                Previous
+              </button>
+              <button type="button" aria-current="page" class="h-8 min-w-[32px] px-2.5 rounded bg-primary text-on-primary font-label text-label-sm tabular-nums">1</button>
+              <button type="button" class="h-8 min-w-[32px] px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-sm tabular-nums">2</button>
+              <button type="button" class="h-8 min-w-[32px] px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-sm tabular-nums">3</button>
+              <button type="button" class="h-8 px-3 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-sm">
+                Next
+              </button>
+            </nav>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const records = [
+        {
+          id: 'aud_77490', time: 'Nov 27, 01:18:04', actor: 'Elena Vance', actorId: 'adm_01',
+          action: 'Account Suspended', targetType: 'User Account', targetRef: 'usr_88412',
+          reason: 'Automated quota abuse (SEC-4092)',
+          detail: 'Reason: Policy violation / automated quota abuse (SEC-4092). Transition: account_status "Active" → "Suspended".'
+        },
+        {
+          id: 'aud_77485', time: 'Nov 26, 22:40:19', actor: 'Marcus Chen', actorId: 'adm_04',
+          action: 'Webhook Key Rotated', targetType: 'Security Policy', targetRef: 'billing_prod',
+          reason: 'Scheduled 90-day key rotation',
+          detail: 'Reason: Scheduled 90-day payment webhook signing key rotation. Transition: active_key_version "v4" → "v5".'
+        },
+        {
+          id: 'aud_77479', time: 'Nov 26, 18:05:51', actor: 'Elena Vance', actorId: 'adm_01',
+          action: 'Entitlement Updated', targetType: 'Feature Entitlement', targetRef: 'ai_plan_generation',
+          reason: 'Verified Free Core weekly quota',
+          detail: 'Reason: Confirmed weekly quota limit of 3 generations for Free Core tier. Policy version v2026.11.24 published.'
+        },
+        {
+          id: 'aud_77462', time: 'Nov 25, 14:12:33', actor: 'Priya Nair', actorId: 'adm_07',
+          action: 'Ticket Resolved', targetType: 'Support Request', targetRef: 'SUP-2024',
+          reason: 'Provided billing receipt guidance',
+          detail: 'Reason: Directed student to Billing History PDF download action. Transition: ticket_status "In Progress" → "Resolved".'
+        },
+        {
+          id: 'aud_77440', time: 'Nov 24, 09:30:11', actor: 'Elena Vance', actorId: 'adm_01',
+          action: 'Plan Deactivated', targetType: 'Subscription Plan', targetRef: 'plan_legacy_semester',
+          reason: 'Retired legacy semester SKU',
+          detail: 'Reason: Retired legacy semester plan for new checkouts. Transition: catalog_status "Active" → "Inactive" (existing users unaffected).'
+        },
+        {
+          id: 'aud_77418', time: 'Nov 23, 16:44:02', actor: 'Marcus Chen', actorId: 'adm_04',
+          action: 'Quota Reset', targetType: 'User Account', targetRef: 'usr_90214',
+          reason: 'Upstream 504 timeout compensation',
+          detail: 'Reason: Support ticket SUP-1940 — cleared 1 failed generation count caused by upstream 504 timeout.'
+        }
+      ];
+
+      const tbody = document.getElementById('audit-tbody');
+      const searchInput = document.getElementById('audit-search');
+      const targetFilter = document.getElementById('target-type-filter');
+      const actorFilter = document.getElementById('actor-filter');
+      const resetBtn = document.getElementById('reset-audit-btn');
+      const emptyBox = document.getElementById('audit-empty');
+      const countLabel = document.getElementById('audit-count');
+
+      const metaPanel = document.getElementById('metadata-panel');
+      const metaId = document.getElementById('meta-id');
+      const metaActor = document.getElementById('meta-actor');
+      const metaTarget = document.getElementById('meta-target');
+      const metaTime = document.getElementById('meta-time');
+      const metaDetail = document.getElementById('meta-detail');
+      const metaCloseBtn = document.getElementById('meta-close-btn');
+
+      function render() {
+        const q = searchInput.value.trim().toLowerCase();
+        const tt = targetFilter.value;
+        const ac = actorFilter.value;
+
+        const filtered = records.filter((r) => {
+          const matchQ = !q || r.actor.toLowerCase().includes(q) || r.targetRef.toLowerCase().includes(q) || r.reason.toLowerCase().includes(q) || r.action.toLowerCase().includes(q);
+          const matchT = tt === 'all' || r.targetType === tt;
+          const matchA = ac === 'all' || r.actor === ac;
+          return matchQ && matchT && matchA;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          emptyBox.classList.remove('hidden');
+          emptyBox.classList.add('flex');
+          countLabel.textContent = '0 matching audit records';
+          return;
+        }
+
+        emptyBox.classList.add('hidden');
+        emptyBox.classList.remove('flex');
+        countLabel.textContent = filtered.length === records.length
+          ? 'Showing 1–6 of 4,128 audit records'
+          : `Showing ${filtered.length} matching audit record${filtered.length === 1 ? '' : 's'}`;
+
+        tbody.innerHTML = filtered.map((r) => `
+          <tr class="hover:bg-background/60">
+            <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">${r.time}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <div class="flex flex-col">
+                <span class="font-medium text-primary-navy">${r.actor}</span>
+                <span class="font-label text-label-sm text-text-secondary">${r.actorId}</span>
+              </div>
+            </td>
+            <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">${r.action}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm">${r.targetType}</span>
+            </td>
+            <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">${r.targetRef}</td>
+            <td class="px-4 py-3 text-text-secondary max-w-[220px] truncate">${r.reason}</td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              <button type="button" data-audit-id="${r.id}" class="inspect-meta-btn font-label text-label-sm text-primary hover:underline">Inspect</button>
+            </td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('.inspect-meta-btn').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const r = records.find((x) => x.id === btn.dataset.auditId);
+            if (!r) return;
+            metaId.textContent = r.id;
+            metaActor.textContent = `${r.actor} (${r.actorId})`;
+            metaTarget.textContent = `${r.targetType} · ${r.targetRef}`;
+            metaTime.textContent = r.time;
+            metaDetail.textContent = r.detail;
+            metaPanel.classList.remove('hidden');
+            metaPanel.classList.add('flex');
+          });
+        });
+      }
+
+      metaCloseBtn.addEventListener('click', function () {
+        metaPanel.classList.add('hidden');
+        metaPanel.classList.remove('flex');
+      });
+
+      [searchInput, targetFilter, actorFilter].forEach((el) => {
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        targetFilter.value = 'all';
+        actorFilter.value = 'all';
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

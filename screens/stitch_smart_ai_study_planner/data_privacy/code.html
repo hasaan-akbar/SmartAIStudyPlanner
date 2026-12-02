@@ -1,0 +1,587 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data &amp; Privacy — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Settings</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Account Data &amp; Privacy</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Page Heading & Settings Tabs -->
+        <section class="flex flex-col gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-primary-navy">Data &amp; Privacy</h1>
+            <p class="font-body text-body-md text-text-secondary">
+              Request a copy of your study records, review how data is retained, or permanently delete your account.
+            </p>
+          </div>
+
+          <!-- Settings Sub-Navigation -->
+          <nav aria-label="Settings sections" class="flex items-center gap-1 border-b border-border overflow-x-auto">
+            <a href="#profile" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Profile</a>
+            <a href="#academic" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Academic Preferences</a>
+            <a href="#schedule" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Schedule Preferences</a>
+            <a href="#notifications" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Notifications</a>
+            <a href="#security" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Security</a>
+            <a href="#connected" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Connected Services</a>
+            <a href="#data-privacy" aria-current="page" class="px-3.5 py-2.5 border-b-2 border-primary font-label text-label-md text-primary-navy whitespace-nowrap">Data &amp; Privacy</a>
+          </nav>
+        </section>
+
+        <!-- Global Status Feedback Banner -->
+        <div id="privacy-status-banner" class="hidden p-4 rounded bg-soft-teal text-primary-navy flex items-start gap-3" role="status">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <span id="privacy-status-text" class="font-body text-body-sm font-medium"></span>
+        </div>
+
+        <!-- Section 1: Request Data Export -->
+        <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-5" aria-labelledby="export-heading">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border">
+            <div class="flex flex-col gap-0.5">
+              <h2 id="export-heading" class="font-headline text-title-md text-primary-navy">Export your personal data</h2>
+              <p class="font-body text-body-sm text-text-secondary">
+                Request an archive of your profile, subjects, tasks, exams, study plans, and completed focus sessions.
+              </p>
+            </div>
+            <span id="export-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm self-start sm:self-center shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              <span id="export-badge-label">Ready</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="export-format" class="font-label text-label-md text-primary-navy">Export format</label>
+              <select id="export-format" class="h-10 rounded border-border bg-surface text-on-surface font-body text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="json">Structured JSON (full machine-readable archive)</option>
+                <option value="csv">CSV Bundle (spreadsheet-friendly tables)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-primary-navy">Delivery method</span>
+              <div class="h-10 px-3 rounded border border-border bg-surface-subtle flex items-center gap-2 font-body text-body-sm text-text-secondary">
+                <span class="material-symbols-outlined text-[16px] text-primary shrink-0" aria-hidden="true">mail</span>
+                <span class="truncate">Verified email: elena.sato@stanford.edu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Export Request Status Box -->
+          <div class="p-4 rounded bg-background border border-border flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-label text-label-md text-primary-navy">Latest export request status</span>
+              <span id="export-timestamp" class="font-body text-body-sm text-text-secondary tabular-nums">Requested Nov 24, 2026 at 09:15 UTC</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-body-sm">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary uppercase">Request ID</span>
+                <span id="export-request-id" class="font-body text-body-sm text-primary-navy tabular-nums">EXP-2026-8419</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary uppercase">Status</span>
+                <span id="export-state-text" class="font-body text-body-sm text-on-soft-green font-medium">Completed &amp; sent to email</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary uppercase">Link validity</span>
+                <span id="export-expiry-text" class="font-body text-body-sm text-primary-navy">Expires Dec 01, 2026 (7 days)</span>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-text-secondary">
+              For security, export archives are prepared asynchronously on our servers and delivered via a time-limited link to your verified email address.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span class="font-body text-body-sm text-text-secondary">You can request a fresh export once every 24 hours.</span>
+            <button id="request-export-btn" type="button" class="h-10 px-4 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-lg transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap">
+              Request Data Export
+            </button>
+          </div>
+        </section>
+
+        <!-- Section 2: Data Retention Explanation -->
+        <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4" aria-labelledby="retention-heading">
+          <div class="flex flex-col gap-0.5 pb-3 border-b border-border">
+            <h2 id="retention-heading" class="font-headline text-title-md text-primary-navy">Data retention &amp; legal obligations</h2>
+            <p class="font-body text-body-sm text-text-secondary">
+              How Smart AI Study Planner handles your records during active use and after an account deletion request.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded bg-background border border-border flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">delete_sweep</span>
+                <h3 class="font-headline text-title-sm text-primary-navy">Deleted upon account closure</h3>
+              </div>
+              <ul class="flex flex-col gap-1.5 font-body text-body-sm text-text-secondary list-disc pl-5">
+                <li>Profile details, academic preferences, and availability rules</li>
+                <li>Subjects, tasks, exams, and generated study schedules</li>
+                <li>Focus timer logs, analytics history, and notification preferences</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded bg-background border border-border flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-primary-navy" aria-hidden="true">gavel</span>
+                <h3 class="font-headline text-title-sm text-primary-navy">Retained per policy &amp; law</h3>
+              </div>
+              <ul class="flex flex-col gap-1.5 font-body text-body-sm text-text-secondary list-disc pl-5">
+                <li>Subscription invoices, billing receipts, and tax records (retained up to 7 years per financial regulations)</li>
+                <li>Security, authentication, and abuse-prevention audit logs (retained per compliance and audit policies)</li>
+                <li>Aggregated, non-identifiable system telemetry</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded bg-soft-amber text-on-soft-amber flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">policy</span>
+            <p class="font-body text-body-sm">
+              Deleting your account permanently removes your study data, but financial and audit records required by law or internal compliance policies are not automatically erased.
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 3: Account Deletion (Danger Zone) -->
+        <section class="bg-surface border border-error/40 rounded-md overflow-hidden flex flex-col" aria-labelledby="delete-heading">
+          <div class="px-6 py-4 bg-soft-red text-on-soft-red border-b border-error/25 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-error shrink-0" aria-hidden="true">warning</span>
+              <h2 id="delete-heading" class="font-headline text-title-md text-on-soft-red">Delete account</h2>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-surface text-error font-label text-label-sm border border-error/30">Irreversible action</span>
+          </div>
+
+          <div class="p-6 flex flex-col gap-4">
+            <p class="font-body text-body-md text-primary-navy">
+              Permanently close your Smart AI Study Planner account (<span class="font-medium">elena.sato@stanford.edu</span>). Before proceeding, review the consequences:
+            </p>
+
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-text-secondary list-disc pl-5">
+              <li>All active study plans, subjects, tasks, exams, and focus session records will be permanently deleted and cannot be recovered.</li>
+              <li>Any active web or mobile sessions will be signed out immediately, and scheduled study reminders will stop.</li>
+              <li>If you have an active paid subscription, it will be canceled at closure; however, past invoices and audit logs remain retained under our Data Retention Policy.</li>
+            </ul>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-border">
+              <span class="font-body text-body-sm text-text-secondary">Need a copy first? Request a data export above before deleting.</span>
+              <button id="open-delete-step1-btn" type="button" class="h-10 px-4 rounded bg-error text-on-error hover:bg-error/90 font-label text-label-lg transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2 whitespace-nowrap">
+                Delete Account
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Step 1 Confirmation Dialog -->
+  <div id="delete-dialog-step1" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="step1-title">
+    <div class="w-full max-w-md bg-surface border border-border rounded-lg shadow-lg overflow-hidden flex flex-col">
+      <div class="px-5 py-4 bg-soft-red text-on-soft-red border-b border-error/25 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-error" aria-hidden="true">warning</span>
+          <h3 id="step1-title" class="font-headline text-title-md text-on-soft-red">Confirm account deletion</h3>
+        </div>
+        <button id="step1-close-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-soft-red hover:bg-error/10 focus-visible:ring-2 focus-visible:ring-error">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-5 flex flex-col gap-3">
+        <p class="font-body text-body-md text-primary-navy">
+          Are you sure you want to delete your account for <span class="font-medium">elena.sato@stanford.edu</span>?
+        </p>
+        <p class="font-body text-body-sm text-text-secondary">
+          Your academic subjects, tasks, exams, and study schedule will be permanently erased. Financial billing records and security audit logs will still be retained as required by law.
+        </p>
+      </div>
+      <div class="px-5 py-4 bg-surface-subtle border-t border-border flex items-center justify-end gap-2.5">
+        <button id="step1-cancel-btn" type="button" class="h-9 px-3.5 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">
+          Cancel
+        </button>
+        <button id="step1-continue-btn" type="button" class="h-9 px-3.5 rounded bg-error text-on-error hover:bg-error/90 font-label text-label-md focus-visible:ring-2 focus-visible:ring-error">
+          Continue to Final Confirmation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2 Final Destructive Confirmation Dialog -->
+  <div id="delete-dialog-step2" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="step2-title">
+    <div class="w-full max-w-md bg-surface border border-error/50 rounded-lg shadow-lg overflow-hidden flex flex-col">
+      <div class="px-5 py-4 bg-soft-red text-on-soft-red border-b border-error/25 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-error" aria-hidden="true">delete_forever</span>
+          <h3 id="step2-title" class="font-headline text-title-md text-on-soft-red">Final destructive confirmation</h3>
+        </div>
+        <button id="step2-close-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-soft-red hover:bg-error/10 focus-visible:ring-2 focus-visible:ring-error">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="final-delete-form" class="p-5 flex flex-col gap-4">
+        <p class="font-body text-body-sm text-text-secondary">
+          This is your final step. Once confirmed, your study account cannot be restored.
+        </p>
+
+        <label class="flex items-start gap-2.5 cursor-pointer">
+          <input id="delete-ack-checkbox" type="checkbox" class="mt-0.5 rounded border-border text-error focus:ring-error">
+          <span class="font-body text-body-sm text-primary-navy">
+            I understand that all study data will be permanently deleted and that required billing and audit records are retained per policy.
+          </span>
+        </label>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="delete-confirm-input" class="font-label text-label-md text-primary-navy">
+            Type <span class="font-semibold text-error">DELETE</span> to confirm
+          </label>
+          <input id="delete-confirm-input" type="text" autocomplete="off" placeholder="DELETE" class="h-10 px-3 rounded border-border bg-surface text-on-surface font-body text-body-md focus:border-error focus-visible:ring-2 focus-visible:ring-error">
+        </div>
+
+        <p id="delete-validation-error" class="hidden font-body text-body-sm text-error" role="alert">
+          Please check the acknowledgment box and type DELETE in uppercase to proceed.
+        </p>
+
+        <div class="pt-2 border-t border-border flex items-center justify-end gap-2.5">
+          <button id="step2-cancel-btn" type="button" class="h-9 px-3.5 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">
+            Cancel
+          </button>
+          <button id="final-delete-submit-btn" type="submit" disabled class="h-9 px-3.5 rounded bg-error text-on-error font-label text-label-md opacity-50 cursor-not-allowed transition-opacity duration-state-change focus-visible:ring-2 focus-visible:ring-error">
+            Permanently Delete Account
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('workspace-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const statusBanner = document.getElementById('privacy-status-banner');
+      const statusText = document.getElementById('privacy-status-text');
+      function showBanner(msg) {
+        statusText.textContent = msg;
+        statusBanner.classList.remove('hidden');
+      }
+
+      // Data Export Interaction
+      const exportBtn = document.getElementById('request-export-btn');
+      const exportFormat = document.getElementById('export-format');
+      const exportBadge = document.getElementById('export-status-badge');
+      const exportBadgeLabel = document.getElementById('export-badge-label');
+      const exportStateText = document.getElementById('export-state-text');
+      const exportReqId = document.getElementById('export-request-id');
+      const exportTimestamp = document.getElementById('export-timestamp');
+      const exportExpiry = document.getElementById('export-expiry-text');
+
+      exportBtn.addEventListener('click', function () {
+        const formatLabel = exportFormat.value === 'csv' ? 'CSV Bundle' : 'JSON';
+        exportBtn.disabled = true;
+        exportBtn.classList.add('opacity-60', 'cursor-not-allowed');
+        exportBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm self-start sm:self-center shrink-0';
+        exportBadgeLabel.textContent = 'Processing';
+        exportReqId.textContent = 'EXP-2026-8502';
+        exportTimestamp.textContent = 'Requested just now';
+        exportStateText.textContent = 'Preparing ' + formatLabel + ' archive...';
+        exportStateText.className = 'font-body text-body-sm text-primary-navy font-medium';
+        exportExpiry.textContent = 'Pending completion';
+        showBanner('Data export request (EXP-2026-8502) queued. We will email elena.sato@stanford.edu when your ' + formatLabel + ' archive is ready.');
+      });
+
+      // Two-Step Account Deletion Dialogs
+      const step1Dialog = document.getElementById('delete-dialog-step1');
+      const step2Dialog = document.getElementById('delete-dialog-step2');
+      const openStep1Btn = document.getElementById('open-delete-step1-btn');
+      const step1CloseBtn = document.getElementById('step1-close-btn');
+      const step1CancelBtn = document.getElementById('step1-cancel-btn');
+      const step1ContinueBtn = document.getElementById('step1-continue-btn');
+      const step2CloseBtn = document.getElementById('step2-close-btn');
+      const step2CancelBtn = document.getElementById('step2-cancel-btn');
+
+      const ackCheckbox = document.getElementById('delete-ack-checkbox');
+      const confirmInput = document.getElementById('delete-confirm-input');
+      const finalSubmitBtn = document.getElementById('final-delete-submit-btn');
+      const validationErr = document.getElementById('delete-validation-error');
+      const finalForm = document.getElementById('final-delete-form');
+
+      function openDialog(el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+      function closeDialog(el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+      function resetStep2() {
+        ackCheckbox.checked = false;
+        confirmInput.value = '';
+        validationErr.classList.add('hidden');
+        updateSubmitState();
+      }
+      function updateSubmitState() {
+        const valid = ackCheckbox.checked && confirmInput.value.trim() === 'DELETE';
+        finalSubmitBtn.disabled = !valid;
+        if (valid) {
+          finalSubmitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        } else {
+          finalSubmitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+      }
+
+      openStep1Btn.addEventListener('click', function () {
+        openDialog(step1Dialog);
+      });
+      step1CloseBtn.addEventListener('click', function () { closeDialog(step1Dialog); });
+      step1CancelBtn.addEventListener('click', function () { closeDialog(step1Dialog); });
+      step1ContinueBtn.addEventListener('click', function () {
+        closeDialog(step1Dialog);
+        resetStep2();
+        openDialog(step2Dialog);
+        confirmInput.focus();
+      });
+
+      step2CloseBtn.addEventListener('click', function () { closeDialog(step2Dialog); });
+      step2CancelBtn.addEventListener('click', function () { closeDialog(step2Dialog); });
+
+      ackCheckbox.addEventListener('change', updateSubmitState);
+      confirmInput.addEventListener('input', updateSubmitState);
+
+      finalForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!ackCheckbox.checked || confirmInput.value.trim() !== 'DELETE') {
+          validationErr.classList.remove('hidden');
+          return;
+        }
+        closeDialog(step2Dialog);
+        openStep1Btn.disabled = true;
+        openStep1Btn.classList.add('opacity-50', 'cursor-not-allowed');
+        showBanner('Account deletion scheduled for elena.sato@stanford.edu. Active sessions are being revoked; required billing and audit logs will be retained per policy.');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeDialog(step1Dialog);
+          closeDialog(step2Dialog);
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

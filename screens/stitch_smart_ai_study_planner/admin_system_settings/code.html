@@ -1,0 +1,1048 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin System Settings — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Desktop Persistent Administrative Sidebar (1024px–1440px+) -->
+    <aside class="hidden lg:flex w-64 bg-primary-navy text-on-primary-navy flex-col justify-between min-h-[1024px] shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center gap-2.5 px-2 pt-1 min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+            <span class="font-label text-label-sm text-on-primary-navy/75 uppercase tracking-wider truncate">Admin Console</span>
+          </div>
+        </div>
+
+        <nav aria-label="Administrative navigation" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="#users" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg">Users &amp; Accounts</span>
+          </a>
+          <a href="#subscriptions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+            <span class="font-label text-label-lg">Subscriptions</span>
+          </a>
+          <a href="#feature-quotas" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg">Features &amp; Quotas</span>
+          </a>
+          <a href="#ai-logs" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dns</span>
+            <span class="font-label text-label-lg">AI Usage &amp; Logs</span>
+          </a>
+          <a href="#support" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+            <span class="font-label text-label-lg">Support Requests</span>
+          </a>
+          <a href="#audit-log" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg">Audit Log</span>
+          </a>
+          <a href="#settings" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">System Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">EV</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Vance</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">Operations Admin</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile & Tablet Slide-Over Navigation Drawer (< 1024px) -->
+    <div id="mobile-drawer-backdrop" class="hidden lg:hidden fixed inset-0 z-40 bg-primary-navy/60" aria-hidden="true"></div>
+    <aside id="mobile-admin-drawer" class="hidden lg:hidden fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-primary-navy text-on-primary-navy flex-col justify-between p-4 shadow-xl" role="dialog" aria-modal="true" aria-label="Administrative navigation drawer">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-on-primary-navy/15">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy truncate">Admin Console</span>
+          </div>
+          <button type="button" id="close-drawer-btn" aria-label="Close navigation menu" class="p-1.5 rounded text-on-primary-navy/85 hover:text-on-primary-navy focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Mobile administrative navigation" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="#users" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg">Users &amp; Accounts</span>
+          </a>
+          <a href="#subscriptions" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+            <span class="font-label text-label-lg">Subscriptions</span>
+          </a>
+          <a href="#feature-quotas" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg">Features &amp; Quotas</span>
+          </a>
+          <a href="#ai-logs" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dns</span>
+            <span class="font-label text-label-lg">AI Usage &amp; Logs</span>
+          </a>
+          <a href="#support" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+            <span class="font-label text-label-lg">Support Requests</span>
+          </a>
+          <a href="#audit-log" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg">Audit Log</span>
+          </a>
+          <a href="#settings" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">System Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-on-primary-navy/15 flex items-center gap-3 px-2">
+        <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">EV</div>
+        <div class="min-w-0 flex flex-col">
+          <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Vance</span>
+          <span class="font-label text-label-md text-on-primary-navy/75 truncate">Operations Admin</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Enterprise Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Responsive Header -->
+      <header class="bg-surface border-b border-border px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" id="open-drawer-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-admin-drawer" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 class="font-headline text-title-md text-primary-navy leading-tight truncate">System Settings</h1>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Editable platform configuration &amp; read-only provider telemetry</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Secondary Dropdown Menu with clear open/closed state -->
+          <div class="relative" id="actions-dropdown-wrapper">
+            <button type="button" id="actions-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="actions-menu" class="h-9 sm:h-10 px-3 inline-flex items-center gap-1.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap">
+              <span>Actions</span>
+              <span id="actions-menu-chevron" class="material-symbols-outlined text-[18px] transition-transform" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="actions-menu" role="menu" aria-labelledby="actions-menu-btn" class="hidden absolute right-0 mt-1.5 w-60 rounded-md bg-surface border border-border shadow-md py-1 z-30">
+              <button type="button" role="menuitem" data-menu-action="reset-baseline" class="w-full px-3.5 py-2 text-left font-body text-body-sm text-primary-navy hover:bg-surface-subtle focus-visible:outline-none focus-visible:bg-surface-subtle flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] text-text-secondary" aria-hidden="true">restart_alt</span>
+                <span>Reset Form to Baseline</span>
+              </button>
+              <button type="button" role="menuitem" data-menu-action="simulate-error-toast" class="w-full px-3.5 py-2 text-left font-body text-body-sm text-primary-navy hover:bg-surface-subtle focus-visible:outline-none focus-visible:bg-surface-subtle flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] text-text-secondary" aria-hidden="true">notification_important</span>
+                <span>Preview Failed Action Toast</span>
+              </button>
+              <div class="my-1 border-t border-border" role="separator"></div>
+              <button type="button" role="menuitem" data-menu-action="trigger-destructive" class="w-full px-3.5 py-2 text-left font-body text-body-sm text-error hover:bg-soft-red focus-visible:outline-none focus-visible:bg-soft-red flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">power_settings_new</span>
+                <span>Enable Maintenance Mode</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary CTA -->
+          <button type="button" id="save-settings-btn" class="h-9 sm:h-10 px-3.5 sm:px-4 inline-flex items-center gap-1.5 rounded bg-primary text-on-primary hover:bg-primary-navy disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed font-label text-label-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+            <span>Save Settings</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Responsive Container (pb-24 on mobile for bottom nav clearance) -->
+      <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 pb-24 lg:pb-8 flex flex-col gap-5 sm:gap-6">
+
+        <!-- Interface State Preview Tabs -->
+        <section aria-label="Interface state preview" class="bg-surface border border-border rounded-md p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Interface State Preview</span>
+            <span id="active-state-label" class="font-label text-label-sm text-primary-navy">Populated</span>
+          </div>
+          <div id="state-switcher" role="tablist" aria-label="Interface states" class="flex flex-wrap items-center gap-1.5">
+            <button type="button" role="tab" aria-selected="true" data-state="populated" class="state-pill h-8 px-2.5 rounded bg-primary text-on-primary font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Populated</button>
+            <button type="button" role="tab" aria-selected="false" data-state="initial-loading" class="state-pill h-8 px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Initial Loading</button>
+            <button type="button" role="tab" aria-selected="false" data-state="skeleton" class="state-pill h-8 px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Skeleton</button>
+            <button type="button" role="tab" aria-selected="false" data-state="empty" class="state-pill h-8 px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Empty</button>
+            <button type="button" role="tab" aria-selected="false" data-state="validation-error" class="state-pill h-8 px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Validation Error</button>
+            <button type="button" role="tab" aria-selected="false" data-state="success" class="state-pill h-8 px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Success</button>
+            <button type="button" role="tab" aria-selected="false" data-state="server-error" class="state-pill h-8 px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Server Error</button>
+            <button type="button" role="tab" aria-selected="false" data-state="network-error" class="state-pill h-8 px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Network Failure</button>
+            <button type="button" role="tab" aria-selected="false" data-state="disabled" class="state-pill h-8 px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Disabled</button>
+            <button type="button" role="tab" aria-selected="false" data-state="destructive-confirm" class="state-pill h-8 px-2.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Destructive Confirm</button>
+          </div>
+        </section>
+
+        <!-- 1. Initial Loading State -->
+        <section id="state-initial-loading" class="hidden bg-surface border border-border rounded-md p-8 sm:p-12 flex-col items-center justify-center text-center gap-4" role="status" aria-live="polite">
+          <div class="w-10 h-10 rounded-full border-2 border-border border-t-primary animate-spin" aria-hidden="true"></div>
+          <div class="flex flex-col gap-1 max-w-md">
+            <h2 class="font-headline text-title-md text-primary-navy">Loading system settings</h2>
+            <p class="font-body text-body-sm text-text-secondary">Fetching active platform configuration, provider health telemetry, and recent audit history.</p>
+          </div>
+        </section>
+
+        <!-- 2. Skeleton Loading State -->
+        <section id="state-skeleton" class="hidden flex-col gap-5 sm:gap-6" aria-label="Loading system configuration">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+            <div class="lg:col-span-7 flex flex-col gap-5 sm:gap-6">
+              <div class="bg-surface border border-border rounded-md p-5 flex flex-col gap-4 animate-pulse">
+                <div class="h-5 w-44 rounded bg-surface-subtle"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="h-10 rounded bg-surface-subtle"></div>
+                  <div class="h-10 rounded bg-surface-subtle"></div>
+                  <div class="h-10 rounded bg-surface-subtle"></div>
+                  <div class="h-10 rounded bg-surface-subtle"></div>
+                </div>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-5 flex flex-col gap-3 animate-pulse">
+                <div class="h-5 w-40 rounded bg-surface-subtle"></div>
+                <div class="h-14 rounded bg-surface-subtle"></div>
+                <div class="h-14 rounded bg-surface-subtle"></div>
+                <div class="h-14 rounded bg-surface-subtle"></div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 flex flex-col gap-5 sm:gap-6">
+              <div class="bg-surface border border-border rounded-md p-5 flex flex-col gap-3 animate-pulse">
+                <div class="h-5 w-40 rounded bg-surface-subtle"></div>
+                <div class="h-16 rounded bg-surface-subtle"></div>
+                <div class="h-16 rounded bg-surface-subtle"></div>
+                <div class="h-16 rounded bg-surface-subtle"></div>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-5 flex flex-col gap-3 animate-pulse">
+                <div class="h-5 w-32 rounded bg-surface-subtle"></div>
+                <div class="h-8 rounded bg-surface-subtle"></div>
+                <div class="h-8 rounded bg-surface-subtle"></div>
+                <div class="h-8 rounded bg-surface-subtle"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Empty State -->
+        <section id="state-empty" class="hidden bg-surface border border-border rounded-md p-8 sm:p-12 flex-col items-center justify-center text-center gap-4">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-subtle text-primary-navy">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">tune</span>
+          </span>
+          <div class="flex flex-col gap-1.5 max-w-md">
+            <h2 class="font-headline text-title-md text-primary-navy">No configuration profile initialized</h2>
+            <p class="font-body text-body-sm text-text-secondary">This environment has no persisted platform settings or audit records yet. Load default baseline settings or retry fetching from the configuration store.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-2.5 pt-1">
+            <button type="button" data-action="restore-populated" class="w-full sm:w-auto h-10 px-4 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md">Initialize Default Settings</button>
+            <button type="button" data-action="restore-populated" class="w-full sm:w-auto h-10 px-4 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md">Reload Configuration</button>
+          </div>
+        </section>
+
+        <!-- 5. Form Validation Summary Banner -->
+        <div id="banner-validation-error" class="hidden p-4 rounded-md bg-soft-red text-on-soft-red border border-error/30 flex items-start justify-between gap-3" role="alert">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <span class="material-symbols-outlined text-[20px] text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-1">
+              <span class="font-title text-title-sm">Configuration has validation errors</span>
+              <span class="font-body text-body-sm">Review the highlighted fields below (Platform Name, Support Email, AI Timeout, and Audit Retention) before saving.</span>
+            </div>
+          </div>
+          <button type="button" data-action="restore-populated" class="font-label text-label-sm underline shrink-0">Reset Fields</button>
+        </div>
+
+        <!-- 7. Server Error Banner -->
+        <div id="banner-server-error" class="hidden p-4 rounded-md bg-soft-red text-on-soft-red border border-error/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3" role="alert">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <span class="material-symbols-outlined text-[20px] text-error shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-sm">Unable to persist configuration (HTTP 500)</span>
+              <span class="font-body text-body-sm">The configuration service rejected the update due to a temporary policy store error. Your unsaved edits are preserved below.</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-action="retry-save" class="h-9 px-3 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-sm">Retry Save</button>
+            <button type="button" data-action="restore-populated" class="h-9 px-3 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-sm">Discard Edits</button>
+          </div>
+        </div>
+
+        <!-- 8. Network Failure Banner -->
+        <div id="banner-network-error" class="hidden p-4 rounded-md bg-soft-amber text-on-soft-amber border border-warning/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3" role="alert">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">wifi_off</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-sm">Connection interrupted</span>
+              <span class="font-body text-body-sm">Could not reach the admin API. Check your network connection and retry; your changes have not been lost.</span>
+            </div>
+          </div>
+          <button type="button" data-action="retry-save" class="h-9 px-3.5 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-sm shrink-0">Reconnect &amp; Retry</button>
+        </div>
+
+        <!-- 9. Disabled Controls Notice Banner -->
+        <div id="banner-disabled" class="hidden p-4 rounded-md bg-surface-subtle text-primary-navy border border-border flex items-center justify-between gap-3" role="status">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0" aria-hidden="true">lock</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-sm">Settings are currently read-only</span>
+              <span class="font-body text-body-sm text-text-secondary">Controls are locked while a policy deployment is in progress or when signed in with read-only auditor privileges.</span>
+            </div>
+          </div>
+          <button type="button" data-action="restore-populated" class="h-9 px-3 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-sm shrink-0">Unlock Controls</button>
+        </div>
+
+        <!-- 10. Confirmation Dialog for Destructive / High-Impact Actions -->
+        <section id="confirm-settings-panel" class="hidden bg-surface border border-error/40 rounded-md overflow-hidden flex-col shadow-sm" role="alertdialog" aria-labelledby="confirm-settings-title">
+          <div class="px-4 sm:px-5 py-3.5 bg-soft-amber border-b border-border flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-on-soft-amber min-w-0">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">warning</span>
+              <h2 id="confirm-settings-title" class="font-headline text-title-sm truncate">Confirm High-Impact Configuration Change</h2>
+            </div>
+            <button type="button" id="close-confirm-btn" aria-label="Dismiss confirmation" class="text-on-soft-amber hover:text-primary-navy p-1 rounded shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="p-4 sm:p-5 flex flex-col gap-4">
+            <div class="p-3 rounded bg-soft-red text-on-soft-red border border-error/20 font-body text-body-sm">
+              <strong>Operational Impact:</strong> Enabling Maintenance Mode or disabling AI Study Plan Generation immediately blocks active students from generating or updating study schedules until reverted.
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="settings-audit-note" class="font-label text-label-md text-primary-navy">Audit Reason <span class="text-error" aria-hidden="true">*</span></label>
+              <input id="settings-audit-note" type="text" placeholder="e.g. Scheduled database index maintenance window" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-sm text-primary-navy placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+              <p id="settings-error" class="hidden font-body text-body-sm text-error">Please enter an audit reason before applying high-impact settings.</p>
+            </div>
+            <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-2 border-t border-border">
+              <button type="button" id="cancel-confirm-btn" class="w-full sm:w-auto h-10 sm:h-9 px-3.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Cancel</button>
+              <button type="button" id="apply-confirm-btn" class="w-full sm:w-auto h-10 sm:h-9 px-4 rounded bg-error text-on-error hover:bg-primary-navy font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2">Confirm &amp; Apply Change</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Saved Feedback Toast -->
+        <div id="settings-toast" class="hidden p-3.5 rounded bg-soft-green text-on-soft-green border border-success/30 flex items-center justify-between gap-3" role="status">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+            <span class="font-body text-body-sm font-medium">System configuration saved and recorded in audit history.</span>
+          </div>
+          <button type="button" id="dismiss-toast-btn" class="font-label text-label-sm underline shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1">Dismiss</button>
+        </div>
+
+        <!-- Failed Action Feedback Toast -->
+        <div id="settings-error-toast" class="hidden p-3.5 rounded bg-soft-red text-on-soft-red border border-error/30 flex items-center justify-between gap-3" role="alert">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-[18px] text-error shrink-0" aria-hidden="true">error</span>
+            <span class="font-body text-body-sm font-medium">Action failed: Configuration policy could not be applied. Check your inputs or retry.</span>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <button type="button" data-action="retry-save" class="font-label text-label-sm underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error rounded px-1">Retry</button>
+            <button type="button" id="dismiss-error-toast-btn" class="font-label text-label-sm underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error rounded px-1">Dismiss</button>
+          </div>
+        </div>
+
+        <!-- 4. Populated Content Wrapper -->
+        <div id="populated-content" class="flex flex-col gap-5 sm:gap-6">
+          <!-- Mobile Quick Section Jump Bar (360px only) -->
+          <nav aria-label="Settings sections" class="flex sm:hidden items-center gap-2 overflow-x-auto pb-1">
+            <a href="#general-heading" class="px-3 py-1.5 rounded-full bg-surface border border-border font-label text-label-sm text-primary-navy whitespace-nowrap">General</a>
+            <a href="#availability-heading" class="px-3 py-1.5 rounded-full bg-surface border border-border font-label text-label-sm text-primary-navy whitespace-nowrap">Features</a>
+            <a href="#providers-heading" class="px-3 py-1.5 rounded-full bg-surface border border-border font-label text-label-sm text-primary-navy whitespace-nowrap">Providers</a>
+            <a href="#history-heading" class="px-3 py-1.5 rounded-full bg-surface border border-border font-label text-label-sm text-primary-navy whitespace-nowrap">History</a>
+          </nav>
+
+          <!-- Adaptive Grid: 1-col on Mobile/Tablet, 12-col Split on Desktop (1440px) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+
+            <!-- LEFT: Editable Platform Configuration -->
+            <div class="lg:col-span-7 flex flex-col gap-5 sm:gap-6">
+
+              <!-- General Platform Configuration -->
+              <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-labelledby="general-heading">
+                <div class="px-4 sm:px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+                  <h2 id="general-heading" class="font-headline text-title-md text-primary-navy truncate">General Configuration</h2>
+                  <span class="px-2 py-0.5 rounded bg-soft-teal text-primary-navy font-label text-label-sm shrink-0">Editable</span>
+                </div>
+                <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="platform-name" class="font-label text-label-md text-primary-navy">Platform Name</label>
+                    <input id="platform-name" type="text" value="Smart AI Study Planner" class="setting-control w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed">
+                    <p id="err-platform-name" class="hidden font-body text-body-sm text-error">Platform name is required (min 3 characters).</p>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="support-email" class="font-label text-label-md text-primary-navy">Support Email</label>
+                    <input id="support-email" type="email" value="support@smartstudyplanner.edu" class="setting-control w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed">
+                    <p id="err-support-email" class="hidden font-body text-body-sm text-error">Enter a valid operational support email address.</p>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="default-tz" class="font-label text-label-md text-primary-navy">System Timezone</label>
+                    <select id="default-tz" class="setting-control w-full h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed">
+                      <option value="UTC" selected>UTC (Coordinated Universal Time)</option>
+                      <option value="America/Los_Angeles">America/Los_Angeles</option>
+                      <option value="Europe/London">Europe/London</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="maintenance-mode" class="font-label text-label-md text-primary-navy">Maintenance Mode</label>
+                    <select id="maintenance-mode" class="setting-control w-full h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed">
+                      <option value="Disabled" selected>Disabled (Normal Traffic)</option>
+                      <option value="Enabled">Enabled (Read-Only Banner)</option>
+                    </select>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Feature Availability -->
+              <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-labelledby="availability-heading">
+                <div class="px-4 sm:px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+                  <h2 id="availability-heading" class="font-headline text-title-md text-primary-navy truncate">Feature Availability</h2>
+                  <span class="px-2 py-0.5 rounded bg-soft-teal text-primary-navy font-label text-label-sm shrink-0">Editable</span>
+                </div>
+                <div class="p-4 sm:p-5 flex flex-col gap-3">
+                  <label class="flex items-center justify-between gap-4 p-3 rounded bg-background border border-border cursor-pointer">
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-title text-title-sm text-primary-navy">AI Study Plan Generation</span>
+                      <span class="font-body text-body-sm text-text-secondary">Global kill-switch for automated AI schedule generation</span>
+                    </div>
+                    <input id="toggle-ai-plan" type="checkbox" checked class="setting-control rounded border-border text-primary focus:ring-primary h-5 w-5 shrink-0 disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed">
+                  </label>
+
+                  <label class="flex items-center justify-between gap-4 p-3 rounded bg-background border border-border cursor-pointer">
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-title text-title-sm text-primary-navy">AI Study Assistant</span>
+                      <span class="font-body text-body-sm text-text-secondary">Conversational academic planning assistant</span>
+                    </div>
+                    <input id="toggle-ai-assistant" type="checkbox" checked class="setting-control rounded border-border text-primary focus:ring-primary h-5 w-5 shrink-0 disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed">
+                  </label>
+
+                  <label class="flex items-center justify-between gap-4 p-3 rounded bg-background border border-border cursor-pointer">
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-title text-title-sm text-primary-navy">Public Student Registration</span>
+                      <span class="font-body text-body-sm text-text-secondary">Allow new student sign-ups (admin registration stays disabled)</span>
+                    </div>
+                    <input id="toggle-public-reg" type="checkbox" checked class="setting-control rounded border-border text-primary focus:ring-primary h-5 w-5 shrink-0 disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed">
+                  </label>
+                </div>
+              </section>
+
+              <!-- Operational Settings -->
+              <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-labelledby="operational-heading">
+                <div class="px-4 sm:px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+                  <h2 id="operational-heading" class="font-headline text-title-md text-primary-navy truncate">Operational Settings</h2>
+                  <span class="px-2 py-0.5 rounded bg-soft-teal text-primary-navy font-label text-label-sm shrink-0">Editable</span>
+                </div>
+                <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ai-timeout" class="font-label text-label-md text-primary-navy">AI Timeout (ms)</label>
+                    <input id="ai-timeout" type="number" value="15000" min="3000" step="500" class="setting-control w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-sm text-primary-navy tabular-nums focus:border-primary focus:ring-1 focus:ring-primary disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed">
+                    <p id="err-ai-timeout" class="hidden font-body text-body-sm text-error">Minimum 3,000 ms required.</p>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="audit-retention" class="font-label text-label-md text-primary-navy">Audit Retention (days)</label>
+                    <input id="audit-retention" type="number" value="365" min="90" class="setting-control w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-sm text-primary-navy tabular-nums focus:border-primary focus:ring-1 focus:ring-primary disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed">
+                    <p id="err-audit-retention" class="hidden font-body text-body-sm text-error">Policy requires at least 90 days.</p>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="admin-mfa" class="font-label text-label-md text-primary-navy">Admin MFA Policy</label>
+                    <select id="admin-mfa" class="setting-control w-full h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed">
+                      <option value="Enforced" selected>Enforced (All Admins)</option>
+                      <option value="Hardware">Hardware Key Only</option>
+                    </select>
+                  </div>
+                </div>
+              </section>
+
+            </div>
+
+          <!-- RIGHT: Read-Only Provider Status & System Health (2-col on Tablet, 1-col stack on Mobile & Desktop Right Rail) -->
+          <div class="lg:col-span-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5 sm:gap-6">
+
+            <!-- External Provider Status (Read-Only, Secrets Redacted) -->
+            <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-labelledby="providers-heading">
+              <div class="px-4 sm:px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+                <h2 id="providers-heading" class="font-headline text-title-md text-primary-navy truncate">Provider Health Status</h2>
+                <span class="px-2 py-0.5 rounded bg-surface text-text-secondary border border-border font-label text-label-sm shrink-0">Read-Only</span>
+              </div>
+
+              <div class="p-4 sm:p-5 flex flex-col gap-3.5">
+                <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-title text-title-sm text-primary-navy">AI Provider (Google Gemini)</span>
+                    <span class="px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm shrink-0">Operational</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 font-body text-body-sm text-text-secondary">
+                    <span>P95 Latency: 1,420 ms</span>
+                    <span>API Key: Redacted</span>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-title text-title-sm text-primary-navy">Email Service (SMTP)</span>
+                    <span class="px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm shrink-0">Operational</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 font-body text-body-sm text-text-secondary">
+                    <span>24h Delivery: 99.8%</span>
+                    <span>Credentials: Redacted</span>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-title text-title-sm text-primary-navy">Payments (Stripe &amp; PayPal)</span>
+                    <span class="px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm shrink-0">Operational</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 font-body text-body-sm text-text-secondary">
+                    <span>Webhooks: Synced</span>
+                    <span>Secrets: Redacted</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- System Health Summaries -->
+            <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-labelledby="health-heading">
+              <div class="px-4 sm:px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+                <h2 id="health-heading" class="font-headline text-title-md text-primary-navy truncate">System Health</h2>
+                <span class="px-2 py-0.5 rounded bg-surface text-text-secondary border border-border font-label text-label-sm shrink-0">Read-Only</span>
+              </div>
+              <div class="p-4 sm:p-5 flex flex-col gap-2.5 font-body text-body-sm">
+                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-border">
+                  <span class="text-text-secondary">Primary Database</span>
+                  <span class="font-medium text-on-soft-green tabular-nums">Healthy · 14 ms</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-border">
+                  <span class="text-text-secondary">Background Queue</span>
+                  <span class="font-medium text-on-soft-green tabular-nums">Healthy · 3 pending</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-border">
+                  <span class="text-text-secondary">Quota &amp; Rate Cache</span>
+                  <span class="font-medium text-on-soft-green">Healthy · Connected</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1.5">
+                  <span class="text-text-secondary">Last Check (UTC)</span>
+                  <span class="font-medium text-primary-navy tabular-nums">Nov 27, 02:13</span>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- Configuration Change History: Table on Tablet/Desktop, Readable Stacked List on Mobile -->
+        <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-labelledby="history-heading">
+          <div class="px-4 sm:px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+            <h2 id="history-heading" class="font-headline text-title-md text-primary-navy truncate">Configuration History</h2>
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider shrink-0">Audit Trail</span>
+          </div>
+
+          <!-- Tablet & Desktop Table (md+) -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-background">
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Timestamp (UTC)</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Administrator</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Section</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-text-secondary uppercase tracking-wider">Recorded Change Note</th>
+                </tr>
+              </thead>
+              <tbody id="settings-history-tbody" class="divide-y divide-border font-body text-body-sm">
+                <tr>
+                  <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">Nov 20, 2026 · 11:05</td>
+                  <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Marcus Chen</td>
+                  <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Operational Settings</td>
+                  <td class="px-4 py-3 text-text-secondary">Set AI request timeout to 15,000 ms to accommodate multi-week exam horizons.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">Nov 02, 2026 · 09:18</td>
+                  <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Elena Vance</td>
+                  <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Security Policy</td>
+                  <td class="px-4 py-3 text-text-secondary">Enforced MFA verification for all Administration Console accounts.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Readable List (< 768px) -->
+          <ul id="settings-history-mobile" class="md:hidden divide-y divide-border">
+            <li class="p-4 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title text-title-sm text-primary-navy">Operational Settings</span>
+                <span class="font-label text-label-sm text-text-secondary tabular-nums">Nov 20, 11:05</span>
+              </div>
+              <p class="font-body text-body-sm text-text-secondary">Set AI request timeout to 15,000 ms to accommodate multi-week exam horizons.</p>
+              <span class="font-label text-label-sm text-primary-navy">By Marcus Chen</span>
+            </li>
+            <li class="p-4 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title text-title-sm text-primary-navy">Security Policy</span>
+                <span class="font-label text-label-sm text-text-secondary tabular-nums">Nov 02, 09:18</span>
+              </div>
+              <p class="font-body text-body-sm text-text-secondary">Enforced MFA verification for all Administration Console accounts.</p>
+              <span class="font-label text-label-sm text-primary-navy">By Elena Vance</span>
+            </li>
+          </ul>
+        </section>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Mobile & Tablet Bottom Navigation Bar (< 1024px) -->
+    <nav aria-label="Quick administrative navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-surface border-t border-border px-2 py-1.5 grid grid-cols-4 gap-1">
+      <a href="#overview" class="flex flex-col items-center justify-center py-1 rounded text-text-secondary hover:text-primary-navy">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+        <span class="font-label text-label-sm">Overview</span>
+      </a>
+      <a href="#users" class="flex flex-col items-center justify-center py-1 rounded text-text-secondary hover:text-primary-navy">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm">Users</span>
+      </a>
+      <a href="#audit-log" class="flex flex-col items-center justify-center py-1 rounded text-text-secondary hover:text-primary-navy">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+        <span class="font-label text-label-sm">Audit</span>
+      </a>
+      <a href="#settings" aria-current="page" class="flex flex-col items-center justify-center py-1 rounded bg-soft-teal text-primary-navy">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const openDrawerBtn = document.getElementById('open-drawer-btn');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      const drawer = document.getElementById('mobile-admin-drawer');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+
+      function openDrawer() {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+        backdrop.classList.remove('hidden');
+        openDrawerBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+        backdrop.classList.add('hidden');
+        openDrawerBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      openDrawerBtn.addEventListener('click', openDrawer);
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !drawer.classList.contains('hidden')) closeDrawer();
+      });
+
+      const saveBtn = document.getElementById('save-settings-btn');
+      const confirmPanel = document.getElementById('confirm-settings-panel');
+      const closeBtn = document.getElementById('close-confirm-btn');
+      const cancelBtn = document.getElementById('cancel-confirm-btn');
+      const applyBtn = document.getElementById('apply-confirm-btn');
+      const auditNote = document.getElementById('settings-audit-note');
+      const errorMsg = document.getElementById('settings-error');
+      const toast = document.getElementById('settings-toast');
+      const dismissToastBtn = document.getElementById('dismiss-toast-btn');
+      const historyTbody = document.getElementById('settings-history-tbody');
+      const historyMobile = document.getElementById('settings-history-mobile');
+
+      const stateInitialLoading = document.getElementById('state-initial-loading');
+      const stateSkeleton = document.getElementById('state-skeleton');
+      const stateEmpty = document.getElementById('state-empty');
+      const populatedContent = document.getElementById('populated-content');
+      const bannerValidation = document.getElementById('banner-validation-error');
+      const bannerServerError = document.getElementById('banner-server-error');
+      const bannerNetworkError = document.getElementById('banner-network-error');
+      const bannerDisabled = document.getElementById('banner-disabled');
+      const activeStateLabel = document.getElementById('active-state-label');
+      const statePills = document.querySelectorAll('.state-pill');
+      const settingControls = document.querySelectorAll('.setting-control');
+
+      const inputPlatform = document.getElementById('platform-name');
+      const inputEmail = document.getElementById('support-email');
+      const inputTimeout = document.getElementById('ai-timeout');
+      const inputRetention = document.getElementById('audit-retention');
+      const errPlatform = document.getElementById('err-platform-name');
+      const errEmail = document.getElementById('err-support-email');
+      const errTimeout = document.getElementById('err-ai-timeout');
+      const errRetention = document.getElementById('err-audit-retention');
+
+      const actionsMenuBtn = document.getElementById('actions-menu-btn');
+      const actionsMenu = document.getElementById('actions-menu');
+      const actionsMenuChevron = document.getElementById('actions-menu-chevron');
+      const actionsDropdownWrapper = document.getElementById('actions-dropdown-wrapper');
+      const errorToast = document.getElementById('settings-error-toast');
+      const dismissErrorToastBtn = document.getElementById('dismiss-error-toast-btn');
+
+      function toggleActionsMenu(forceOpen) {
+        const isOpen = typeof forceOpen === 'boolean' ? forceOpen : actionsMenu.classList.contains('hidden');
+        actionsMenu.classList.toggle('hidden', !isOpen);
+        actionsMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        actionsMenuChevron.classList.toggle('rotate-180', isOpen);
+      }
+
+      actionsMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleActionsMenu();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!actionsDropdownWrapper.contains(e.target)) {
+          toggleActionsMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !actionsMenu.classList.contains('hidden')) {
+          toggleActionsMenu(false);
+          actionsMenuBtn.focus();
+        }
+      });
+
+      document.querySelectorAll('[data-menu-action]').forEach((item) => {
+        item.addEventListener('click', () => {
+          const action = item.dataset.menuAction;
+          toggleActionsMenu(false);
+          if (action === 'reset-baseline') {
+            setState('populated');
+          } else if (action === 'simulate-error-toast') {
+            setState('populated');
+            errorToast.classList.remove('hidden');
+          } else if (action === 'trigger-destructive') {
+            document.getElementById('maintenance-mode').value = 'Enabled';
+            setState('destructive-confirm');
+          }
+        });
+      });
+
+      const stateLabels = {
+        'populated': 'Populated',
+        'initial-loading': 'Initial Loading',
+        'skeleton': 'Skeleton Loading',
+        'empty': 'Empty State',
+        'validation-error': 'Validation Errors',
+        'success': 'Success Feedback',
+        'server-error': 'Server Error (HTTP 500)',
+        'network-error': 'Network Failure',
+        'disabled': 'Disabled Controls',
+        'destructive-confirm': 'Destructive Confirmation'
+      };
+
+      function clearFieldErrors() {
+        [errPlatform, errEmail, errTimeout, errRetention].forEach((el) => el.classList.add('hidden'));
+        [inputPlatform, inputEmail, inputTimeout, inputRetention].forEach((el) => {
+          el.classList.remove('border-error', 'bg-soft-red');
+          el.classList.add('border-border', 'bg-surface');
+          el.removeAttribute('aria-invalid');
+        });
+      }
+
+      function resetValidValues() {
+        inputPlatform.value = 'Smart AI Study Planner';
+        inputEmail.value = 'support@smartstudyplanner.edu';
+        inputTimeout.value = '15000';
+        inputRetention.value = '365';
+        clearFieldErrors();
+      }
+
+      function validateForm() {
+        clearFieldErrors();
+        let valid = true;
+        if (inputPlatform.value.trim().length < 3) {
+          errPlatform.classList.remove('hidden');
+          inputPlatform.classList.remove('border-border', 'bg-surface');
+          inputPlatform.classList.add('border-error', 'bg-soft-red');
+          inputPlatform.setAttribute('aria-invalid', 'true');
+          valid = false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inputEmail.value.trim())) {
+          errEmail.classList.remove('hidden');
+          inputEmail.classList.remove('border-border', 'bg-surface');
+          inputEmail.classList.add('border-error', 'bg-soft-red');
+          inputEmail.setAttribute('aria-invalid', 'true');
+          valid = false;
+        }
+        if (Number(inputTimeout.value) < 3000 || isNaN(Number(inputTimeout.value))) {
+          errTimeout.classList.remove('hidden');
+          inputTimeout.classList.remove('border-border', 'bg-surface');
+          inputTimeout.classList.add('border-error', 'bg-soft-red');
+          inputTimeout.setAttribute('aria-invalid', 'true');
+          valid = false;
+        }
+        if (Number(inputRetention.value) < 90 || isNaN(Number(inputRetention.value))) {
+          errRetention.classList.remove('hidden');
+          inputRetention.classList.remove('border-border', 'bg-surface');
+          inputRetention.classList.add('border-error', 'bg-soft-red');
+          inputRetention.setAttribute('aria-invalid', 'true');
+          valid = false;
+        }
+        return valid;
+      }
+
+      function setState(state) {
+        activeStateLabel.textContent = stateLabels[state] || 'Populated';
+        statePills.forEach((pill) => {
+          const isActive = pill.dataset.state === state;
+          pill.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          pill.classList.toggle('bg-primary', isActive);
+          pill.classList.toggle('text-on-primary', isActive);
+          pill.classList.toggle('border', !isActive);
+          pill.classList.toggle('border-border', !isActive);
+          pill.classList.toggle('bg-surface', !isActive);
+          pill.classList.toggle('text-primary-navy', !isActive);
+        });
+
+        [stateInitialLoading, stateSkeleton, stateEmpty, populatedContent, bannerValidation, bannerServerError, bannerNetworkError, bannerDisabled, confirmPanel, toast, errorToast].forEach((el) => {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        });
+
+        settingControls.forEach((ctrl) => { ctrl.disabled = false; });
+        saveBtn.disabled = false;
+
+        if (state === 'initial-loading') {
+          stateInitialLoading.classList.remove('hidden');
+          stateInitialLoading.classList.add('flex');
+          saveBtn.disabled = true;
+          return;
+        }
+        if (state === 'skeleton') {
+          stateSkeleton.classList.remove('hidden');
+          stateSkeleton.classList.add('flex');
+          saveBtn.disabled = true;
+          return;
+        }
+        if (state === 'empty') {
+          stateEmpty.classList.remove('hidden');
+          stateEmpty.classList.add('flex');
+          saveBtn.disabled = true;
+          return;
+        }
+
+        populatedContent.classList.remove('hidden');
+        populatedContent.classList.add('flex');
+
+        if (state === 'populated') {
+          resetValidValues();
+        } else if (state === 'validation-error') {
+          inputPlatform.value = '';
+          inputEmail.value = 'invalid-email';
+          inputTimeout.value = '500';
+          inputRetention.value = '15';
+          validateForm();
+          bannerValidation.classList.remove('hidden');
+        } else if (state === 'success') {
+          resetValidValues();
+          toast.classList.remove('hidden');
+        } else if (state === 'server-error') {
+          bannerServerError.classList.remove('hidden');
+        } else if (state === 'network-error') {
+          bannerNetworkError.classList.remove('hidden');
+        } else if (state === 'disabled') {
+          bannerDisabled.classList.remove('hidden');
+          settingControls.forEach((ctrl) => { ctrl.disabled = true; });
+          saveBtn.disabled = true;
+        } else if (state === 'destructive-confirm') {
+          errorMsg.classList.add('hidden');
+          confirmPanel.classList.remove('hidden');
+          confirmPanel.classList.add('flex');
+        }
+      }
+
+      statePills.forEach((pill) => {
+        pill.addEventListener('click', () => setState(pill.dataset.state));
+      });
+
+      document.querySelectorAll('[data-action="restore-populated"]').forEach((btn) => {
+        btn.addEventListener('click', () => setState('populated'));
+      });
+
+      document.querySelectorAll('[data-action="retry-save"]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (validateForm()) {
+            setState('success');
+          } else {
+            bannerValidation.classList.remove('hidden');
+            errorToast.classList.remove('hidden');
+          }
+        });
+      });
+
+      saveBtn.addEventListener('click', function () {
+        if (!validateForm()) {
+          bannerValidation.classList.remove('hidden');
+          errorToast.classList.remove('hidden');
+          return;
+        }
+        bannerValidation.classList.add('hidden');
+        errorToast.classList.add('hidden');
+        errorMsg.classList.add('hidden');
+        confirmPanel.classList.remove('hidden');
+        confirmPanel.classList.add('flex');
+      });
+
+      [closeBtn, cancelBtn].forEach((btn) => {
+        btn.addEventListener('click', function () {
+          confirmPanel.classList.add('hidden');
+          confirmPanel.classList.remove('flex');
+        });
+      });
+
+      applyBtn.addEventListener('click', function () {
+        const note = auditNote.value.trim();
+        if (!note) {
+          errorMsg.classList.remove('hidden');
+          return;
+        }
+        errorMsg.classList.add('hidden');
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">Nov 27, 2026 · 02:21</td>
+          <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Elena Vance</td>
+          <td class="px-4 py-3 font-medium text-primary-navy whitespace-nowrap">Platform Configuration</td>
+          <td class="px-4 py-3 text-text-secondary">${note}</td>
+        `;
+        historyTbody.prepend(row);
+
+        const li = document.createElement('li');
+        li.className = 'p-4 flex flex-col gap-1.5';
+        li.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-title text-title-sm text-primary-navy">Platform Configuration</span>
+            <span class="font-label text-label-sm text-text-secondary tabular-nums">Nov 27, 02:21</span>
+          </div>
+          <p class="font-body text-body-sm text-text-secondary">${note}</p>
+          <span class="font-label text-label-sm text-primary-navy">By Elena Vance</span>
+        `;
+        historyMobile.prepend(li);
+
+        auditNote.value = '';
+        setState('success');
+      });
+
+      dismissToastBtn.addEventListener('click', () => toast.classList.add('hidden'));
+      dismissErrorToastBtn.addEventListener('click', () => errorToast.classList.add('hidden'));
+    })();
+  </script>
+
+
+</body></html>

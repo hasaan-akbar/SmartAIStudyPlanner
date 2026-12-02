@@ -1,0 +1,716 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Availability — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Onboarding Top Bar (Shell Parity with AcademicProfileStep & SubjectsSetupStep) -->
+    <header class="bg-surface border-b border-border">
+      <div class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 text-primary-navy">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-navy text-on-primary-navy shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Smart AI Study Planner</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-3">
+          <span class="font-label text-label-md text-text-secondary tabular-nums">Step 4 of 4 · Weekly Availability</span>
+          <div class="w-32 h-1.5 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Onboarding setup progress">
+            <div class="h-full bg-primary rounded-full" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <a href="#dashboard" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+          Skip for now
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Wizard Content -->
+    <main class="flex-1 py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-[1120px] mx-auto flex flex-col gap-6">
+
+        <!-- 4-Step Visual Stepper -->
+        <nav aria-label="Setup steps" class="bg-surface border border-border rounded-md px-4 py-3">
+          <ol class="grid grid-cols-4 gap-2">
+            <li class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-soft-teal text-primary-navy flex items-center justify-center shrink-0" aria-label="Completed">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-md text-primary-navy truncate">Profile</span>
+            </li>
+            <li class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-soft-teal text-primary-navy flex items-center justify-center shrink-0" aria-label="Completed">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-md text-primary-navy truncate">Subjects</span>
+            </li>
+            <li class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-soft-teal text-primary-navy flex items-center justify-center shrink-0" aria-label="Completed">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-md text-primary-navy truncate">Deadlines</span>
+            </li>
+            <li class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0 tabular-nums">4</span>
+              <span class="font-label text-label-md text-primary-navy truncate">Availability</span>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Page Heading + Weekly Capacity Summary -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">Step 4 of 4</span>
+            <h1 class="font-headline text-headline-md text-primary-navy">Configure your weekly study availability</h1>
+            <p class="font-body text-body-md text-text-secondary max-w-2xl text-pretty">
+              Set the time windows when you are free to study each day and your daily study capacity. Overlapping or invalid intervals are flagged automatically.
+            </p>
+          </div>
+
+          <div class="bg-surface border border-border rounded-md px-4 py-3 flex items-center gap-5 shrink-0">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-text-secondary">Active days</span>
+              <span id="summary-active-days" class="font-headline text-title-md text-primary-navy tabular-nums">6 / 7 days</span>
+            </div>
+            <div class="w-px h-8 bg-border" aria-hidden="true"></div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-text-secondary">Weekly capacity</span>
+              <span id="summary-weekly-hours" class="font-headline text-title-md text-primary tabular-nums">20.0 hrs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved / Continue Feedback Banner -->
+        <div id="step-status-banner" class="hidden p-3.5 rounded bg-soft-green text-on-soft-green flex items-center gap-2.5" role="status">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+          <span id="step-status-text" class="font-body text-body-sm font-medium">Weekly availability saved. Generating your personalized study workspace...</span>
+        </div>
+
+        <!-- Visual Weekly Overview Timetable (Desktop Grid) -->
+        <section class="hidden lg:flex flex-col gap-3 bg-surface border border-border rounded-md p-5" aria-labelledby="overview-heading">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+              <h2 id="overview-heading" class="font-headline text-title-md text-primary-navy">Visual weekly overview</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-md">07:00 – 23:00</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-text-secondary">
+                <span class="w-3 h-3 rounded-sm bg-soft-teal border border-primary inline-block" aria-hidden="true"></span>
+                Available study window
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-text-secondary">
+                <span class="w-3 h-3 rounded-sm bg-soft-red border border-error inline-block" aria-hidden="true"></span>
+                Conflict / Invalid
+              </span>
+            </div>
+          </div>
+
+          <div id="visual-timetable" class="border border-border rounded overflow-hidden">
+            <!-- Rendered dynamically by script -->
+          </div>
+        </section>
+
+        <!-- Mobile Day Selector Tabs (Simplified day-by-day layout on mobile) -->
+        <div class="lg:hidden flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-primary-navy">Select day to configure</span>
+            <button type="button" id="mobile-show-all-btn" class="font-label text-label-md text-primary hover:text-primary-navy transition-colors duration-state-change">
+              Show all days
+            </button>
+          </div>
+          <div id="mobile-day-tabs" class="grid grid-cols-7 gap-1.5" role="tablist" aria-label="Days of the week">
+            <!-- Populated by script -->
+          </div>
+        </div>
+
+        <!-- Structured Timetable Configuration Table / Grid (Mon–Sun) -->
+        <section class="bg-surface border border-border rounded-md overflow-hidden" aria-labelledby="schedule-config-heading">
+          <div class="px-5 py-4 border-b border-border flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <h2 id="schedule-config-heading" class="font-headline text-title-md text-primary-navy">Daily availability &amp; study capacity</h2>
+            </div>
+            <button type="button" id="reset-defaults-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-surface font-label text-label-md text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+              <span>Reset defaults</span>
+            </button>
+          </div>
+
+          <!-- Desktop Column Headers -->
+          <div class="hidden lg:grid lg:grid-cols-12 gap-4 px-5 py-2.5 bg-surface-subtle border-b border-border">
+            <div class="col-span-3 font-label text-label-md text-text-secondary">Day &amp; Status</div>
+            <div class="col-span-6 font-label text-label-md text-text-secondary">Available Time Windows</div>
+            <div class="col-span-3 font-label text-label-md text-text-secondary text-right">Daily Study Capacity</div>
+          </div>
+
+          <!-- Monday to Sunday Rows -->
+          <div id="days-container" class="divide-y divide-border">
+            <!-- Rendered dynamically by script -->
+          </div>
+        </section>
+
+        <!-- Form-level Validation Alert -->
+        <div id="form-error-banner" class="hidden p-3.5 rounded bg-soft-red text-on-soft-red flex items-center gap-2.5" role="alert">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+          <span id="form-error-text" class="font-body text-body-sm font-medium">Please resolve the highlighted time range conflicts before continuing.</span>
+        </div>
+
+        <!-- Wizard Footer Actions -->
+        <div class="bg-surface border border-border rounded-md px-6 py-4 flex items-center justify-between gap-4">
+          <button type="button" id="back-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-surface border border-border font-label text-label-lg text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back</span>
+          </button>
+
+          <button type="button" id="continue-btn" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-navy transition-colors duration-state-change">
+            <span>Continue</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_SCHEDULE = [
+        {
+          key: 'mon', label: 'Monday', short: 'Mon', available: true, capacity: 3.5,
+          windows: [{ start: '09:00', end: '11:30' }, { start: '18:30', end: '20:30' }]
+        },
+        {
+          key: 'tue', label: 'Tuesday', short: 'Tue', available: true, capacity: 3.0,
+          windows: [{ start: '14:00', end: '17:30' }]
+        },
+        {
+          key: 'wed', label: 'Wednesday', short: 'Wed', available: true, capacity: 3.5,
+          windows: [{ start: '09:00', end: '11:00' }, { start: '19:00', end: '21:00' }]
+        },
+        {
+          key: 'thu', label: 'Thursday', short: 'Thu', available: true, capacity: 3.0,
+          windows: [{ start: '15:00', end: '18:30' }]
+        },
+        {
+          key: 'fri', label: 'Friday', short: 'Fri', available: true, capacity: 3.0,
+          windows: [{ start: '10:00', end: '13:30' }]
+        },
+        {
+          key: 'sat', label: 'Saturday', short: 'Sat', available: true, capacity: 4.0,
+          windows: [{ start: '10:00', end: '14:30' }]
+        },
+        {
+          key: 'sun', label: 'Sunday', short: 'Sun', available: false, capacity: 0,
+          windows: []
+        }
+      ];
+
+      let schedule = cloneSchedule(DEFAULT_SCHEDULE);
+      let activeMobileDay = 'mon';
+      let mobileShowAll = false;
+
+      const daysContainer = document.getElementById('days-container');
+      const mobileTabsEl = document.getElementById('mobile-day-tabs');
+      const mobileShowAllBtn = document.getElementById('mobile-show-all-btn');
+      const visualTimetableEl = document.getElementById('visual-timetable');
+      const summaryDaysEl = document.getElementById('summary-active-days');
+      const summaryHoursEl = document.getElementById('summary-weekly-hours');
+      const formErrorBanner = document.getElementById('form-error-banner');
+      const formErrorText = document.getElementById('form-error-text');
+      const statusBanner = document.getElementById('step-status-banner');
+      const statusText = document.getElementById('step-status-text');
+
+      function cloneSchedule(src) {
+        return src.map(function (d) {
+          return {
+            key: d.key,
+            label: d.label,
+            short: d.short,
+            available: d.available,
+            capacity: d.capacity,
+            windows: d.windows.map(function (w) { return { start: w.start, end: w.end }; })
+          };
+        });
+      }
+
+      function toMinutes(timeStr) {
+        if (!timeStr || timeStr.indexOf(':') === -1) return NaN;
+        const parts = timeStr.split(':');
+        return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+      }
+
+      function validateDay(day) {
+        const errors = [];
+        const invalidIndices = {};
+
+        if (!day.available) {
+          return { errors: [], invalidIndices: {}, totalWindowHours: 0 };
+        }
+
+        if (day.windows.length === 0) {
+          errors.push('Add at least one time window or mark ' + day.label + ' unavailable.');
+          return { errors: errors, invalidIndices: {}, totalWindowHours: 0 };
+        }
+
+        let totalMins = 0;
+        const parsed = day.windows.map(function (w, idx) {
+          const s = toMinutes(w.start);
+          const e = toMinutes(w.end);
+          if (isNaN(s) || isNaN(e) || e <= s) {
+            invalidIndices[idx] = true;
+            errors.push('Window ' + (idx + 1) + ' (' + w.start + ' – ' + w.end + ') must end after it starts.');
+          } else {
+            totalMins += (e - s);
+          }
+          return { idx: idx, s: s, e: e, start: w.start, end: w.end };
+        });
+
+        for (let i = 0; i < parsed.length; i++) {
+          for (let j = i + 1; j < parsed.length; j++) {
+            const a = parsed[i];
+            const b = parsed[j];
+            if (!invalidIndices[a.idx] && !invalidIndices[b.idx]) {
+              if (a.s < b.e && b.s < a.e) {
+                invalidIndices[a.idx] = true;
+                invalidIndices[b.idx] = true;
+                errors.push('Window ' + (a.idx + 1) + ' overlaps with Window ' + (b.idx + 1) + '.');
+              }
+            }
+          }
+        }
+
+        return {
+          errors: errors,
+          invalidIndices: invalidIndices,
+          totalWindowHours: totalMins / 60
+        };
+      }
+
+      function renderSummary() {
+        let activeCount = 0;
+        let weeklyCap = 0;
+        schedule.forEach(function (d) {
+          if (d.available) {
+            activeCount++;
+            weeklyCap += Number(d.capacity || 0);
+          }
+        });
+        summaryDaysEl.textContent = activeCount + ' / 7 days';
+        summaryHoursEl.textContent = weeklyCap.toFixed(1) + ' hrs';
+      }
+
+      function renderVisualTimetable() {
+        const startHour = 7;
+        const endHour = 23;
+        const totalSpan = (endHour - startHour) * 60;
+        const ticks = [7, 10, 13, 16, 19, 22];
+
+        let headerHtml =
+          '<div class="grid grid-cols-8 bg-surface-subtle border-b border-border">' +
+            '<div class="px-3 py-2 font-label text-label-md text-text-secondary">Time</div>';
+        schedule.forEach(function (d) {
+          headerHtml +=
+            '<div class="px-2 py-2 text-center font-label text-label-md ' +
+            (d.available ? 'text-primary-navy' : 'text-text-secondary') +
+            '">' + d.short + '</div>';
+        });
+        headerHtml += '</div>';
+
+        let bodyHtml = '<div class="grid grid-cols-8 bg-surface">';
+        bodyHtml += '<div class="relative h-44 border-r border-border bg-background/50">';
+        ticks.forEach(function (hr) {
+          const topPct = (((hr - startHour) * 60) / totalSpan) * 100;
+          bodyHtml +=
+            '<span class="absolute right-2 -translate-y-1/2 font-label text-label-md text-text-secondary tabular-nums" style="top: ' + topPct + '%;">' +
+              (hr < 10 ? '0' + hr : hr) + ':00' +
+            '</span>';
+        });
+        bodyHtml += '</div>';
+
+        schedule.forEach(function (d) {
+          const v = validateDay(d);
+          bodyHtml += '<div class="relative h-44 border-r last:border-r-0 border-border ' + (d.available ? 'bg-surface' : 'bg-surface-subtle/60') + '">';
+
+          ticks.forEach(function (hr) {
+            const topPct = (((hr - startHour) * 60) / totalSpan) * 100;
+            bodyHtml += '<div class="absolute inset-x-0 border-t border-border/50" style="top: ' + topPct + '%;"></div>';
+          });
+
+          if (!d.available) {
+            bodyHtml +=
+              '<div class="absolute inset-0 flex items-center justify-center">' +
+                '<span class="font-label text-label-md text-text-secondary">Off</span>' +
+              '</div>';
+          } else {
+            d.windows.forEach(function (w, idx) {
+              const s = toMinutes(w.start);
+              const e = toMinutes(w.end);
+              if (isNaN(s) || isNaN(e) || e <= s) return;
+              const clampedS = Math.max(startHour * 60, Math.min(endHour * 60, s));
+              const clampedE = Math.max(startHour * 60, Math.min(endHour * 60, e));
+              if (clampedE <= clampedS) return;
+              const topPct = ((clampedS - startHour * 60) / totalSpan) * 100;
+              const heightPct = ((clampedE - clampedS) / totalSpan) * 100;
+              const isErr = v.invalidIndices[idx];
+              const blockClass = isErr
+                ? 'bg-soft-red border-error text-on-soft-red'
+                : 'bg-soft-teal border-primary text-primary-navy';
+
+              bodyHtml +=
+                '<div class="absolute inset-x-1 rounded-sm border px-1 py-0.5 overflow-hidden ' + blockClass + '" style="top: ' + topPct + '%; height: ' + heightPct + '%;">' +
+                  '<span class="block font-label text-label-md leading-tight truncate tabular-nums">' + w.start + '</span>' +
+                '</div>';
+            });
+          }
+
+          bodyHtml += '</div>';
+        });
+
+        bodyHtml += '</div>';
+        visualTimetableEl.innerHTML = headerHtml + bodyHtml;
+      }
+
+      function renderMobileTabs() {
+        mobileTabsEl.innerHTML = schedule.map(function (d) {
+          const isSelected = !mobileShowAll && activeMobileDay === d.key;
+          const v = validateDay(d);
+          const hasErr = v.errors.length > 0;
+          let cls = 'py-2 px-1 rounded border font-label text-label-md text-center transition-colors duration-state-change ';
+          if (isSelected) {
+            cls += 'bg-primary text-on-primary border-primary';
+          } else if (hasErr) {
+            cls += 'bg-soft-red text-on-soft-red border-error';
+          } else if (!d.available) {
+            cls += 'bg-surface-subtle text-text-secondary border-border';
+          } else {
+            cls += 'bg-surface text-primary-navy border-border';
+          }
+          return (
+            '<button type="button" role="tab" aria-selected="' + isSelected + '" data-mobile-day="' + d.key + '" class="' + cls + '">' +
+              d.short +
+            '</button>'
+          );
+        }).join('');
+
+        mobileShowAllBtn.textContent = mobileShowAll ? 'Day-by-day view' : 'Show all days';
+      }
+
+      function renderDays() {
+        daysContainer.innerHTML = schedule.map(function (d) {
+          const v = validateDay(d);
+          const hiddenOnMobile = (!mobileShowAll && activeMobileDay !== d.key) ? 'hidden lg:grid' : 'grid';
+
+          let windowsHtml = '';
+          if (!d.available) {
+            windowsHtml =
+              '<div class="flex items-center gap-2 py-2 px-3 rounded bg-surface-subtle text-text-secondary">' +
+                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">event_busy</span>' +
+                '<span class="font-body text-body-sm">Marked unavailable — no study blocks will be scheduled.</span>' +
+              '</div>';
+          } else {
+            windowsHtml = '<div class="flex flex-col gap-2">';
+            d.windows.forEach(function (w, idx) {
+              const isInvalid = !!v.invalidIndices[idx];
+              const inputBorder = isInvalid ? 'border-error bg-soft-red/30' : 'border-border bg-surface';
+              windowsHtml +=
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<div class="flex items-center gap-1.5">' +
+                    '<label class="sr-only" for="' + d.key + '-start-' + idx + '">Start time</label>' +
+                    '<input id="' + d.key + '-start-' + idx + '" type="time" value="' + w.start + '" data-day="' + d.key + '" data-idx="' + idx + '" data-field="start" class="h-9 px-2.5 rounded border ' + inputBorder + ' font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">' +
+                    '<span class="font-body text-body-sm text-text-secondary">to</span>' +
+                    '<label class="sr-only" for="' + d.key + '-end-' + idx + '">End time</label>' +
+                    '<input id="' + d.key + '-end-' + idx + '" type="time" value="' + w.end + '" data-day="' + d.key + '" data-idx="' + idx + '" data-field="end" class="h-9 px-2.5 rounded border ' + inputBorder + ' font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">' +
+                  '</div>' +
+                  '<button type="button" data-action="remove-window" data-day="' + d.key + '" data-idx="' + idx + '" aria-label="Remove window ' + (idx + 1) + ' on ' + d.label + '" class="p-1.5 rounded text-text-secondary hover:text-error hover:bg-soft-red/50 transition-colors duration-state-change">' +
+                    '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>' +
+                  '</button>' +
+                '</div>';
+            });
+
+            windowsHtml +=
+              '<div>' +
+                '<button type="button" data-action="add-window" data-day="' + d.key + '" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-navy transition-colors duration-state-change">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>' +
+                  '<span>Add time window</span>' +
+                '</button>' +
+              '</div>';
+
+            if (v.errors.length > 0) {
+              windowsHtml +=
+                '<div class="flex flex-col gap-0.5 pt-1" role="alert">' +
+                  v.errors.map(function (err) {
+                    return '<p class="font-body text-body-sm text-error">' + err + '</p>';
+                  }).join('') +
+                '</div>';
+            }
+
+            windowsHtml += '</div>';
+          }
+
+          const capacityHtml = !d.available
+            ? '<span class="font-body text-body-sm text-text-secondary">0 hrs / day</span>'
+            : '<div class="flex items-center lg:justify-end gap-2">' +
+                '<label for="' + d.key + '-cap" class="font-body text-body-sm text-text-secondary">Max</label>' +
+                '<input id="' + d.key + '-cap" type="number" min="0.5" max="12" step="0.5" value="' + d.capacity + '" data-action="capacity" data-day="' + d.key + '" class="w-16 h-9 px-2 text-center rounded border border-border bg-surface font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">' +
+                '<span class="font-body text-body-sm text-text-secondary">hrs/day</span>' +
+              '</div>';
+
+          return (
+            '<div class="' + hiddenOnMobile + ' lg:grid-cols-12 gap-4 px-5 py-4 items-start">' +
+              '<div class="lg:col-span-3 flex items-center justify-between lg:flex-col lg:items-start gap-2">' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="font-headline text-title-sm text-primary-navy">' + d.label + '</span>' +
+                  (d.available
+                    ? '<span class="px-2 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-md tabular-nums">' + v.totalWindowHours.toFixed(1) + 'h free</span>'
+                    : '<span class="px-2 py-0.5 rounded-full bg-surface-subtle text-text-secondary font-label text-label-md">Unavailable</span>') +
+                '</div>' +
+                '<label class="inline-flex items-center gap-2 cursor-pointer">' +
+                  '<input type="checkbox" data-action="toggle-day" data-day="' + d.key + '" ' + (d.available ? '' : 'checked') + ' class="rounded border-border text-primary focus:ring-primary">' +
+                  '<span class="font-body text-body-sm text-text-secondary">Mark unavailable</span>' +
+                '</label>' +
+              '</div>' +
+              '<div class="lg:col-span-6">' + windowsHtml + '</div>' +
+              '<div class="lg:col-span-3 flex flex-col lg:items-end gap-1">' + capacityHtml + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderAll() {
+        renderSummary();
+        renderVisualTimetable();
+        renderMobileTabs();
+        renderDays();
+      }
+
+      function findDay(key) {
+        return schedule.find(function (d) { return d.key === key; });
+      }
+
+      daysContainer.addEventListener('change', function (e) {
+        const target = e.target;
+        const dayKey = target.getAttribute('data-day');
+        if (!dayKey) return;
+        const day = findDay(dayKey);
+        if (!day) return;
+
+        const action = target.getAttribute('data-action');
+        if (action === 'toggle-day') {
+          day.available = !target.checked;
+          if (day.available && day.windows.length === 0) {
+            day.windows.push({ start: '10:00', end: '13:00' });
+            day.capacity = 3.0;
+          }
+          renderAll();
+        } else if (action === 'capacity') {
+          const val = parseFloat(target.value);
+          day.capacity = isNaN(val) ? 1 : Math.max(0.5, Math.min(12, val));
+          renderSummary();
+        } else if (target.hasAttribute('data-field')) {
+          const idx = parseInt(target.getAttribute('data-idx'), 10);
+          const field = target.getAttribute('data-field');
+          if (day.windows[idx]) {
+            day.windows[idx][field] = target.value;
+            formErrorBanner.classList.add('hidden');
+            renderAll();
+          }
+        }
+      });
+
+      daysContainer.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const dayKey = btn.getAttribute('data-day');
+        const day = findDay(dayKey);
+        if (!day) return;
+
+        if (action === 'add-window') {
+          const last = day.windows[day.windows.length - 1];
+          let nextStart = '18:00';
+          let nextEnd = '20:00';
+          if (last && last.end) {
+            const endMins = toMinutes(last.end);
+            if (!isNaN(endMins) && endMins + 120 <= 23 * 60) {
+              const sH = Math.floor((endMins + 60) / 60);
+              const eH = Math.min(23, sH + 2);
+              nextStart = (sH < 10 ? '0' + sH : sH) + ':00';
+              nextEnd = (eH < 10 ? '0' + eH : eH) + ':00';
+            }
+          }
+          day.windows.push({ start: nextStart, end: nextEnd });
+          formErrorBanner.classList.add('hidden');
+          renderAll();
+        } else if (action === 'remove-window') {
+          const idx = parseInt(btn.getAttribute('data-idx'), 10);
+          day.windows.splice(idx, 1);
+          formErrorBanner.classList.add('hidden');
+          renderAll();
+        }
+      });
+
+      mobileTabsEl.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-mobile-day]');
+        if (!btn) return;
+        activeMobileDay = btn.getAttribute('data-mobile-day');
+        mobileShowAll = false;
+        renderMobileTabs();
+        renderDays();
+      });
+
+      mobileShowAllBtn.addEventListener('click', function () {
+        mobileShowAll = !mobileShowAll;
+        renderMobileTabs();
+        renderDays();
+      });
+
+      document.getElementById('reset-defaults-btn').addEventListener('click', function () {
+        schedule = cloneSchedule(DEFAULT_SCHEDULE);
+        formErrorBanner.classList.add('hidden');
+        statusBanner.classList.add('hidden');
+        renderAll();
+      });
+
+      document.getElementById('back-btn').addEventListener('click', function () {
+        formErrorBanner.classList.add('hidden');
+        statusBanner.classList.remove('hidden');
+        statusText.textContent = 'Returning to Step 3: Deadlines & Exams...';
+      });
+
+      document.getElementById('continue-btn').addEventListener('click', function () {
+        let hasErrors = false;
+        let activeDays = 0;
+
+        schedule.forEach(function (d) {
+          if (d.available) activeDays++;
+          const v = validateDay(d);
+          if (v.errors.length > 0) hasErrors = true;
+        });
+
+        if (activeDays === 0) {
+          formErrorBanner.classList.remove('hidden');
+          formErrorText.textContent = 'Mark at least one day available to generate your weekly study plan.';
+          statusBanner.classList.add('hidden');
+          return;
+        }
+
+        if (hasErrors) {
+          formErrorBanner.classList.remove('hidden');
+          formErrorText.textContent = 'Please resolve the highlighted overlapping or invalid time intervals before continuing.';
+          statusBanner.classList.add('hidden');
+          return;
+        }
+
+        formErrorBanner.classList.add('hidden');
+        statusBanner.classList.remove('hidden');
+        statusText.textContent = 'Weekly availability saved (' + activeDays + ' active days). Preparing your study workspace...';
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

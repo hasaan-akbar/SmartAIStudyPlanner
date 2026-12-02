@@ -1,0 +1,704 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Subjects — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity with StudentWorkspaceDashboard) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">
+            ES
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">My Subjects</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Fall Semester 2026 · Week 11</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- UI State Preview Switcher (Populated / Loading / Empty) -->
+          <div class="hidden md:inline-flex p-0.5 rounded bg-background border border-border" role="tablist" aria-label="Subject list state preview">
+            <button type="button" data-view-state="populated" class="state-btn px-2.5 py-1 rounded font-label text-label-md bg-primary text-on-primary">Populated</button>
+            <button type="button" data-view-state="loading" class="state-btn px-2.5 py-1 rounded font-label text-label-md text-text-secondary hover:text-primary-navy">Loading</button>
+            <button type="button" data-view-state="empty" class="state-btn px-2.5 py-1 rounded font-label text-label-md text-text-secondary hover:text-primary-navy">Empty</button>
+          </div>
+
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Page Title, Academic Summary & Add Subject CTA -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-primary-navy">My Subjects</h1>
+            <p id="academic-summary-line" class="font-body text-body-md text-text-secondary tabular-nums">
+              4 active courses · 21.0 hrs/week study target · 2 archived from prior terms
+            </p>
+          </div>
+
+          <button id="open-add-modal-btn" type="button" class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-navy transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Add Subject</span>
+          </button>
+        </section>
+
+        <!-- Search & Active/Archived Filter Bar -->
+        <section class="bg-surface border border-border rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" aria-label="Search and filter subjects">
+          <!-- Search Input -->
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <label for="subject-search" class="sr-only">Search subjects by name or code</label>
+            <input id="subject-search" type="search" placeholder="Search subjects by name or code..." class="w-full h-9 pl-9 pr-3 rounded border border-border bg-background font-body text-body-sm text-on-surface placeholder:text-text-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <!-- Active / Archived Filter Pills -->
+          <div class="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Filter subjects by status">
+            <button type="button" data-status-filter="active" class="status-filter-btn h-9 px-3 rounded bg-primary text-on-primary font-label text-label-md tabular-nums">Active (4)</button>
+            <button type="button" data-status-filter="archived" class="status-filter-btn h-9 px-3 rounded bg-surface border border-border text-text-secondary hover:text-primary-navy font-label text-label-md tabular-nums">Archived (2)</button>
+            <button type="button" data-status-filter="all" class="status-filter-btn h-9 px-3 rounded bg-surface border border-border text-text-secondary hover:text-primary-navy font-label text-label-md tabular-nums">All (6)</button>
+          </div>
+        </section>
+
+        <!-- POPULATED STATE: Structured Subjects Table -->
+        <section id="subjects-table-section" class="bg-surface border border-border rounded-md overflow-hidden" aria-label="Subjects list">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-text-secondary whitespace-nowrap">Subject</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-text-secondary whitespace-nowrap">Difficulty</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-text-secondary whitespace-nowrap">Target Hours</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-text-secondary whitespace-nowrap">Term Progress</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-text-secondary text-right whitespace-nowrap">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="subjects-tbody" class="divide-y divide-border">
+                <!-- Populated dynamically by script -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- LOADING STATE: Skeleton Table -->
+        <section id="subjects-loading-section" class="hidden bg-surface border border-border rounded-md overflow-hidden" aria-label="Loading subjects">
+          <div class="divide-y divide-border">
+            <div class="px-5 py-4 flex items-center justify-between gap-4 animate-pulse">
+              <div class="flex items-center gap-3 w-1/3">
+                <span class="w-1.5 h-8 rounded-full bg-surface-subtle"></span>
+                <div class="flex flex-col gap-1.5 flex-1">
+                  <span class="h-4 w-40 rounded bg-surface-subtle"></span>
+                  <span class="h-3 w-20 rounded bg-surface-subtle"></span>
+                </div>
+              </div>
+              <span class="h-5 w-20 rounded-full bg-surface-subtle"></span>
+              <span class="h-4 w-16 rounded bg-surface-subtle"></span>
+              <span class="h-2.5 w-32 rounded-full bg-surface-subtle"></span>
+              <span class="h-7 w-24 rounded bg-surface-subtle"></span>
+            </div>
+            <div class="px-5 py-4 flex items-center justify-between gap-4 animate-pulse">
+              <div class="flex items-center gap-3 w-1/3">
+                <span class="w-1.5 h-8 rounded-full bg-surface-subtle"></span>
+                <div class="flex flex-col gap-1.5 flex-1">
+                  <span class="h-4 w-48 rounded bg-surface-subtle"></span>
+                  <span class="h-3 w-16 rounded bg-surface-subtle"></span>
+                </div>
+              </div>
+              <span class="h-5 w-24 rounded-full bg-surface-subtle"></span>
+              <span class="h-4 w-16 rounded bg-surface-subtle"></span>
+              <span class="h-2.5 w-32 rounded-full bg-surface-subtle"></span>
+              <span class="h-7 w-24 rounded bg-surface-subtle"></span>
+            </div>
+            <div class="px-5 py-4 flex items-center justify-between gap-4 animate-pulse">
+              <div class="flex items-center gap-3 w-1/3">
+                <span class="w-1.5 h-8 rounded-full bg-surface-subtle"></span>
+                <div class="flex flex-col gap-1.5 flex-1">
+                  <span class="h-4 w-36 rounded bg-surface-subtle"></span>
+                  <span class="h-3 w-24 rounded-full bg-surface-subtle"></span>
+                </div>
+              </div>
+              <span class="h-5 w-20 rounded-full bg-surface-subtle"></span>
+              <span class="h-4 w-16 rounded bg-surface-subtle"></span>
+              <span class="h-2.5 w-32 rounded-full bg-surface-subtle"></span>
+              <span class="h-7 w-24 rounded bg-surface-subtle"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- EMPTY STATE -->
+        <section id="subjects-empty-section" class="hidden bg-surface border border-border rounded-md p-10 flex flex-col items-center text-center gap-4" aria-labelledby="empty-subjects-heading">
+          <span class="w-12 h-12 rounded-full bg-soft-teal text-primary-navy flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+          </span>
+          <div class="flex flex-col gap-1 max-w-md">
+            <h2 id="empty-subjects-heading" class="font-headline text-title-md text-primary-navy">No subjects match this view</h2>
+            <p id="empty-subjects-desc" class="font-body text-body-sm text-text-secondary">
+              Add a course to start tracking weekly target hours and topic progress, or clear your search filter.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <button id="empty-add-btn" type="button" class="inline-flex items-center gap-1.5 h-9 px-4 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-navy transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span>Add Subject</span>
+            </button>
+            <button id="empty-restore-btn" type="button" class="inline-flex items-center gap-1.5 h-9 px-4 rounded bg-surface border border-border font-label text-label-md text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change">
+              <span>Show sample subjects</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Subject Modal -->
+  <div id="subject-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-primary-navy/40" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-md bg-surface border border-border rounded-md p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between pb-3 border-b border-border">
+        <h2 id="modal-title" class="font-headline text-title-md text-primary-navy">Add Subject</h2>
+        <button id="close-modal-btn" type="button" aria-label="Close dialog" class="p-1.5 rounded text-text-secondary hover:text-primary-navy hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="modal-subject-form" novalidate class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="m-name" class="font-label text-label-md text-on-surface">Subject name <span class="text-error">*</span></label>
+          <input id="m-name" type="text" required placeholder="e.g., Operating Systems" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          <p id="m-err-name" class="hidden font-body text-body-sm text-error">Please enter a subject name.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="m-code" class="font-label text-label-md text-on-surface">Code (optional)</label>
+            <input id="m-code" type="text" placeholder="e.g., CS 451" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="m-hours" class="font-label text-label-md text-on-surface">Target hrs/wk</label>
+            <input id="m-hours" type="number" min="1" max="30" step="0.5" value="5" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="m-diff" class="font-label text-label-md text-on-surface">Difficulty level</label>
+          <select id="m-diff" class="w-full h-10 px-3 rounded border border-border bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="Standard">Standard</option>
+            <option value="Challenging" selected>Challenging</option>
+            <option value="Intensive">Intensive</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Subject color</span>
+          <div class="flex items-center gap-2.5">
+            <label class="cursor-pointer"><input type="radio" name="mColor" value="teal" checked class="sr-only peer"><span class="block w-7 h-7 rounded-full peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-primary" style="background-color: #0F766E;"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="mColor" value="navy" class="sr-only peer"><span class="block w-7 h-7 rounded-full peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-primary" style="background-color: #14243A;"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="mColor" value="amber" class="sr-only peer"><span class="block w-7 h-7 rounded-full peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-primary" style="background-color: #D97706;"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="mColor" value="green" class="sr-only peer"><span class="block w-7 h-7 rounded-full peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-primary" style="background-color: #15803D;"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="mColor" value="indigo" class="sr-only peer"><span class="block w-7 h-7 rounded-full peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-primary" style="background-color: #4338CA;"></span></label>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-border">
+          <button id="cancel-modal-btn" type="button" class="h-9 px-4 rounded bg-surface border border-border font-label text-label-md text-primary-navy hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" id="save-modal-btn" class="h-9 px-4 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-navy">Save Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var COLOR_MAP = {
+        teal: '#0F766E',
+        navy: '#14243A',
+        amber: '#D97706',
+        green: '#15803D',
+        indigo: '#4338CA'
+      };
+
+      var DIFF_STYLE = {
+        Standard: 'bg-surface-subtle text-primary-navy',
+        Challenging: 'bg-soft-amber text-on-soft-amber',
+        Intensive: 'bg-soft-red text-on-soft-red'
+      };
+
+      var subjects = [
+        { id: 's1', name: 'Algorithms & Complexity', code: 'CS 301', difficulty: 'Intensive', hours: 6.0, color: 'teal', progress: 71, topicsDone: 10, topicsTotal: 14, archived: false },
+        { id: 's2', name: 'Database Systems', code: 'CS 340', difficulty: 'Challenging', hours: 5.5, color: 'navy', progress: 67, topicsDone: 8, topicsTotal: 12, archived: false },
+        { id: 's3', name: 'Applied Statistics', code: 'STAT 310', difficulty: 'Standard', hours: 4.5, color: 'green', progress: 90, topicsDone: 9, topicsTotal: 10, archived: false },
+        { id: 's4', name: 'Linear Algebra II', code: 'MATH 240', difficulty: 'Challenging', hours: 5.0, color: 'amber', progress: 55, topicsDone: 6, topicsTotal: 11, archived: false },
+        { id: 's5', name: 'Software Engineering', code: 'CS 320', difficulty: 'Standard', hours: 4.0, color: 'indigo', progress: 100, topicsDone: 12, topicsTotal: 12, archived: true },
+        { id: 's6', name: 'Discrete Mathematics', code: 'MATH 180', difficulty: 'Standard', hours: 4.0, color: 'teal', progress: 100, topicsDone: 10, topicsTotal: 10, archived: true }
+      ];
+
+      var statusFilter = 'active';
+      var searchQuery = '';
+      var viewState = 'populated';
+      var editingId = null;
+
+      var tbody = document.getElementById('subjects-tbody');
+      var tableSection = document.getElementById('subjects-table-section');
+      var loadingSection = document.getElementById('subjects-loading-section');
+      var emptySection = document.getElementById('subjects-empty-section');
+      var summaryLine = document.getElementById('academic-summary-line');
+
+      var modal = document.getElementById('subject-modal');
+      var modalTitle = document.getElementById('modal-title');
+      var mName = document.getElementById('m-name');
+      var mCode = document.getElementById('m-code');
+      var mHours = document.getElementById('m-hours');
+      var mDiff = document.getElementById('m-diff');
+      var mErrName = document.getElementById('m-err-name');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderCountsAndSummary() {
+        var active = subjects.filter(function (s) { return !s.archived; });
+        var archived = subjects.filter(function (s) { return s.archived; });
+        var totalHours = active.reduce(function (sum, s) { return sum + Number(s.hours || 0); }, 0);
+
+        summaryLine.textContent =
+          active.length + ' active ' + (active.length === 1 ? 'course' : 'courses') +
+          ' · ' + totalHours.toFixed(1) + ' hrs/week study target · ' +
+          archived.length + ' archived';
+
+        document.querySelectorAll('.status-filter-btn').forEach(function (btn) {
+          var f = btn.getAttribute('data-status-filter');
+          if (f === 'active') btn.textContent = 'Active (' + active.length + ')';
+          if (f === 'archived') btn.textContent = 'Archived (' + archived.length + ')';
+          if (f === 'all') btn.textContent = 'All (' + subjects.length + ')';
+        });
+      }
+
+      function render() {
+        renderCountsAndSummary();
+
+        if (viewState === 'loading') {
+          tableSection.classList.add('hidden');
+          emptySection.classList.add('hidden');
+          loadingSection.classList.remove('hidden');
+          return;
+        }
+
+        if (viewState === 'empty') {
+          tableSection.classList.add('hidden');
+          loadingSection.classList.add('hidden');
+          emptySection.classList.remove('hidden');
+          return;
+        }
+
+        loadingSection.classList.add('hidden');
+
+        var filtered = subjects.filter(function (s) {
+          if (statusFilter === 'active' && s.archived) return false;
+          if (statusFilter === 'archived' && !s.archived) return false;
+          if (searchQuery) {
+            var q = searchQuery.toLowerCase();
+            var matchName = s.name.toLowerCase().indexOf(q) !== -1;
+            var matchCode = s.code && s.code.toLowerCase().indexOf(q) !== -1;
+            if (!matchName && !matchCode) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          tableSection.classList.add('hidden');
+          emptySection.classList.remove('hidden');
+          return;
+        }
+
+        emptySection.classList.add('hidden');
+        tableSection.classList.remove('hidden');
+
+        tbody.innerHTML = filtered.map(function (s) {
+          var hex = COLOR_MAP[s.color] || COLOR_MAP.teal;
+          var diffCls = DIFF_STYLE[s.difficulty] || DIFF_STYLE.Standard;
+          var codeBadge = s.code
+            ? '<span class="px-2 py-0.5 rounded bg-surface-subtle text-text-secondary font-label text-label-md">' + escapeHtml(s.code) + '</span>'
+            : '';
+          var archivedBadge = s.archived
+            ? '<span class="px-2 py-0.5 rounded-full bg-surface-subtle text-text-secondary font-label text-label-md">Archived</span>'
+            : '';
+
+          var progressHtml = (s.progress !== null && s.topicsTotal > 0)
+            ? '<div class="flex flex-col gap-1 min-w-[140px]">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="font-body text-body-sm text-text-secondary tabular-nums">' + s.topicsDone + '/' + s.topicsTotal + ' topics</span>' +
+                  '<span class="font-label text-label-md text-primary-navy tabular-nums">' + s.progress + '%</span>' +
+                '</div>' +
+                '<div class="w-full h-1.5 rounded-full bg-surface-subtle overflow-hidden">' +
+                  '<div class="h-full rounded-full" style="width: ' + s.progress + '%; background-color: ' + hex + ';"></div>' +
+                '</div>' +
+              '</div>'
+            : '<span class="font-body text-body-sm text-text-secondary">No sessions logged yet</span>';
+
+          return (
+            '<tr class="hover:bg-background/60 transition-colors duration-state-change">' +
+              '<td class="px-5 py-3.5">' +
+                '<div class="flex items-center gap-3">' +
+                  '<span class="w-1.5 h-8 rounded-full shrink-0" style="background-color: ' + hex + ';" aria-hidden="true"></span>' +
+                  '<div class="flex flex-col gap-0.5">' +
+                    '<div class="flex items-center gap-2 flex-wrap">' +
+                      '<span class="font-headline text-title-sm text-primary-navy">' + escapeHtml(s.name) + '</span>' +
+                      codeBadge +
+                      archivedBadge +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</td>' +
+              '<td class="px-4 py-3.5 whitespace-nowrap">' +
+                '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-md ' + diffCls + '">' + escapeHtml(s.difficulty) + '</span>' +
+              '</td>' +
+              '<td class="px-4 py-3.5 whitespace-nowrap font-body text-body-md text-primary-navy tabular-nums">' + Number(s.hours).toFixed(1) + ' hrs/wk</td>' +
+              '<td class="px-4 py-3.5">' + progressHtml + '</td>' +
+              '<td class="px-5 py-3.5 text-right whitespace-nowrap">' +
+                '<div class="inline-flex items-center gap-1">' +
+                  '<button type="button" data-action="edit" data-id="' + s.id + '" aria-label="Edit ' + escapeHtml(s.name) + '" class="p-1.5 rounded text-text-secondary hover:text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change">' +
+                    '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>' +
+                  '</button>' +
+                  '<button type="button" data-action="archive" data-id="' + s.id + '" aria-label="' + (s.archived ? 'Restore ' : 'Archive ') + escapeHtml(s.name) + '" title="' + (s.archived ? 'Restore' : 'Archive') + '" class="p-1.5 rounded text-text-secondary hover:text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change">' +
+                    '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">' + (s.archived ? 'unarchive' : 'archive') + '</span>' +
+                  '</button>' +
+                  '<button type="button" data-action="delete" data-id="' + s.id + '" aria-label="Delete ' + escapeHtml(s.name) + '" class="p-1.5 rounded text-text-secondary hover:text-error hover:bg-soft-red/50 transition-colors duration-state-change">' +
+                    '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>' +
+                  '</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function openModal(subject) {
+        editingId = subject ? subject.id : null;
+        modalTitle.textContent = subject ? 'Edit Subject' : 'Add Subject';
+        mName.value = subject ? subject.name : '';
+        mCode.value = subject ? (subject.code || '') : '';
+        mHours.value = subject ? subject.hours : 5;
+        mDiff.value = subject ? subject.difficulty : 'Challenging';
+        var col = subject ? subject.color : 'teal';
+        var radio = document.querySelector('input[name="mColor"][value="' + col + '"]');
+        if (radio) radio.checked = true;
+        mErrName.classList.add('hidden');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        mName.focus();
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('open-add-modal-btn').addEventListener('click', function () { openModal(null); });
+      document.getElementById('empty-add-btn').addEventListener('click', function () { openModal(null); });
+      document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+
+      document.getElementById('modal-subject-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = mName.value.trim();
+        if (!name) {
+          mErrName.classList.remove('hidden');
+          return;
+        }
+        var code = mCode.value.trim();
+        var hours = parseFloat(mHours.value) || 4;
+        var diff = mDiff.value;
+        var color = document.querySelector('input[name="mColor"]:checked').value;
+
+        if (editingId) {
+          subjects = subjects.map(function (s) {
+            if (s.id === editingId) {
+              return Object.assign({}, s, { name: name, code: code, hours: hours, difficulty: diff, color: color });
+            }
+            return s;
+          });
+        } else {
+          subjects.unshift({
+            id: 's-' + Date.now(),
+            name: name,
+            code: code,
+            difficulty: diff,
+            hours: hours,
+            color: color,
+            progress: null,
+            topicsDone: 0,
+            topicsTotal: 0,
+            archived: false
+          });
+          viewState = 'populated';
+          statusFilter = 'active';
+        }
+        closeModal();
+        render();
+      });
+
+      tbody.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-id');
+        var action = btn.getAttribute('data-action');
+        if (action === 'edit') {
+          var item = subjects.find(function (s) { return s.id === id; });
+          if (item) openModal(item);
+        } else if (action === 'archive') {
+          subjects = subjects.map(function (s) {
+            if (s.id === id) return Object.assign({}, s, { archived: !s.archived });
+            return s;
+          });
+          render();
+        } else if (action === 'delete') {
+          subjects = subjects.filter(function (s) { return s.id !== id; });
+          render();
+        }
+      });
+
+      document.getElementById('subject-search').addEventListener('input', function (e) {
+        searchQuery = e.target.value.trim();
+        render();
+      });
+
+      document.querySelectorAll('.status-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          statusFilter = btn.getAttribute('data-status-filter');
+          document.querySelectorAll('.status-filter-btn').forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface', 'border', 'border-border', 'text-text-secondary');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('bg-surface', 'border', 'border-border', 'text-text-secondary');
+          render();
+        });
+      });
+
+      document.querySelectorAll('.state-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          viewState = btn.getAttribute('data-view-state');
+          document.querySelectorAll('.state-btn').forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('text-text-secondary');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('text-text-secondary');
+          render();
+        });
+      });
+
+      document.getElementById('empty-restore-btn').addEventListener('click', function () {
+        viewState = 'populated';
+        searchQuery = '';
+        document.getElementById('subject-search').value = '';
+        render();
+      });
+
+      // Mobile drawer
+      var sidebar = document.getElementById('workspace-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+      if (openBtn) openBtn.addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      if (backdrop) backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,683 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Availability — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Weekly Availability</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Fall Semester 2026 · Recurring Schedule</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Page Heading, Capacity Summary & Save Changes CTA -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-primary-navy">Weekly Study Availability</h1>
+            <p id="availability-summary" class="font-body text-body-md text-text-secondary tabular-nums">
+              6 active days · 20.0 hrs/week study capacity · 2 exceptional blocks scheduled
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button id="reset-btn" type="button" class="inline-flex items-center gap-1.5 h-10 px-4 rounded bg-surface border border-border font-label text-label-lg text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+              <span>Reset</span>
+            </button>
+            <button id="save-changes-btn" type="button" class="inline-flex items-center gap-1.5 h-10 px-5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-navy transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+              <span>Save Changes</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Save / Conflict Banners -->
+        <div id="save-banner" class="hidden p-3.5 rounded bg-soft-green text-on-soft-green flex items-center gap-2.5" role="status">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+          <span id="save-banner-text" class="font-body text-body-sm font-medium">Weekly availability and exceptions saved.</span>
+        </div>
+
+        <div id="conflict-banner" class="hidden p-3.5 rounded bg-soft-red text-on-soft-red flex items-center gap-2.5" role="alert">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+          <span id="conflict-banner-text" class="font-body text-body-sm font-medium">Resolve overlapping or invalid time blocks before saving.</span>
+        </div>
+
+        <!-- Desktop Weekly Timetable Grid (Visual Overview) -->
+        <section class="hidden lg:flex flex-col gap-3 bg-surface border border-border rounded-md p-5" aria-labelledby="timetable-heading">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+              <h2 id="timetable-heading" class="font-headline text-title-md text-primary-navy">Weekly timetable overview</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-md">07:00 – 23:00</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-text-secondary">
+                <span class="w-3 h-3 rounded-sm bg-soft-teal border border-primary inline-block" aria-hidden="true"></span>
+                Available
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-text-secondary">
+                <span class="w-3 h-3 rounded-sm bg-surface-subtle border border-border inline-block" aria-hidden="true"></span>
+                Unavailable
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-text-secondary">
+                <span class="w-3 h-3 rounded-sm bg-soft-red border border-error inline-block" aria-hidden="true"></span>
+                Conflict
+              </span>
+            </div>
+          </div>
+
+          <div id="visual-grid" class="border border-border rounded overflow-hidden">
+            <!-- Rendered by script -->
+          </div>
+        </section>
+
+        <!-- Adaptive Mobile Seven-Day Selector -->
+        <div class="lg:hidden flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-primary-navy">Select day</span>
+            <button id="mobile-show-all-btn" type="button" class="font-label text-label-md text-primary hover:text-primary-navy">Show all days</button>
+          </div>
+          <div id="mobile-day-tabs" class="grid grid-cols-7 gap-1.5" role="tablist" aria-label="Seven-day weekly selector">
+            <!-- Rendered by script -->
+          </div>
+        </div>
+
+        <!-- 12-Column Split: Daily Time Blocks (8 cols) + Exceptional Unavailable Periods (4 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left: Recurring Daily Time Blocks & Capacity -->
+          <section class="lg:col-span-8 bg-surface border border-border rounded-md overflow-hidden" aria-labelledby="recurring-heading">
+            <div class="px-5 py-4 border-b border-border flex items-center justify-between gap-2">
+              <h2 id="recurring-heading" class="font-headline text-title-md text-primary-navy">Recurring daily periods &amp; capacity</h2>
+            </div>
+
+            <div class="hidden lg:grid lg:grid-cols-12 gap-4 px-5 py-2.5 bg-surface-subtle border-b border-border">
+              <div class="col-span-3 font-label text-label-md text-text-secondary">Day</div>
+              <div class="col-span-6 font-label text-label-md text-text-secondary">Available Time Blocks</div>
+              <div class="col-span-3 font-label text-label-md text-text-secondary text-right">Daily Capacity</div>
+            </div>
+
+            <div id="days-container" class="divide-y divide-border">
+              <!-- Rendered by script -->
+            </div>
+          </section>
+
+          <!-- Right: Exceptional Unavailable Periods -->
+          <aside class="lg:col-span-4 bg-surface border border-border rounded-md p-5 flex flex-col gap-4" aria-labelledby="exceptions-heading">
+            <header class="flex flex-col gap-0.5 pb-3 border-b border-border">
+              <h2 id="exceptions-heading" class="font-headline text-title-md text-primary-navy">Exceptional unavailable periods</h2>
+              <p class="font-body text-body-sm text-text-secondary">Block specific dates or appointments without changing your weekly template.</p>
+            </header>
+
+            <ul id="exceptions-list" class="flex flex-col gap-2.5">
+              <!-- Rendered by script -->
+            </ul>
+
+            <form id="exception-form" class="flex flex-col gap-3 pt-3 border-t border-border">
+              <span class="font-label text-label-md text-primary-navy">Add unavailable period</span>
+              <div class="flex flex-col gap-1">
+                <label for="ex-date" class="sr-only">Exception date</label>
+                <input id="ex-date" type="date" value="2026-12-03" class="w-full h-9 px-2.5 rounded border border-border bg-surface font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="ex-start" class="sr-only">Start time</label>
+                  <input id="ex-start" type="time" value="14:00" class="w-full h-9 px-2 rounded border border-border bg-surface font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+                <div>
+                  <label for="ex-end" class="sr-only">End time</label>
+                  <input id="ex-end" type="time" value="17:00" class="w-full h-9 px-2 rounded border border-border bg-surface font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </div>
+              <div>
+                <label for="ex-reason" class="sr-only">Reason</label>
+                <input id="ex-reason" type="text" placeholder="Reason (e.g., Lab shift, Doctor)" class="w-full h-9 px-2.5 rounded border border-border bg-surface font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded bg-surface border border-border font-label text-label-md text-primary-navy hover:bg-surface-subtle transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">event_busy</span>
+                <span>Add unavailable block</span>
+              </button>
+            </form>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var DEFAULT_DAYS = [
+        { key: 'mon', label: 'Monday', short: 'Mon', available: true, capacity: 3.5, windows: [{ start: '09:00', end: '11:30' }, { start: '18:30', end: '20:30' }] },
+        { key: 'tue', label: 'Tuesday', short: 'Tue', available: true, capacity: 3.0, windows: [{ start: '14:00', end: '17:30' }] },
+        { key: 'wed', label: 'Wednesday', short: 'Wed', available: true, capacity: 3.5, windows: [{ start: '09:00', end: '11:00' }, { start: '19:00', end: '21:00' }] },
+        { key: 'thu', label: 'Thursday', short: 'Thu', available: true, capacity: 3.0, windows: [{ start: '15:00', end: '18:30' }] },
+        { key: 'fri', label: 'Friday', short: 'Fri', available: true, capacity: 3.0, windows: [{ start: '10:00', end: '13:30' }] },
+        { key: 'sat', label: 'Saturday', short: 'Sat', available: true, capacity: 4.0, windows: [{ start: '10:00', end: '14:30' }] },
+        { key: 'sun', label: 'Sunday', short: 'Sun', available: false, capacity: 0, windows: [] }
+      ];
+
+      var DEFAULT_EXCEPTIONS = [
+        { id: 'ex1', date: '2026-11-28', start: '12:00', end: '16:00', reason: 'Research Lab Shift' },
+        { id: 'ex2', date: '2026-12-05', start: '08:00', end: '22:00', reason: 'Family Event (All Day)' }
+      ];
+
+      var schedule = cloneDays(DEFAULT_DAYS);
+      var exceptions = DEFAULT_EXCEPTIONS.slice();
+      var activeMobileDay = 'mon';
+      var mobileShowAll = false;
+
+      var visualGrid = document.getElementById('visual-grid');
+      var mobileTabs = document.getElementById('mobile-day-tabs');
+      var mobileShowAllBtn = document.getElementById('mobile-show-all-btn');
+      var daysContainer = document.getElementById('days-container');
+      var exceptionsList = document.getElementById('exceptions-list');
+      var summaryLine = document.getElementById('availability-summary');
+      var saveBanner = document.getElementById('save-banner');
+      var conflictBanner = document.getElementById('conflict-banner');
+
+      function cloneDays(src) {
+        return src.map(function (d) {
+          return {
+            key: d.key, label: d.label, short: d.short, available: d.available, capacity: d.capacity,
+            windows: d.windows.map(function (w) { return { start: w.start, end: w.end }; })
+          };
+        });
+      }
+
+      function toMins(t) {
+        if (!t || t.indexOf(':') === -1) return NaN;
+        var p = t.split(':');
+        return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function validateDay(day) {
+        var errors = [];
+        var invalidIdx = {};
+        if (!day.available) return { errors: [], invalidIdx: {}, totalHrs: 0 };
+        if (day.windows.length === 0) {
+          errors.push('Add at least one time block or mark ' + day.label + ' unavailable.');
+          return { errors: errors, invalidIdx: {}, totalHrs: 0 };
+        }
+        var totalMins = 0;
+        var parsed = day.windows.map(function (w, idx) {
+          var s = toMins(w.start);
+          var e = toMins(w.end);
+          if (isNaN(s) || isNaN(e) || e <= s) {
+            invalidIdx[idx] = true;
+            errors.push('Block ' + (idx + 1) + ' (' + w.start + ' – ' + w.end + ') must end after it starts.');
+          } else {
+            totalMins += (e - s);
+          }
+          return { idx: idx, s: s, e: e };
+        });
+
+        for (var i = 0; i < parsed.length; i++) {
+          for (var j = i + 1; j < parsed.length; j++) {
+            var a = parsed[i];
+            var b = parsed[j];
+            if (!invalidIdx[a.idx] && !invalidIdx[b.idx] && a.s < b.e && b.s < a.e) {
+              invalidIdx[a.idx] = true;
+              invalidIdx[b.idx] = true;
+              errors.push('Block ' + (a.idx + 1) + ' overlaps with Block ' + (b.idx + 1) + '.');
+            }
+          }
+        }
+        return { errors: errors, invalidIdx: invalidIdx, totalHrs: totalMins / 60 };
+      }
+
+      function renderSummary() {
+        var active = 0;
+        var cap = 0;
+        schedule.forEach(function (d) {
+          if (d.available) {
+            active++;
+            cap += Number(d.capacity || 0);
+          }
+        });
+        summaryLine.textContent = active + ' active days · ' + cap.toFixed(1) + ' hrs/week study capacity · ' + exceptions.length + ' exceptional blocks';
+      }
+
+      function renderVisualGrid() {
+        var startH = 7;
+        var endH = 23;
+        var span = (endH - startH) * 60;
+        var ticks = [7, 10, 13, 16, 19, 22];
+
+        var html = '<div class="grid grid-cols-8 bg-surface-subtle border-b border-border"><div class="px-3 py-2 font-label text-label-md text-text-secondary">Time</div>';
+        schedule.forEach(function (d) {
+          html += '<div class="px-2 py-2 text-center font-label text-label-md ' + (d.available ? 'text-primary-navy' : 'text-text-secondary') + '">' + d.short + '</div>';
+        });
+        html += '</div><div class="grid grid-cols-8 bg-surface">';
+
+        html += '<div class="relative h-44 border-r border-border bg-background/50">';
+        ticks.forEach(function (h) {
+          var top = (((h - startH) * 60) / span) * 100;
+          html += '<span class="absolute right-2 -translate-y-1/2 font-label text-label-md text-text-secondary tabular-nums" style="top: ' + top + '%;">' + (h < 10 ? '0' + h : h) + ':00</span>';
+        });
+        html += '</div>';
+
+        schedule.forEach(function (d) {
+          var v = validateDay(d);
+          html += '<div class="relative h-44 border-r last:border-r-0 border-border ' + (d.available ? 'bg-surface' : 'bg-surface-subtle/60') + '">';
+          ticks.forEach(function (h) {
+            var top = (((h - startH) * 60) / span) * 100;
+            html += '<div class="absolute inset-x-0 border-t border-border/50" style="top: ' + top + '%;"></div>';
+          });
+          if (!d.available) {
+            html += '<div class="absolute inset-0 flex items-center justify-center"><span class="font-label text-label-md text-text-secondary">Off</span></div>';
+          } else {
+            d.windows.forEach(function (w, idx) {
+              var s = toMins(w.start);
+              var e = toMins(w.end);
+              if (isNaN(s) || isNaN(e) || e <= s) return;
+              var cs = Math.max(startH * 60, Math.min(endH * 60, s));
+              var ce = Math.max(startH * 60, Math.min(endH * 60, e));
+              if (ce <= cs) return;
+              var top = ((cs - startH * 60) / span) * 100;
+              var height = ((ce - cs) / span) * 100;
+              var cls = v.invalidIdx[idx] ? 'bg-soft-red border-error text-on-soft-red' : 'bg-soft-teal border-primary text-primary-navy';
+              html += '<div class="absolute inset-x-1 rounded-sm border px-1 py-0.5 overflow-hidden ' + cls + '" style="top: ' + top + '%; height: ' + height + '%;"><span class="block font-label text-label-md leading-tight truncate tabular-nums">' + w.start + '</span></div>';
+            });
+          }
+          html += '</div>';
+        });
+        html += '</div>';
+        visualGrid.innerHTML = html;
+      }
+
+      function renderMobileTabs() {
+        mobileTabs.innerHTML = schedule.map(function (d) {
+          var sel = !mobileShowAll && activeMobileDay === d.key;
+          var hasErr = validateDay(d).errors.length > 0;
+          var cls = 'py-2 px-1 rounded border font-label text-label-md text-center ';
+          if (sel) cls += 'bg-primary text-on-primary border-primary';
+          else if (hasErr) cls += 'bg-soft-red text-on-soft-red border-error';
+          else if (!d.available) cls += 'bg-surface-subtle text-text-secondary border-border';
+          else cls += 'bg-surface text-primary-navy border-border';
+          return '<button type="button" role="tab" aria-selected="' + sel + '" data-mday="' + d.key + '" class="' + cls + '">' + d.short + '</button>';
+        }).join('');
+        mobileShowAllBtn.textContent = mobileShowAll ? 'Day view' : 'Show all';
+      }
+
+      function renderDays() {
+        daysContainer.innerHTML = schedule.map(function (d) {
+          var v = validateDay(d);
+          var rowVis = (!mobileShowAll && activeMobileDay !== d.key) ? 'hidden lg:grid' : 'grid';
+
+          var winHtml = '';
+          if (!d.available) {
+            winHtml = '<div class="flex items-center gap-2 py-2 px-3 rounded bg-surface-subtle text-text-secondary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">event_busy</span><span class="font-body text-body-sm">Unavailable</span></div>';
+          } else {
+            winHtml = '<div class="flex flex-col gap-2">';
+            d.windows.forEach(function (w, idx) {
+              var bdr = v.invalidIdx[idx] ? 'border-error bg-soft-red/30' : 'border-border bg-surface';
+              winHtml +=
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<input type="time" value="' + w.start + '" data-day="' + d.key + '" data-idx="' + idx + '" data-field="start" aria-label="Start time" class="h-9 px-2 rounded border ' + bdr + ' font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">' +
+                  '<span class="font-body text-body-sm text-text-secondary">to</span>' +
+                  '<input type="time" value="' + w.end + '" data-day="' + d.key + '" data-idx="' + idx + '" data-field="end" aria-label="End time" class="h-9 px-2 rounded border ' + bdr + ' font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">' +
+                  '<button type="button" data-action="remove-win" data-day="' + d.key + '" data-idx="' + idx + '" aria-label="Delete time block" class="p-1.5 rounded text-text-secondary hover:text-error hover:bg-soft-red/50"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>' +
+                '</div>';
+            });
+            winHtml += '<div><button type="button" data-action="add-win" data-day="' + d.key + '" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-navy"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span><span>Add period</span></button></div>';
+            if (v.errors.length > 0) {
+              winHtml += '<div class="flex flex-col gap-0.5" role="alert">' + v.errors.map(function (err) { return '<p class="font-body text-body-sm text-error">' + err + '</p>'; }).join('') + '</div>';
+            }
+            winHtml += '</div>';
+          }
+
+          var capHtml = !d.available
+            ? '<span class="font-body text-body-sm text-text-secondary">0 hrs/day</span>'
+            : '<div class="flex items-center lg:justify-end gap-1.5"><input type="number" min="0.5" max="12" step="0.5" value="' + d.capacity + '" data-action="cap" data-day="' + d.key + '" aria-label="Daily capacity for ' + d.label + '" class="w-16 h-9 px-2 text-center rounded border border-border bg-surface font-body text-body-sm tabular-nums"><span class="font-body text-body-sm text-text-secondary">hrs</span></div>';
+
+          return (
+            '<div class="' + rowVis + ' lg:grid-cols-12 gap-4 px-5 py-4 items-start">' +
+              '<div class="lg:col-span-3 flex items-center justify-between lg:flex-col lg:items-start gap-2">' +
+                '<div class="flex items-center gap-2"><span class="font-headline text-title-sm text-primary-navy">' + d.label + '</span>' +
+                  (d.available ? '<span class="px-2 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-md tabular-nums">' + v.totalHrs.toFixed(1) + 'h</span>' : '') +
+                '</div>' +
+                '<label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" data-action="toggle-day" data-day="' + d.key + '" ' + (d.available ? '' : 'checked') + ' class="rounded border-border text-primary focus:ring-primary"><span class="font-body text-body-sm text-text-secondary">Unavailable</span></label>' +
+              '</div>' +
+              '<div class="lg:col-span-6">' + winHtml + '</div>' +
+              '<div class="lg:col-span-3 flex flex-col lg:items-end">' + capHtml + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderExceptions() {
+        if (exceptions.length === 0) {
+          exceptionsList.innerHTML = '<li class="p-3 rounded bg-background border border-border font-body text-body-sm text-text-secondary">No exceptional unavailable periods set.</li>';
+          return;
+        }
+        exceptionsList.innerHTML = exceptions.map(function (ex) {
+          return (
+            '<li class="p-3 rounded bg-background border border-border flex items-start justify-between gap-2">' +
+              '<div class="flex flex-col gap-0.5 min-w-0">' +
+                '<span class="font-headline text-title-sm text-primary-navy truncate">' + escapeHtml(ex.reason || 'Unavailable') + '</span>' +
+                '<span class="font-body text-body-sm text-text-secondary tabular-nums">' + escapeHtml(ex.date) + ' · ' + escapeHtml(ex.start) + '–' + escapeHtml(ex.end) + '</span>' +
+              '</div>' +
+              '<button type="button" data-del-ex="' + ex.id + '" aria-label="Remove exception" class="p-1 rounded text-text-secondary hover:text-error shrink-0"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span></button>' +
+            '</li>'
+          );
+        }).join('');
+      }
+
+      function renderAll() {
+        renderSummary();
+        renderVisualGrid();
+        renderMobileTabs();
+        renderDays();
+        renderExceptions();
+      }
+
+      daysContainer.addEventListener('change', function (e) {
+        var t = e.target;
+        var key = t.getAttribute('data-day');
+        var day = schedule.find(function (d) { return d.key === key; });
+        if (!day) return;
+        var act = t.getAttribute('data-action');
+        if (act === 'toggle-day') {
+          day.available = !t.checked;
+          if (day.available && day.windows.length === 0) {
+            day.windows.push({ start: '10:00', end: '13:00' });
+            day.capacity = 3.0;
+          }
+          renderAll();
+        } else if (act === 'cap') {
+          day.capacity = Math.max(0.5, Math.min(12, parseFloat(t.value) || 1));
+          renderSummary();
+        } else if (t.hasAttribute('data-field')) {
+          var idx = parseInt(t.getAttribute('data-idx'), 10);
+          day.windows[idx][t.getAttribute('data-field')] = t.value;
+          saveBanner.classList.add('hidden');
+          conflictBanner.classList.add('hidden');
+          renderAll();
+        }
+      });
+
+      daysContainer.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        var act = btn.getAttribute('data-action');
+        var day = schedule.find(function (d) { return d.key === btn.getAttribute('data-day'); });
+        if (!day) return;
+        if (act === 'add-win') {
+          day.windows.push({ start: '18:00', end: '20:00' });
+          renderAll();
+        } else if (act === 'remove-win') {
+          day.windows.splice(parseInt(btn.getAttribute('data-idx'), 10), 1);
+          renderAll();
+        }
+      });
+
+      mobileTabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-mday]');
+        if (!btn) return;
+        activeMobileDay = btn.getAttribute('data-mday');
+        mobileShowAll = false;
+        renderMobileTabs();
+        renderDays();
+      });
+
+      mobileShowAllBtn.addEventListener('click', function () {
+        mobileShowAll = !mobileShowAll;
+        renderMobileTabs();
+        renderDays();
+      });
+
+      exceptionsList.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-del-ex]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-del-ex');
+        exceptions = exceptions.filter(function (ex) { return ex.id !== id; });
+        renderAll();
+      });
+
+      document.getElementById('exception-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var d = document.getElementById('ex-date').value;
+        var s = document.getElementById('ex-start').value;
+        var en = document.getElementById('ex-end').value;
+        var r = document.getElementById('ex-reason').value.trim() || 'Unavailable period';
+        if (!d || toMins(en) <= toMins(s)) return;
+        exceptions.push({ id: 'ex-' + Date.now(), date: d, start: s, end: en, reason: r });
+        document.getElementById('ex-reason').value = '';
+        renderAll();
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', function () {
+        schedule = cloneDays(DEFAULT_DAYS);
+        exceptions = DEFAULT_EXCEPTIONS.slice();
+        saveBanner.classList.add('hidden');
+        conflictBanner.classList.add('hidden');
+        renderAll();
+      });
+
+      document.getElementById('save-changes-btn').addEventListener('click', function () {
+        var hasErr = schedule.some(function (d) { return validateDay(d).errors.length > 0; });
+        if (hasErr) {
+          saveBanner.classList.add('hidden');
+          conflictBanner.classList.remove('hidden');
+          return;
+        }
+        conflictBanner.classList.add('hidden');
+        saveBanner.classList.remove('hidden');
+      });
+
+      // Mobile drawer
+      var sidebar = document.getElementById('workspace-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+      if (openBtn) openBtn.addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      if (backdrop) backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

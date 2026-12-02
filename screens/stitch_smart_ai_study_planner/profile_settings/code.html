@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Settings — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Settings</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Profile &amp; Academic Identity</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Page Heading & Settings Tabs -->
+        <section class="flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-headline-lg text-primary-navy">Profile Settings</h1>
+              <p class="font-body text-body-md text-text-secondary">
+                Manage your personal details, academic identity, and local timezone.
+              </p>
+            </div>
+            <button id="edit-profile-btn" type="button" class="h-10 px-4 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change self-start sm:self-auto shrink-0 whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              <span>Edit Profile</span>
+            </button>
+          </div>
+
+          <!-- Settings Sub-Navigation -->
+          <nav aria-label="Settings sections" class="flex items-center gap-1 border-b border-border overflow-x-auto">
+            <a href="#profile" aria-current="page" class="px-3.5 py-2.5 border-b-2 border-primary font-label text-label-md text-primary-navy whitespace-nowrap">Profile</a>
+            <a href="#preferences" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Study Preferences</a>
+            <a href="#notifications" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Notifications</a>
+            <a href="#subscription" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Subscription</a>
+          </nav>
+        </section>
+
+        <!-- Save Feedback Banner -->
+        <div id="profile-save-banner" class="hidden p-4 rounded bg-soft-green text-on-soft-green flex items-center gap-3" role="status">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-sm font-medium">Profile settings saved successfully.</span>
+        </div>
+
+        <!-- Account Identity Summary Card -->
+        <section class="bg-surface border border-border rounded-md p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5" aria-labelledby="identity-heading">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-16 h-16 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-headline text-headline-md shrink-0" aria-hidden="true">
+              ES
+            </div>
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="identity-heading" class="font-headline text-headline-sm text-primary-navy truncate">Elena Sato</h2>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">verified</span>
+                  <span>Verified</span>
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-soft-teal text-primary-navy font-label text-label-sm">Student Pro</span>
+              </div>
+              <span id="summary-email" class="font-body text-body-sm text-text-secondary truncate">elena.sato@uw.edu</span>
+              <span id="summary-academic" class="font-body text-body-sm text-primary-navy font-medium truncate">
+                B.S. Computer Science · Junior (Class of 2027) · University of Washington
+              </span>
+            </div>
+          </div>
+
+          <button id="change-avatar-btn" type="button" class="hidden h-9 px-3 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md shrink-0 self-start sm:self-center whitespace-nowrap">
+            Change photo
+          </button>
+        </section>
+
+        <!-- Profile Details Form -->
+        <form id="profile-form" class="bg-surface border border-border rounded-md p-6 flex flex-col gap-6" novalidate>
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-border">
+            <h2 class="font-headline text-title-md text-primary-navy">Personal &amp; academic details</h2>
+            <span id="mode-indicator" class="font-label text-label-sm text-text-secondary">Read-only view</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Full Name -->
+            <div class="flex flex-col gap-1.5">
+              <label for="full-name" class="font-label text-label-md text-primary-navy">Full name</label>
+              <input id="full-name" type="text" value="Elena Sato" disabled class="profile-field w-full h-10 px-3 rounded border border-border bg-surface-subtle font-body text-body-md text-primary-navy disabled:text-primary-navy disabled:opacity-90 focus:border-primary focus:ring-1 focus:ring-primary">
+              <span id="err-full-name" class="hidden font-body text-body-sm text-error" role="alert">Please enter your full name.</span>
+            </div>
+
+            <!-- Email Address -->
+            <div class="flex flex-col gap-1.5">
+              <label for="email-address" class="font-label text-label-md text-primary-navy">Email address</label>
+              <input id="email-address" type="email" value="elena.sato@uw.edu" disabled class="profile-field w-full h-10 px-3 rounded border border-border bg-surface-subtle font-body text-body-md text-primary-navy disabled:text-primary-navy disabled:opacity-90 focus:border-primary focus:ring-1 focus:ring-primary">
+              <span id="err-email" class="hidden font-body text-body-sm text-error" role="alert">Enter a valid email address.</span>
+            </div>
+
+            <!-- Academic Program -->
+            <div class="flex flex-col gap-1.5">
+              <label for="academic-program" class="font-label text-label-md text-primary-navy">Academic program &amp; level</label>
+              <input id="academic-program" type="text" value="B.S. Computer Science · Junior" disabled class="profile-field w-full h-10 px-3 rounded border border-border bg-surface-subtle font-body text-body-md text-primary-navy disabled:text-primary-navy disabled:opacity-90 focus:border-primary focus:ring-1 focus:ring-primary">
+              <span id="err-program" class="hidden font-body text-body-sm text-error" role="alert">Academic program is required.</span>
+            </div>
+
+            <!-- Institution -->
+            <div class="flex flex-col gap-1.5">
+              <label for="institution" class="font-label text-label-md text-primary-navy">Institution</label>
+              <input id="institution" type="text" value="University of Washington" disabled class="profile-field w-full h-10 px-3 rounded border border-border bg-surface-subtle font-body text-body-md text-primary-navy disabled:text-primary-navy disabled:opacity-90 focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <!-- Timezone -->
+            <div class="flex flex-col gap-1.5 sm:col-span-2">
+              <label for="timezone" class="font-label text-label-md text-primary-navy">Timezone</label>
+              <select id="timezone" disabled class="profile-field w-full h-10 px-3 rounded border border-border bg-surface-subtle font-body text-body-md text-primary-navy disabled:text-primary-navy disabled:opacity-90 focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="America/Los_Angeles" selected>America/Los_Angeles (PST · UTC-08:00)</option>
+                <option value="America/Denver">America/Denver (MST · UTC-07:00)</option>
+                <option value="America/Chicago">America/Chicago (CST · UTC-06:00)</option>
+                <option value="America/New_York">America/New_York (EST · UTC-05:00)</option>
+                <option value="Europe/London">Europe/London (GMT · UTC+00:00)</option>
+              </select>
+              <span class="font-body text-body-sm text-text-secondary">Used for calendar scheduling, study reminders, and deadline calculations.</span>
+            </div>
+          </div>
+
+          <!-- Save & Cancel Controls (visible in Edit mode) -->
+          <div id="form-actions" class="hidden pt-4 border-t border-border flex items-center justify-end gap-3">
+            <button id="cancel-edit-btn" type="button" class="h-10 px-4 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-lg">
+              Cancel
+            </button>
+            <button id="save-profile-btn" type="submit" class="h-10 px-5 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-lg transition-colors duration-state-change">
+              Save Changes
+            </button>
+          </div>
+        </form>
+
+        <!-- Account Information Card -->
+        <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4" aria-labelledby="account-meta-heading">
+          <h2 id="account-meta-heading" class="font-headline text-title-md text-primary-navy">Account information</h2>
+          <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-0.5">
+              <dt class="font-label text-label-sm text-text-secondary">Account created</dt>
+              <dd class="font-body text-body-sm font-medium text-primary-navy tabular-nums">Sep 2, 2026</dd>
+            </div>
+            <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-0.5">
+              <dt class="font-label text-label-sm text-text-secondary">Account ID</dt>
+              <dd class="font-body text-body-sm font-medium text-primary-navy tabular-nums">ST-48219</dd>
+            </div>
+            <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-0.5">
+              <dt class="font-label text-label-sm text-text-secondary">Authentication</dt>
+              <dd class="font-body text-body-sm font-medium text-primary-navy">Email &amp; Password · Verified</dd>
+            </div>
+          </dl>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('workspace-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      var editBtn = document.getElementById('edit-profile-btn');
+      var cancelBtn = document.getElementById('cancel-edit-btn');
+      var avatarBtn = document.getElementById('change-avatar-btn');
+      var formActions = document.getElementById('form-actions');
+      var modeIndicator = document.getElementById('mode-indicator');
+      var saveBanner = document.getElementById('profile-save-banner');
+      var fields = document.querySelectorAll('.profile-field');
+      var form = document.getElementById('profile-form');
+
+      var fullNameInput = document.getElementById('full-name');
+      var emailInput = document.getElementById('email-address');
+      var programInput = document.getElementById('academic-program');
+      var instInput = document.getElementById('institution');
+
+      var initialValues = {};
+
+      function setEditMode(editing) {
+        if (editing) {
+          initialValues = {
+            name: fullNameInput.value,
+            email: emailInput.value,
+            program: programInput.value,
+            inst: instInput.value
+          };
+          saveBanner.classList.add('hidden');
+        }
+        fields.forEach(function (el) {
+          el.disabled = !editing;
+          el.classList.toggle('bg-surface-subtle', !editing);
+          el.classList.toggle('bg-surface', editing);
+        });
+        formActions.classList.toggle('hidden', !editing);
+        avatarBtn.classList.toggle('hidden', !editing);
+        editBtn.classList.toggle('hidden', editing);
+        modeIndicator.textContent = editing ? 'Editing profile' : 'Read-only view';
+      }
+
+      editBtn.addEventListener('click', function () {
+        setEditMode(true);
+        fullNameInput.focus();
+      });
+
+      cancelBtn.addEventListener('click', function () {
+        fullNameInput.value = initialValues.name;
+        emailInput.value = initialValues.email;
+        programInput.value = initialValues.program;
+        instInput.value = initialValues.inst;
+        document.getElementById('err-full-name').classList.add('hidden');
+        document.getElementById('err-email').classList.add('hidden');
+        document.getElementById('err-program').classList.add('hidden');
+        setEditMode(false);
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var valid = true;
+
+        var errName = document.getElementById('err-full-name');
+        var errEmail = document.getElementById('err-email');
+        var errProgram = document.getElementById('err-program');
+
+        if (!fullNameInput.value.trim()) {
+          errName.classList.remove('hidden');
+          valid = false;
+        } else {
+          errName.classList.add('hidden');
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+          errEmail.classList.remove('hidden');
+          valid = false;
+        } else {
+          errEmail.classList.add('hidden');
+        }
+
+        if (!programInput.value.trim()) {
+          errProgram.classList.remove('hidden');
+          valid = false;
+        } else {
+          errProgram.classList.add('hidden');
+        }
+
+        if (!valid) return;
+
+        document.getElementById('identity-heading').textContent = fullNameInput.value.trim();
+        document.getElementById('summary-email').textContent = emailInput.value.trim();
+        document.getElementById('summary-academic').textContent = programInput.value.trim() + (instInput.value.trim() ? ' · ' + instInput.value.trim() : '');
+        setEditMode(false);
+        saveBanner.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

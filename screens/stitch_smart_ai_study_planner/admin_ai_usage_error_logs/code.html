@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin AI Usage &amp; Error Logs — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Dedicated Administrative Navigation Sidebar -->
+    <aside class="hidden lg:flex w-64 bg-primary-navy text-on-primary-navy flex-col justify-between min-h-[1024px] shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center gap-2.5 px-2 pt-1 min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+            <span class="font-label text-label-sm text-on-primary-navy/75 uppercase tracking-wider truncate">Admin Console</span>
+          </div>
+        </div>
+
+        <nav aria-label="Administrative navigation" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="#users" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg">Users &amp; Accounts</span>
+          </a>
+          <a href="#subscriptions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+            <span class="font-label text-label-lg">Subscriptions</span>
+          </a>
+          <a href="#feature-quotas" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg">Features &amp; Quotas</span>
+          </a>
+          <a href="#ai-logs" aria-current="page" class="flex items-center justify-between gap-2 px-3 py-2 rounded bg-primary text-on-primary">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dns</span>
+              <span class="font-label text-label-lg">AI Usage &amp; Logs</span>
+            </span>
+          </a>
+          <a href="#audit-log" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/85 hover:text-on-primary-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg">Audit Log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">EV</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Vance</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">Operations Admin</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Enterprise Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-10">
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-md text-primary-navy leading-tight truncate">AI Usage &amp; Error Logs</h1>
+          <span class="font-body text-body-sm text-text-secondary truncate">Sanitized provider telemetry, latency, token counts, and failure diagnostics</span>
+        </div>
+        <span class="px-2.5 py-1 rounded bg-surface-subtle text-primary-navy font-label text-label-sm whitespace-nowrap shrink-0">PII &amp; Keys Redacted</span>
+      </header>
+
+      <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-5">
+
+        <!-- Telemetry Summary Row -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4" aria-label="AI telemetry summary">
+          <div class="bg-surface border border-border rounded-md p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Requests (24h)</span>
+            <span class="font-headline text-headline-md text-primary-navy tabular-nums">18,920</span>
+            <span class="font-body text-body-sm text-text-secondary">All AI endpoints</span>
+          </div>
+          <div class="bg-surface border border-border rounded-md p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Success Rate</span>
+            <span class="font-headline text-headline-md text-on-soft-green tabular-nums">99.1%</span>
+            <span class="font-body text-body-sm text-text-secondary">Valid structured output</span>
+          </div>
+          <div class="bg-surface border border-border rounded-md p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">P95 Latency</span>
+            <span class="font-headline text-headline-md text-primary-navy tabular-nums">1,420 ms</span>
+            <span class="font-body text-body-sm text-text-secondary">Provider round-trip</span>
+          </div>
+          <div class="bg-surface border border-border rounded-md p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Failure Events (24h)</span>
+            <span class="font-headline text-headline-md text-error tabular-nums">62</span>
+            <span class="font-body text-body-sm text-text-secondary">Timeouts &amp; rate limits</span>
+          </div>
+        </section>
+
+        <!-- In-Flow Operational Debug Detail Panel (Hidden until Inspect is clicked) -->
+        <section id="debug-panel" class="hidden bg-surface border border-border rounded-md overflow-hidden flex-col shadow-sm" role="region" aria-labelledby="debug-title">
+          <div class="px-5 py-3.5 bg-surface-subtle border-b border-border flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">terminal</span>
+              <h2 id="debug-title" class="font-headline text-title-sm text-primary-navy">Operational Request Trace</h2>
+            </div>
+            <button type="button" id="debug-close-btn" aria-label="Close request trace" class="text-text-secondary hover:text-primary-navy p-1 rounded">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="p-5 flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-body text-body-sm">
+              <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Request ID</span>
+                <span id="dbg-req" class="font-medium text-primary-navy tabular-nums">req_ai_99201</span>
+              </div>
+              <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Provider &amp; Model</span>
+                <span id="dbg-model" class="font-medium text-primary-navy">Google · gemini-2.5-flash</span>
+              </div>
+              <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Latency &amp; Tokens</span>
+                <span id="dbg-tokens" class="font-medium text-primary-navy tabular-nums">15,010 ms · Unavailable</span>
+              </div>
+              <div class="p-3 rounded bg-background border border-border flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-secondary">Failure Category</span>
+                <span id="dbg-category" class="font-medium text-error">Upstream Timeout (504)</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Sanitized Diagnostic Summary</span>
+              <p id="dbg-summary" class="font-body text-body-sm text-primary-navy">
+                Endpoint POST /v1/ai/generate-plan exceeded 15,000 ms upstream deadline after 1 automatic retry. User input preserved in client draft; no study schedule records were altered.
+              </p>
+              <span class="font-body text-body-sm text-text-secondary">
+                Privacy &amp; security note: Provider API keys, auth headers, and raw student prompt text are never logged or exposed in this console.
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Date & Status Filter Bar -->
+        <section class="bg-surface border border-border rounded-md p-4 flex flex-col lg:flex-row items-stretch lg:items-end gap-3" aria-label="Filter AI request logs">
+          <div class="flex-1 flex flex-col gap-1">
+            <label for="log-search" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Search Request or Model</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="log-search" type="search" placeholder="Search req_... or model identifier..." class="w-full pl-9 pr-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <div class="flex flex-col gap-1 min-w-[140px]">
+              <label for="date-filter" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Date Range</label>
+              <select id="date-filter" class="h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="24h">Last 24 hours</option>
+                <option value="7d">Last 7 days</option>
+                <option value="30d">Last 30 days</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1 min-w-[150px]">
+              <label for="status-filter" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Request Status</label>
+              <select id="status-filter" class="h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="all">All Statuses</option>
+                <option value="Succeeded">Succeeded</option>
+                <option value="Timed Out">Timed Out</option>
+                <option value="Failed">Failed</option>
+                <option value="Rate Limited">Rate Limited</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1 min-w-[170px]">
+              <label for="category-filter" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Failure Category</label>
+              <select id="category-filter" class="h-10 pl-3 pr-8 rounded border border-border bg-surface font-body text-body-sm text-primary-navy focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="all">All Categories</option>
+                <option value="None">None (Success)</option>
+                <option value="Upstream Timeout">Upstream Timeout</option>
+                <option value="Provider 503">Provider 503</option>
+                <option value="Quota Exceeded">Quota Exceeded</option>
+                <option value="Schema Validation">Schema Validation</option>
+              </select>
+            </div>
+
+            <button type="button" id="reset-logs-btn" class="h-10 px-3.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md self-end">
+              Reset
+            </button>
+          </div>
+        </section>
+
+        <!-- AI Usage & Error Logs Table -->
+        <section class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-label="AI request and error logs table">
+          <div class="px-5 py-3 bg-surface-subtle border-b border-border flex flex-wrap items-center justify-between gap-2">
+            <span id="logs-count" class="font-label text-label-md text-primary-navy">Showing 1–6 of 18,920 requests</span>
+            <span class="font-body text-body-sm text-text-secondary">UTC timestamps · Sanitized telemetry</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-background">
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Timestamp (UTC)</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Provider &amp; Model</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Status</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Failure Category</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider text-right">Latency</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider text-right">Tokens (In / Out)</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider text-right">Debug</th>
+                </tr>
+              </thead>
+              <tbody id="logs-tbody" class="divide-y divide-border font-body text-body-sm">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="logs-empty" class="hidden p-8 flex-col items-center text-center gap-2">
+            <span class="font-headline text-title-md text-primary-navy">No matching AI log entries</span>
+            <p class="font-body text-body-sm text-text-secondary">Adjust your search query or status and failure category filters.</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const logs = [
+        {
+          req: 'req_ai_99204', time: 'Nov 27, 01:58:12', provider: 'Google', model: 'gemini-2.5-flash',
+          status: 'Succeeded', category: 'None', latency: '842 ms', tokens: '1,240 / 680',
+          summary: 'Endpoint POST /v1/ai/generate-plan completed in 842 ms. Structured schedule JSON validated and returned.'
+        },
+        {
+          req: 'req_ai_99201', time: 'Nov 27, 01:54:03', provider: 'Google', model: 'gemini-2.5-flash',
+          status: 'Timed Out', category: 'Upstream Timeout', latency: '15,010 ms', tokens: 'Unavailable',
+          summary: 'Endpoint POST /v1/ai/generate-plan exceeded 15,000 ms upstream deadline after 1 automatic retry. User draft preserved.'
+        },
+        {
+          req: 'req_ai_99188', time: 'Nov 27, 01:41:29', provider: 'OpenAI', model: 'gpt-4.1-mini',
+          status: 'Rate Limited', category: 'Quota Exceeded', latency: '48 ms', tokens: '0 / 0',
+          summary: 'Endpoint POST /v1/ai/assistant rejected at server entitlement gate (429): Free tier weekly quota reached.'
+        },
+        {
+          req: 'req_ai_99172', time: 'Nov 27, 01:19:44', provider: 'Google', model: 'gemini-2.5-pro',
+          status: 'Failed', category: 'Provider 503', latency: '2,310 ms', tokens: 'Unavailable',
+          summary: 'Endpoint POST /v1/ai/generate-plan received HTTP 503 from upstream provider; fallback route queued.'
+        },
+        {
+          req: 'req_ai_99150', time: 'Nov 27, 00:55:18', provider: 'OpenAI', model: 'gpt-4.1-mini',
+          status: 'Failed', category: 'Schema Validation', latency: '1,190 ms', tokens: '980 / 410',
+          summary: 'Endpoint POST /v1/ai/generate-plan returned malformed time-slot block; rejected by schema validator before saving.'
+        },
+        {
+          req: 'req_ai_99112', time: 'Nov 27, 00:32:07', provider: 'Google', model: 'gemini-2.5-flash',
+          status: 'Succeeded', category: 'None', latency: '765 ms', tokens: '890 / 512',
+          summary: 'Endpoint POST /v1/ai/assistant completed in 765 ms with advisory study recommendation.'
+        }
+      ];
+
+      const tbody = document.getElementById('logs-tbody');
+      const searchInput = document.getElementById('log-search');
+      const statusFilter = document.getElementById('status-filter');
+      const categoryFilter = document.getElementById('category-filter');
+      const resetBtn = document.getElementById('reset-logs-btn');
+      const emptyBox = document.getElementById('logs-empty');
+      const countLabel = document.getElementById('logs-count');
+
+      const debugPanel = document.getElementById('debug-panel');
+      const dbgReq = document.getElementById('dbg-req');
+      const dbgModel = document.getElementById('dbg-model');
+      const dbgTokens = document.getElementById('dbg-tokens');
+      const dbgCategory = document.getElementById('dbg-category');
+      const dbgSummary = document.getElementById('dbg-summary');
+      const debugCloseBtn = document.getElementById('debug-close-btn');
+
+      function statusBadge(status) {
+        if (status === 'Succeeded') return '<span class="px-2 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm">Succeeded</span>';
+        if (status === 'Timed Out') return '<span class="px-2 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm">Timed Out</span>';
+        if (status === 'Rate Limited') return '<span class="px-2 py-0.5 rounded-full bg-surface-subtle text-primary-navy font-label text-label-sm">Rate Limited</span>';
+        return '<span class="px-2 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-sm">Failed</span>';
+      }
+
+      function render() {
+        const q = searchInput.value.trim().toLowerCase();
+        const st = statusFilter.value;
+        const ct = categoryFilter.value;
+
+        const filtered = logs.filter((l) => {
+          const matchQ = !q || l.req.toLowerCase().includes(q) || l.model.toLowerCase().includes(q) || l.provider.toLowerCase().includes(q);
+          const matchS = st === 'all' || l.status === st;
+          const matchC = ct === 'all' || l.category === ct;
+          return matchQ && matchS && matchC;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          emptyBox.classList.remove('hidden');
+          emptyBox.classList.add('flex');
+          countLabel.textContent = '0 matching requests';
+          return;
+        }
+
+        emptyBox.classList.add('hidden');
+        emptyBox.classList.remove('flex');
+        countLabel.textContent = filtered.length === logs.length
+          ? 'Showing 1–6 of 18,920 requests'
+          : `Showing ${filtered.length} matching request${filtered.length === 1 ? '' : 's'}`;
+
+        tbody.innerHTML = filtered.map((l) => `
+          <tr class="hover:bg-background/60">
+            <td class="px-4 py-3 text-text-secondary whitespace-nowrap tabular-nums">${l.time}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <div class="flex flex-col">
+                <span class="font-medium text-primary-navy">${l.model}</span>
+                <span class="font-label text-label-sm text-text-secondary">${l.provider} · ${l.req}</span>
+              </div>
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap">${statusBadge(l.status)}</td>
+            <td class="px-4 py-3 text-text-secondary whitespace-nowrap">${l.category}</td>
+            <td class="px-4 py-3 text-right font-medium text-primary-navy whitespace-nowrap tabular-nums">${l.latency}</td>
+            <td class="px-4 py-3 text-right text-text-secondary whitespace-nowrap tabular-nums">${l.tokens}</td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              <button type="button" data-req="${l.req}" class="debug-btn font-label text-label-sm text-primary hover:underline">Inspect</button>
+            </td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('.debug-btn').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const l = logs.find((x) => x.req === btn.dataset.req);
+            if (!l) return;
+            dbgReq.textContent = l.req;
+            dbgModel.textContent = `${l.provider} · ${l.model}`;
+            dbgTokens.textContent = `${l.latency} · ${l.tokens}`;
+            dbgCategory.textContent = l.category === 'None' ? 'None (Succeeded)' : l.category;
+            dbgSummary.textContent = l.summary;
+            debugPanel.classList.remove('hidden');
+            debugPanel.classList.add('flex');
+          });
+        });
+      }
+
+      debugCloseBtn.addEventListener('click', function () {
+        debugPanel.classList.add('hidden');
+        debugPanel.classList.remove('flex');
+      });
+
+      [searchInput, statusFilter, categoryFilter].forEach((el) => {
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        statusFilter.value = 'all';
+        categoryFilter.value = 'all';
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

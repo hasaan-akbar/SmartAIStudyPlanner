@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Sign In — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Administrative Identity Panel -->
+    <aside class="lg:col-span-5 bg-primary-navy text-on-primary-navy p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 border-b lg:border-b-0 lg:border-r border-border">
+      <div class="flex flex-col gap-6">
+        <!-- Administrative Brand Header -->
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-sm text-on-primary-navy leading-tight">Smart AI Study Planner</span>
+              <span class="font-label text-label-sm text-on-primary-navy/80 uppercase tracking-wider">Administration Console</span>
+            </div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0">Internal</span>
+        </div>
+
+        <!-- Authoritative Context -->
+        <div class="flex flex-col gap-3 pt-4 lg:pt-8 max-w-md">
+          <span class="inline-flex items-center gap-1.5 w-fit px-2.5 py-1 rounded bg-surface/10 text-on-primary-navy font-label text-label-sm uppercase tracking-wider">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">shield_lock</span>
+            <span>Restricted Access</span>
+          </span>
+          <h1 class="font-display text-display-lg-mobile sm:text-headline-lg text-on-primary-navy text-balance">
+            Platform Operations &amp; Governance Portal
+          </h1>
+          <p class="font-body text-body-md text-on-primary-navy/85 text-pretty">
+            Sign in with your provisioned administrator credentials to manage system configuration, subscription policies, and platform audit logs.
+          </p>
+        </div>
+
+        <!-- Security & Separation Notice -->
+        <div class="p-4 rounded-md bg-surface text-on-surface border border-border flex flex-col gap-3 max-w-md">
+          <div class="flex items-center gap-2 pb-2 border-b border-border">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">verified_user</span>
+            <span class="font-title text-title-sm text-primary-navy">Administrative Security Controls</span>
+          </div>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-text-secondary">
+            <li class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">check</span>
+              <span>Separate from the student learning workspace</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">check</span>
+              <span>Multi-factor authentication required for console sessions</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">check</span>
+              <span>All sign-in attempts and administrative actions are audited</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Distinct Student Portal Redirect (No Public Admin Registration) -->
+      <div class="pt-4 border-t border-on-primary-navy/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <span class="font-body text-body-sm text-on-primary-navy/80">Looking for your study schedule?</span>
+        <a href="#student-login" class="inline-flex items-center gap-1.5 font-label text-label-md text-on-primary-navy underline hover:text-on-primary-navy/80">
+          <span>Go to Student Sign In</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Right Administrative Authentication Panel -->
+    <main class="lg:col-span-7 flex flex-col items-center justify-center p-6 sm:p-10 lg:p-14">
+      <div class="w-full max-w-md flex flex-col gap-4">
+
+        <!-- Interactive State Preview Switcher -->
+        <div class="bg-surface border border-border rounded-md px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Auth State</span>
+          <div class="inline-flex flex-wrap items-center gap-1" role="group" aria-label="Preview authentication state">
+            <button type="button" data-auth-state="default" class="state-tab px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">Sign In</button>
+            <button type="button" data-auth-state="loading" class="state-tab px-2.5 py-1 rounded text-text-secondary hover:text-primary-navy font-label text-label-sm transition-colors duration-state-change">Loading</button>
+            <button type="button" data-auth-state="error" class="state-tab px-2.5 py-1 rounded text-text-secondary hover:text-primary-navy font-label text-label-sm transition-colors duration-state-change">Error</button>
+            <button type="button" data-auth-state="mfa" class="state-tab px-2.5 py-1 rounded text-text-secondary hover:text-primary-navy font-label text-label-sm transition-colors duration-state-change">MFA Step</button>
+          </div>
+        </div>
+
+        <!-- Auth Card -->
+        <section class="bg-surface border border-border rounded-lg shadow-sm p-6 sm:p-8 flex flex-col gap-6" aria-labelledby="admin-auth-heading">
+          <header class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span id="step-eyebrow" class="font-label text-label-sm text-primary uppercase tracking-wider">Administrator Authentication</span>
+              <span class="px-2 py-0.5 rounded bg-surface-subtle text-primary-navy font-label text-label-sm">MFA Enforced</span>
+            </div>
+            <h2 id="admin-auth-heading" class="font-headline text-headline-md text-primary-navy">Administrator Sign In</h2>
+            <p id="admin-auth-subtitle" class="font-body text-body-md text-text-secondary">
+              Enter your provisioned administrator email and password.
+            </p>
+          </header>
+
+          <!-- Error Alert Banner -->
+          <div id="admin-error-banner" class="hidden p-3.5 rounded bg-soft-red text-on-soft-red border border-error/30 flex items-start gap-2.5" role="alert">
+            <span class="material-symbols-outlined text-[18px] text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-0.5">
+              <span id="error-title" class="font-title text-title-sm">Authentication failed</span>
+              <span id="error-detail" class="font-body text-body-sm">
+                The email or password could not be verified. Check your credentials or contact security operations if your account is locked.
+              </span>
+            </div>
+          </div>
+
+          <!-- Primary Credentials Form -->
+          <form id="admin-credentials-form" novalidate class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="admin-email" class="font-label text-label-md text-on-surface">
+                Administrator email <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <input id="admin-email" name="email" type="email" autocomplete="username" required aria-required="true" value="ops.admin@smartstudyplanner.edu" placeholder="name@smartstudyplanner.edu" class="w-full px-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="admin-password" class="font-label text-label-md text-on-surface">
+                  Password <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <a href="#admin-recovery" class="font-label text-label-md text-primary hover:underline">Reset instructions</a>
+              </div>
+              <div class="relative">
+                <input id="admin-password" name="password" type="password" autocomplete="current-password" required aria-required="true" value="AdminPass!2026" placeholder="Enter administrator password" class="w-full pl-3 pr-10 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+                <button type="button" id="toggle-admin-password" aria-label="Show password" aria-pressed="false" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-secondary hover:text-on-surface p-1 rounded focus-visible:ring-2 focus-visible:ring-primary">
+                  <span id="password-eye-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <button id="admin-submit-btn" type="submit" class="w-full mt-1 h-10 px-4 inline-flex items-center justify-center gap-2 rounded bg-primary text-on-primary hover:bg-primary-navy disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed font-label text-label-lg transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">
+              <span id="admin-spinner" class="hidden material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span>
+              <span id="admin-submit-label">Continue to Verification</span>
+            </button>
+          </form>
+
+          <!-- MFA Verification Step (Hidden until MFA step active) -->
+          <form id="admin-mfa-form" novalidate class="hidden flex flex-col gap-4">
+            <div class="p-3.5 rounded bg-surface-subtle border border-border flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">phonelink_lock</span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-title text-title-sm text-primary-navy">Authenticator Verification</span>
+                <span class="font-body text-body-sm text-text-secondary">
+                  Signed in as <span class="font-medium text-primary-navy">ops.admin@smartstudyplanner.edu</span>. Enter the 6-digit code from your authenticator app.
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="mfa-code" class="font-label text-label-md text-on-surface">
+                6-digit verification code <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <input id="mfa-code" name="mfa_code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" class="w-full px-3 py-2.5 rounded border border-border bg-surface font-headline text-title-md tracking-widest text-center text-primary-navy placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary tabular-nums">
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
+              <button type="button" id="mfa-back-btn" class="h-10 px-4 inline-flex items-center justify-center rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">
+                Back
+              </button>
+              <button type="submit" id="mfa-verify-btn" class="flex-1 h-10 px-4 inline-flex items-center justify-center gap-2 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-lg transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">
+                <span>Verify &amp; Enter Console</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+
+            <div class="text-center pt-1">
+              <a href="#backup-code" class="font-label text-label-md text-primary hover:underline">Use a hardware key or backup recovery code</a>
+            </div>
+          </form>
+
+          <!-- Internal Provisioning Notice (Explicitly NO public registration) -->
+          <footer class="pt-4 border-t border-border flex items-start gap-2">
+            <span class="material-symbols-outlined text-[16px] text-text-secondary shrink-0 mt-0.5" aria-hidden="true">lock</span>
+            <p class="font-body text-body-sm text-text-secondary">
+              Administrator accounts are provisioned internally. Public registration is disabled for this portal.
+            </p>
+          </footer>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const stateTabs = document.querySelectorAll('.state-tab');
+      const credForm = document.getElementById('admin-credentials-form');
+      const mfaForm = document.getElementById('admin-mfa-form');
+      const errorBanner = document.getElementById('admin-error-banner');
+      const submitBtn = document.getElementById('admin-submit-btn');
+      const spinner = document.getElementById('admin-spinner');
+      const submitLabel = document.getElementById('admin-submit-label');
+      const heading = document.getElementById('admin-auth-heading');
+      const subtitle = document.getElementById('admin-auth-subtitle');
+      const eyebrow = document.getElementById('step-eyebrow');
+
+      const pwInput = document.getElementById('admin-password');
+      const pwToggle = document.getElementById('toggle-admin-password');
+      const pwIcon = document.getElementById('password-eye-icon');
+      const mfaBackBtn = document.getElementById('mfa-back-btn');
+
+      pwToggle.addEventListener('click', function () {
+        const isPassword = pwInput.type === 'password';
+        pwInput.type = isPassword ? 'text' : 'password';
+        pwToggle.setAttribute('aria-pressed', String(isPassword));
+        pwToggle.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        pwIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+
+      function setAuthState(state) {
+        stateTabs.forEach((btn) => {
+          const active = btn.dataset.authState === state;
+          btn.className = active
+            ? 'state-tab px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change'
+            : 'state-tab px-2.5 py-1 rounded text-text-secondary hover:text-primary-navy font-label text-label-sm transition-colors duration-state-change';
+        });
+
+        errorBanner.classList.add('hidden');
+        submitBtn.disabled = false;
+        spinner.classList.add('hidden');
+        submitLabel.textContent = 'Continue to Verification';
+
+        if (state === 'mfa') {
+          credForm.classList.add('hidden');
+          mfaForm.classList.remove('hidden');
+          eyebrow.textContent = 'Step 2 of 2 · Multi-Factor Verification';
+          heading.textContent = 'Verify Your Identity';
+          subtitle.textContent = 'Complete second-factor authentication to open the Administration Console.';
+        } else {
+          mfaForm.classList.add('hidden');
+          credForm.classList.remove('hidden');
+          eyebrow.textContent = 'Administrator Authentication';
+          heading.textContent = 'Administrator Sign In';
+          subtitle.textContent = 'Enter your provisioned administrator email and password.';
+
+          if (state === 'loading') {
+            submitBtn.disabled = true;
+            spinner.classList.remove('hidden');
+            submitLabel.textContent = 'Verifying credentials...';
+          } else if (state === 'error') {
+            errorBanner.classList.remove('hidden');
+          }
+        }
+      }
+
+      stateTabs.forEach((btn) => {
+        btn.addEventListener('click', () => setAuthState(btn.dataset.authState));
+      });
+
+      credForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = document.getElementById('admin-email').value.trim();
+        const password = pwInput.value.trim();
+        if (!email || !password) {
+          setAuthState('error');
+          return;
+        }
+        setAuthState('loading');
+        setTimeout(() => setAuthState('mfa'), 450);
+      });
+
+      mfaBackBtn.addEventListener('click', () => setAuthState('default'));
+    })();
+  </script>
+
+
+</body></html>

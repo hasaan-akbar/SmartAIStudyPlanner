@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Brand & Academic Context Panel (6 cols on desktop) -->
+    <aside class="lg:col-span-6 bg-primary-navy text-on-primary-navy p-6 sm:p-10 lg:p-14 flex flex-col justify-between gap-10">
+      <!-- Top Brand Logo -->
+      <div class="flex items-center justify-between gap-4">
+        <a href="#home" class="flex items-center gap-2.5 text-on-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-title-md text-on-primary-navy whitespace-nowrap">Smart AI Study Planner</span>
+        </a>
+        <a href="#register" class="lg:hidden font-label text-label-md text-on-primary-navy/90 hover:text-on-primary-navy underline">Create account</a>
+      </div>
+
+      <!-- Center Headline + Restrained Academic Summary -->
+      <div class="flex flex-col gap-8 max-w-lg mx-auto lg:mx-0 w-full">
+        <div class="flex flex-col gap-3">
+          <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-on-primary-navy text-balance">
+            Pick Up Right Where You Left Off.
+          </h1>
+          <p class="font-body text-body-lg text-on-primary-navy/85 text-pretty">
+            Return to your weekly study schedule, upcoming deadlines, and focus session progress.
+          </p>
+        </div>
+
+        <!-- Restrained Academic Preview Card -->
+        <div class="hidden sm:flex bg-surface text-on-surface border border-border rounded-md p-5 flex-col gap-4 shadow-sm">
+          <div class="flex items-center justify-between pb-3 border-b border-border">
+            <span class="font-title text-title-sm text-on-surface">Semester Overview</span>
+            <span class="font-label text-label-md text-text-secondary tabular-nums">Week 11</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded bg-background border border-border flex flex-col gap-1">
+              <span class="font-label text-label-sm text-text-secondary">Weekly goal</span>
+              <span class="font-headline text-title-md text-primary-navy tabular-nums">14.5 / 20 hrs</span>
+            </div>
+            <div class="p-3 rounded bg-background border border-border flex flex-col gap-1">
+              <span class="font-label text-label-sm text-text-secondary">Next examination</span>
+              <span class="font-headline text-title-md text-primary-navy tabular-nums">Dec 2 · CS 301</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="hidden lg:block font-body text-body-sm text-on-primary-navy/75">
+        Protected student workspace · Privacy Policy &amp; Terms of Service
+      </p>
+    </aside>
+
+    <!-- Right Focused Login Form Panel (6 cols on desktop) -->
+    <main class="lg:col-span-6 flex items-center justify-center p-6 sm:p-10 lg:p-14">
+      <div class="w-full max-w-md bg-surface border border-border rounded-md p-6 sm:p-8 flex flex-col gap-6">
+        <header class="flex flex-col gap-1">
+          <h2 class="font-headline text-headline-md text-primary-navy">Welcome Back</h2>
+          <p class="font-body text-body-md text-text-secondary">
+            Sign in to your Smart AI Study Planner workspace.
+          </p>
+        </header>
+
+        <!-- Invalid Credentials Alert (hidden until triggered) -->
+        <div id="login-error-banner" class="hidden p-3.5 rounded bg-soft-red text-on-soft-red border border-error/30 flex items-start gap-2.5" role="alert">
+          <span class="material-symbols-outlined text-[18px] text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-sm">Invalid email or password</span>
+            <span class="font-body text-body-sm">Please check your credentials and try again, or reset your password.</span>
+          </div>
+        </div>
+
+        <!-- Signed In Confirmation State (hidden until valid submit) -->
+        <div id="login-success-banner" class="hidden p-3.5 rounded bg-soft-green text-on-soft-green flex items-center gap-2.5" role="status">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-sm font-medium">Signed in. Opening your student dashboard...</span>
+        </div>
+
+        <form id="login-form" novalidate class="flex flex-col gap-4">
+          <!-- Email Address -->
+          <div class="flex flex-col gap-1.5">
+            <label for="login-email" class="font-label text-label-md text-on-surface">
+              Email address <span class="text-error" aria-hidden="true">*</span>
+            </label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required aria-required="true" placeholder="elena.sato@university.edu" class="w-full px-3 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            <p id="err-login-email" class="hidden font-body text-body-sm text-error">Please enter your email address.</p>
+          </div>
+
+          <!-- Password with Visibility Toggle -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="login-password" class="font-label text-label-md text-on-surface">
+                Password <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <a href="#forgot-password" class="font-label text-label-md text-primary hover:underline">Forgot Password?</a>
+            </div>
+            <div class="relative">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required aria-required="true" placeholder="Enter your password" class="w-full pl-3 pr-10 py-2 rounded border border-border bg-surface font-body text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+              <button type="button" id="toggle-login-password" aria-label="Show password" aria-pressed="false" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-secondary hover:text-on-surface p-1 rounded">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <p id="err-login-password" class="hidden font-body text-body-sm text-error">Please enter your password.</p>
+          </div>
+
+          <!-- Remember Me -->
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input id="remember-me" type="checkbox" class="rounded border-border text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-text-secondary">Remember me on this device</span>
+            </label>
+          </div>
+
+          <!-- Sign In Primary CTA (with Loading State) -->
+          <!-- COMPONENT: button-primary -->
+          <button id="login-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change disabled:opacity-60 disabled:cursor-not-allowed">
+            <span id="login-spinner" class="hidden material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span>
+            <span id="login-btn-label" class="font-label text-label-lg" data-design-text-token="label-lg">Sign In</span>
+          </button>
+        </form>
+
+        <!-- Link to Create Account -->
+        <footer class="pt-4 border-t border-border text-center flex flex-col gap-2">
+          <p class="font-body text-body-md text-text-secondary">
+            New to Smart AI Study Planner? <a href="#register" class="font-label text-label-lg text-primary hover:underline">Create Account</a>
+          </p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Password visibility toggle
+      var toggleBtn = document.getElementById('toggle-login-password');
+      var pwInput = document.getElementById('login-password');
+      if (toggleBtn && pwInput) {
+        toggleBtn.addEventListener('click', function () {
+          var isPw = pwInput.type === 'password';
+          pwInput.type = isPw ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-pressed', isPw ? 'true' : 'false');
+          toggleBtn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+          var icon = toggleBtn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = isPw ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      // Login form validation, invalid credentials, and loading state
+      var form = document.getElementById('login-form');
+      var submitBtn = document.getElementById('login-submit-btn');
+      var spinner = document.getElementById('login-spinner');
+      var btnLabel = document.getElementById('login-btn-label');
+      var errBanner = document.getElementById('login-error-banner');
+      var okBanner = document.getElementById('login-success-banner');
+
+      function setErr(inputId, errId, show) {
+        var input = document.getElementById(inputId);
+        var err = document.getElementById(errId);
+        if (!input || !err) return;
+        err.classList.toggle('hidden', !show);
+        if (show) {
+          input.classList.add('border-error');
+          input.setAttribute('aria-invalid', 'true');
+        } else {
+          input.classList.remove('border-error');
+          input.removeAttribute('aria-invalid');
+        }
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          errBanner.classList.add('hidden');
+          okBanner.classList.add('hidden');
+
+          var email = document.getElementById('login-email').value.trim();
+          var pw = pwInput.value;
+
+          var emailErr = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+          var pwErr = pw.length === 0;
+
+          setErr('login-email', 'err-login-email', emailErr);
+          setErr('login-password', 'err-login-password', pwErr);
+
+          if (!emailErr && !pwErr) {
+            submitBtn.disabled = true;
+            spinner.classList.remove('hidden');
+            btnLabel.textContent = 'Signing in...';
+
+            setTimeout(function () {
+              spinner.classList.add('hidden');
+              btnLabel.textContent = 'Sign In';
+              submitBtn.disabled = false;
+
+              if (pw === 'invalid' || pw === 'wrong') {
+                errBanner.classList.remove('hidden');
+              } else {
+                okBanner.classList.remove('hidden');
+              }
+            }, 800);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

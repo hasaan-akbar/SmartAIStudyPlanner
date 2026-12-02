@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Recommendation Detail — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#assistant" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">forum</span>
+            <span class="font-label text-label-lg">AI Assistant</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">AI Study Assistant</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Recommendation Detail</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Editorial Content -->
+      <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Back Navigation & Advisory Banner -->
+        <section class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <a href="#assistant" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:text-primary-navy">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span>Back to AI Study Assistant</span>
+            </a>
+            <span id="rec-status-badge" class="px-3 py-1 rounded-full bg-soft-teal text-primary-navy font-label text-label-sm">
+              Advisory Suggestion · Not Applied
+            </span>
+          </div>
+
+          <div class="p-4 rounded bg-soft-teal/40 border border-primary/25 flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <p class="font-body text-body-sm text-primary-navy">
+              <span class="font-semibold">Advisory recommendation only:</span> No changes have been made to your saved study schedule or academic records. Explicit confirmation is required before applying any adjustments.
+            </p>
+          </div>
+        </section>
+
+        <!-- Action Feedback Banner (Shown after Confirm or Dismiss) -->
+        <div id="rec-feedback-banner" class="hidden p-4 rounded border flex items-start gap-3" role="status">
+          <span id="rec-feedback-icon" class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+          <span id="rec-feedback-text" class="font-body text-body-sm font-medium"></span>
+        </div>
+
+        <!-- Recommendation Title & Explanation -->
+        <article class="bg-surface border border-border rounded-md p-6 flex flex-col gap-6">
+          <header class="flex flex-col gap-2 pb-5 border-b border-border">
+            <span class="font-label text-label-sm text-primary uppercase tracking-wider">Schedule Adjustment Suggestion</span>
+            <h1 class="font-headline text-headline-lg text-primary-navy">
+              Reallocate Thursday Evening &amp; Saturday Morning for CS 229 &amp; MATH 104
+            </h1>
+            <p class="font-body text-body-md text-text-secondary">
+              Move 2 hours of lower-urgency reading from Thursday evening to Saturday afternoon so you can complete <span class="font-medium text-primary-navy">CS 229 Problem Set 3</span> and your <span class="font-medium text-primary-navy">MATH 104 Proof Draft</span> ahead of their deadlines.
+            </p>
+          </header>
+
+          <!-- Related Subjects and Tasks -->
+          <section class="flex flex-col gap-3" aria-labelledby="related-heading">
+            <h2 id="related-heading" class="font-headline text-title-md text-primary-navy">Related subjects &amp; tasks</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-1">
+                <span class="font-label text-label-sm text-primary uppercase">CS 229 · Machine Learning</span>
+                <span class="font-label text-label-lg text-primary-navy">Problem Set 3</span>
+                <span class="font-body text-body-sm text-text-secondary">Due Thu, Nov 28 · +1h proposed</span>
+              </div>
+              <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-1">
+                <span class="font-label text-label-sm text-primary uppercase">MATH 104 · Linear Algebra</span>
+                <span class="font-label text-label-lg text-primary-navy">Proof Draft</span>
+                <span class="font-body text-body-sm text-text-secondary">Due Fri, Nov 29 · +1h proposed</span>
+              </div>
+              <div class="p-3.5 rounded bg-background border border-border flex flex-col gap-1">
+                <span class="font-label text-label-sm text-text-secondary uppercase">BIO 110 · Cell Biology</span>
+                <span class="font-label text-label-lg text-primary-navy">Lab Report Reading</span>
+                <span class="font-body text-body-sm text-text-secondary">Due Mon, Dec 02 · Shifted to Sat PM</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Reasoning & Scheduling Considerations -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <section class="flex flex-col gap-2.5" aria-labelledby="reasoning-heading">
+              <h2 id="reasoning-heading" class="font-headline text-title-md text-primary-navy">Reasoning behind this suggestion</h2>
+              <ul class="list-disc pl-5 flex flex-col gap-2 font-body text-body-sm text-text-secondary">
+                <li><span class="font-medium text-primary-navy">CS 229 Problem Set 3</span> is due in 36 hours and overlaps with next week&#39;s midterm scope.</li>
+                <li>Your current Thursday 6:00–8:00 PM block is assigned to <span class="font-medium text-primary-navy">BIO 110</span>, which is not due until Monday.</li>
+                <li>Swapping those blocks keeps total weekly hours unchanged while reducing deadline risk.</li>
+              </ul>
+            </section>
+
+            <section class="flex flex-col gap-2.5" aria-labelledby="considerations-heading">
+              <h2 id="considerations-heading" class="font-headline text-title-md text-primary-navy">Scheduling considerations</h2>
+              <ul class="list-disc pl-5 flex flex-col gap-2 font-body text-body-sm text-text-secondary">
+                <li>Stays within your configured <span class="font-medium text-primary-navy">3h / day</span> maximum study capacity.</li>
+                <li>Preserves your <span class="font-medium text-primary-navy">50-minute</span> focus block preference with 10-minute breaks.</li>
+                <li>Respects your <span class="font-medium text-primary-navy">9:30 PM</span> daily study cutoff.</li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Potential Warnings -->
+          <section class="p-4 rounded bg-soft-amber text-on-soft-amber border border-warning/30 flex items-start gap-3" aria-labelledby="warnings-heading">
+            <span class="material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5" aria-hidden="true">warning</span>
+            <div class="flex flex-col gap-1">
+              <h2 id="warnings-heading" class="font-headline text-title-sm text-on-soft-amber">Potential warning</h2>
+              <p class="font-body text-body-sm">
+                Moving <span class="font-medium">BIO 110 Lab Report Reading</span> to Saturday afternoon leaves only 1 day of buffer before Monday&#39;s lab discussion. If you expect weekend commitments, consider keeping Thursday&#39;s block split instead.
+              </p>
+            </div>
+          </section>
+
+          <!-- Inline Edit Panel (Hidden until "Edit" clicked) -->
+          <section id="edit-panel" class="hidden p-4 rounded bg-background border border-border flex-col gap-3" aria-label="Edit recommendation before applying">
+            <h3 class="font-headline text-title-sm text-primary-navy">Adjust proposed block before confirming</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex flex-col gap-1">
+                <label for="edit-slot" class="font-label text-label-sm text-primary-navy">Target replacement slot for BIO 110</label>
+                <select id="edit-slot" class="h-10 rounded border-border bg-surface text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="Sat 2:00 PM – 4:00 PM">Saturday 2:00 PM – 4:00 PM (Recommended)</option>
+                  <option value="Sun 10:00 AM – 12:00 PM">Sunday 10:00 AM – 12:00 PM</option>
+                  <option value="Fri 4:00 PM – 6:00 PM">Friday 4:00 PM – 6:00 PM</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="edit-duration" class="font-label text-label-sm text-primary-navy">CS 229 Thursday allocation</label>
+                <select id="edit-duration" class="h-10 rounded border-border bg-surface text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="2 hours (full swap)">2 hours (full swap)</option>
+                  <option value="1 hour (split with BIO 110)">1 hour (split with BIO 110)</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Contextual Action Bar (Accept, Edit, Dismiss) -->
+          <div class="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
+            <button id="dismiss-rec-btn" type="button" class="h-10 px-4 inline-flex items-center justify-center rounded border border-border bg-surface text-text-secondary hover:text-primary-navy hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">
+              Dismiss
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="edit-rec-btn" type="button" class="h-10 px-4 inline-flex items-center justify-center gap-1.5 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                <span>Edit</span>
+              </button>
+              <button id="accept-rec-btn" type="button" class="h-10 px-5 inline-flex items-center justify-center gap-2 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-lg transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                <span>Accept &amp; Confirm</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Explicit Confirmation Dialog before modifying saved schedule -->
+  <div id="confirm-apply-dialog" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title">
+    <div class="w-full max-w-md bg-surface border border-border rounded-lg shadow-lg overflow-hidden flex flex-col">
+      <div class="px-5 py-4 bg-surface-subtle border-b border-border flex items-center justify-between gap-3">
+        <h3 id="confirm-dialog-title" class="font-headline text-title-md text-primary-navy">Confirm schedule changes</h3>
+        <button id="dialog-close-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:text-primary-navy hover:bg-background focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-5 flex flex-col gap-3">
+        <p class="font-body text-body-md text-primary-navy">
+          Applying this suggestion will update your saved weekly timetable:
+        </p>
+        <ul class="list-disc pl-5 flex flex-col gap-1.5 font-body text-body-sm text-text-secondary">
+          <li>Assign <span id="confirm-duration-text" class="font-medium text-primary-navy">2 hours</span> on Thursday evening to CS 229 &amp; MATH 104.</li>
+          <li>Move BIO 110 Lab Report Reading to <span id="confirm-slot-text" class="font-medium text-primary-navy">Sat 2:00 PM – 4:00 PM</span>.</li>
+        </ul>
+      </div>
+      <div class="px-5 py-4 bg-surface-subtle border-t border-border flex items-center justify-end gap-2.5">
+        <button id="dialog-cancel-btn" type="button" class="h-9 px-3.5 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">
+          Cancel
+        </button>
+        <button id="dialog-confirm-btn" type="button" class="h-9 px-4 rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">
+          Confirm &amp; Apply to Schedule
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('workspace-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const editPanel = document.getElementById('edit-panel');
+      const editBtn = document.getElementById('edit-rec-btn');
+      const acceptBtn = document.getElementById('accept-rec-btn');
+      const dismissBtn = document.getElementById('dismiss-rec-btn');
+
+      const dialog = document.getElementById('confirm-apply-dialog');
+      const dialogClose = document.getElementById('dialog-close-btn');
+      const dialogCancel = document.getElementById('dialog-cancel-btn');
+      const dialogConfirm = document.getElementById('dialog-confirm-btn');
+
+      const statusBadge = document.getElementById('rec-status-badge');
+      const feedbackBanner = document.getElementById('rec-feedback-banner');
+      const feedbackIcon = document.getElementById('rec-feedback-icon');
+      const feedbackText = document.getElementById('rec-feedback-text');
+
+      editBtn.addEventListener('click', function () {
+        editPanel.classList.toggle('hidden');
+        editPanel.classList.toggle('flex');
+      });
+
+      acceptBtn.addEventListener('click', function () {
+        document.getElementById('confirm-slot-text').textContent = document.getElementById('edit-slot').value;
+        document.getElementById('confirm-duration-text').textContent = document.getElementById('edit-duration').value;
+        dialog.classList.remove('hidden');
+        dialog.classList.add('flex');
+      });
+
+      function closeDialog() {
+        dialog.classList.add('hidden');
+        dialog.classList.remove('flex');
+      }
+      dialogClose.addEventListener('click', closeDialog);
+      dialogCancel.addEventListener('click', closeDialog);
+
+      dialogConfirm.addEventListener('click', function () {
+        closeDialog();
+        statusBadge.textContent = 'Applied to Schedule';
+        statusBadge.className = 'px-3 py-1 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm';
+        feedbackBanner.className = 'p-4 rounded bg-soft-green border border-success/30 text-primary-navy flex items-start gap-3';
+        feedbackIcon.className = 'material-symbols-outlined text-[20px] text-on-soft-green shrink-0 mt-0.5';
+        feedbackIcon.textContent = 'check_circle';
+        feedbackText.textContent = 'Confirmed: Your weekly study schedule has been updated with the approved blocks.';
+        feedbackBanner.classList.remove('hidden');
+      });
+
+      dismissBtn.addEventListener('click', function () {
+        statusBadge.textContent = 'Dismissed';
+        statusBadge.className = 'px-3 py-1 rounded-full bg-surface-subtle text-text-secondary font-label text-label-sm';
+        feedbackBanner.className = 'p-4 rounded bg-surface-subtle border border-border text-primary-navy flex items-start gap-3';
+        feedbackIcon.className = 'material-symbols-outlined text-[20px] text-text-secondary shrink-0 mt-0.5';
+        feedbackIcon.textContent = 'info';
+        feedbackText.textContent = 'Recommendation dismissed. Your saved study schedule remains unchanged.';
+        feedbackBanner.classList.remove('hidden');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeDialog();
+      });
+    })();
+  </script>
+
+
+</body></html>

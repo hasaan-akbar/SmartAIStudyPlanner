@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing History — Smart AI Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#14243A',
+        'on-primary-navy': '#FFFFFF',
+        'academic-teal': '#0F766E',
+        'on-academic-teal': '#FFFFFF',
+        'background': '#F7F8F5',
+        'on-background': '#14243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#14243A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#334155',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#14243A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'soft-teal': '#E0F2F1',
+        'on-soft-teal': '#0F766E',
+        'soft-amber': '#FEF3C7',
+        'on-soft-amber': '#14243A',
+        'soft-red': '#FEE2E2',
+        'on-soft-red': '#14243A',
+        'soft-green': '#DCFCE7',
+        'on-soft-green': '#15803D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1 min-w-0">
+          <a href="#dashboard" class="flex items-center gap-2.5 text-on-primary-navy min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </span>
+            <span class="font-title text-title-sm text-on-primary-navy leading-tight truncate">Smart AI Study Planner</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#planner" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+            <span class="font-label text-label-lg">Study planner</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="#tasks" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+              <span class="font-label text-label-lg">Tasks &amp; Exams</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-on-primary-navy/15 text-on-primary-navy font-label text-label-md tabular-nums">5</span>
+          </a>
+          <a href="#sessions" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg">Focus timer</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary-navy/15 flex flex-col gap-3">
+        <nav aria-label="Account navigation" class="flex flex-col gap-1">
+          <a href="#availability" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-navy/80 hover:text-on-primary-navy hover:bg-on-primary-navy/10 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg">Availability</span>
+          </a>
+          <a href="#settings" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 px-2 pt-2 border-t border-on-primary-navy/15">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">ES</div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-lg text-on-primary-navy truncate">Elena Sato</span>
+            <span class="font-label text-label-md text-on-primary-navy/75 truncate">B.S. Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-on-surface shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-headline text-title-md text-primary-navy whitespace-nowrap">Settings</span>
+            <span class="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <span class="hidden sm:inline font-body text-body-sm text-text-secondary truncate">Billing History</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-text-secondary hover:bg-surface-subtle hover:text-primary-navy transition-colors duration-state-change shrink-0 focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded border border-border bg-surface">
+            <span class="w-6 h-6 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-md">ES</span>
+            <span class="hidden sm:inline font-label text-label-md text-primary-navy">Elena</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+        <!-- Page Heading & Settings Sub-Nav -->
+        <section class="flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <a href="#subscription-overview" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-navy">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                  <span>Back to Subscription Overview</span>
+                </a>
+              </div>
+              <h1 class="font-headline text-headline-lg text-primary-navy">Billing History</h1>
+              <p class="font-body text-body-md text-text-secondary">
+                Review past subscription invoices, payment verification statuses, and available receipts.
+              </p>
+            </div>
+          </div>
+
+          <nav aria-label="Settings sections" class="flex items-center gap-1 border-b border-border overflow-x-auto">
+            <a href="#profile" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Profile</a>
+            <a href="#academic" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Academic Preferences</a>
+            <a href="#schedule" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Schedule Preferences</a>
+            <a href="#notifications" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Notifications</a>
+            <a href="#security" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Security</a>
+            <a href="#connected" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Connected Services</a>
+            <a href="#data-privacy" class="px-3.5 py-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-primary-navy whitespace-nowrap">Data &amp; Privacy</a>
+            <a href="#plan-billing" aria-current="page" class="px-3.5 py-2.5 border-b-2 border-primary font-label text-label-md text-primary-navy whitespace-nowrap">Plan &amp; Billing</a>
+          </nav>
+        </section>
+
+        <!-- Receipt Action Feedback Banner -->
+        <div id="receipt-status-banner" class="hidden p-4 rounded bg-soft-teal text-primary-navy flex items-center justify-between gap-3" role="status">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">receipt_long</span>
+            <span id="receipt-status-text" class="font-body text-body-sm font-medium"></span>
+          </div>
+          <button id="dismiss-receipt-banner" type="button" aria-label="Dismiss notice" class="inline-flex items-center justify-center w-7 h-7 rounded hover:bg-primary/10 text-primary-navy focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Filter & Security Note Bar -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3" aria-label="Filter billing transactions">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Transaction status filter">
+            <button type="button" data-tx-filter="ALL" class="tx-filter-btn h-8 px-3 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">All</button>
+            <button type="button" data-tx-filter="PAID" class="tx-filter-btn h-8 px-3 rounded-full bg-surface border border-border text-text-secondary hover:text-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">Paid</button>
+            <button type="button" data-tx-filter="PENDING" class="tx-filter-btn h-8 px-3 rounded-full bg-surface border border-border text-text-secondary hover:text-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">Pending</button>
+            <button type="button" data-tx-filter="FAILED" class="tx-filter-btn h-8 px-3 rounded-full bg-surface border border-border text-text-secondary hover:text-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">Failed</button>
+            <button type="button" data-tx-filter="EMPTY" class="tx-filter-btn h-8 px-3 rounded-full bg-surface border border-border text-text-secondary hover:text-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">Empty State</button>
+          </div>
+
+          <div class="inline-flex items-center gap-1.5 font-body text-body-sm text-text-secondary">
+            <span class="material-symbols-outlined text-[16px] text-primary shrink-0" aria-hidden="true">lock</span>
+            <span>Full payment card details are never stored or displayed.</span>
+          </div>
+        </section>
+
+        <!-- Transaction Table Card -->
+        <section id="tx-table-card" class="bg-surface border border-border rounded-md overflow-hidden flex flex-col" aria-labelledby="tx-table-heading">
+          <div class="px-5 py-3.5 border-b border-border flex items-center justify-between gap-2">
+            <h2 id="tx-table-heading" class="font-headline text-title-md text-primary-navy">Invoices &amp; transactions</h2>
+            <span id="tx-count-label" class="font-body text-body-sm text-text-secondary tabular-nums">6 records</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-text-secondary whitespace-nowrap">Invoice #</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-text-secondary whitespace-nowrap">Billing Date</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-text-secondary whitespace-nowrap">Amount</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-text-secondary whitespace-nowrap">Currency</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-text-secondary whitespace-nowrap">Payment Provider</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-text-secondary whitespace-nowrap">Status</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-text-secondary text-right whitespace-nowrap">Receipt / Invoice</th>
+                </tr>
+              </thead>
+              <tbody id="tx-tbody" class="divide-y divide-border bg-surface">
+                <!-- Rows populated by script -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State (hidden unless filter = EMPTY) -->
+          <div id="tx-empty-state" class="hidden p-10 text-center flex-col items-center gap-3">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-subtle text-text-secondary">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">receipt_long</span>
+            </span>
+            <h3 class="font-headline text-title-md text-primary-navy">No billing transactions yet</h3>
+            <p class="font-body text-body-sm text-text-secondary max-w-md text-pretty">
+              Your invoices and payment receipts will appear here once a Premium subscription charge is processed.
+            </p>
+            <a href="#upgrade" class="mt-1 h-9 px-4 inline-flex items-center justify-center rounded bg-primary text-on-primary hover:bg-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary">
+              View Upgrade Options
+            </a>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div id="tx-pagination" class="px-5 py-3.5 bg-surface-subtle border-t border-border flex flex-wrap items-center justify-between gap-3">
+            <span id="pagination-summary" class="font-body text-body-sm text-text-secondary tabular-nums">Showing 1–5 of 6 invoices</span>
+            <div class="inline-flex items-center gap-1.5">
+              <button id="prev-page-btn" type="button" class="h-8 px-3 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-md disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-primary">
+                Previous
+              </button>
+              <button id="page-1-btn" type="button" class="h-8 w-8 rounded bg-primary text-on-primary font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">1</button>
+              <button id="page-2-btn" type="button" class="h-8 w-8 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary">2</button>
+              <button id="next-page-btn" type="button" class="h-8 px-3 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-md disabled:bg-surface-subtle disabled:text-text-secondary disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-primary">
+                Next
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('workspace-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const transactions = [
+        { invoice: 'INV-2026-1042', date: 'Nov 26, 2026', amount: '[Amount]', currency: 'USD', provider: '[Payment Provider]', status: 'PENDING' },
+        { invoice: 'INV-2026-1038', date: 'Nov 01, 2026', amount: '[Amount]', currency: 'USD', provider: '[Payment Provider]', status: 'FAILED' },
+        { invoice: 'INV-2026-1029', date: 'Oct 01, 2026', amount: '[Amount]', currency: 'USD', provider: '[Payment Provider]', status: 'PAID' },
+        { invoice: 'INV-2026-1015', date: 'Sep 01, 2026', amount: '[Amount]', currency: 'USD', provider: '[Payment Provider]', status: 'PAID' },
+        { invoice: 'INV-2026-1004', date: 'Aug 01, 2026', amount: '[Amount]', currency: 'USD', provider: '[Payment Provider]', status: 'PAID' },
+        { invoice: 'INV-2026-0991', date: 'Jul 01, 2026', amount: '[Amount]', currency: 'USD', provider: '[Payment Provider]', status: 'PAID' }
+      ];
+
+      let currentFilter = 'ALL';
+      let currentPage = 1;
+      const pageSize = 5;
+
+      const tbody = document.getElementById('tx-tbody');
+      const emptyState = document.getElementById('tx-empty-state');
+      const paginationBar = document.getElementById('tx-pagination');
+      const countLabel = document.getElementById('tx-count-label');
+      const pageSummary = document.getElementById('pagination-summary');
+      const prevBtn = document.getElementById('prev-page-btn');
+      const nextBtn = document.getElementById('next-page-btn');
+      const p1Btn = document.getElementById('page-1-btn');
+      const p2Btn = document.getElementById('page-2-btn');
+      const receiptBanner = document.getElementById('receipt-status-banner');
+      const receiptText = document.getElementById('receipt-status-text');
+      const dismissBanner = document.getElementById('dismiss-receipt-banner');
+
+      if (dismissBanner) {
+        dismissBanner.addEventListener('click', function () {
+          receiptBanner.classList.add('hidden');
+        });
+      }
+
+      function statusBadge(status) {
+        if (status === 'PAID') {
+          return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-soft-green text-on-soft-green font-label text-label-sm">Paid</span>';
+        }
+        if (status === 'PENDING') {
+          return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-soft-amber text-on-soft-amber font-label text-label-sm">Pending</span>';
+        }
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-soft-red text-on-soft-red font-label text-label-sm">Failed</span>';
+      }
+
+      function receiptCell(tx) {
+        if (tx.status === 'PAID') {
+          return '<button type="button" data-invoice="' + tx.invoice + '" class="download-invoice-btn inline-flex items-center gap-1.5 h-8 px-3 rounded border border-border bg-surface text-primary-navy hover:bg-surface-subtle font-label text-label-sm focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span><span>Invoice</span></button>';
+        }
+        if (tx.status === 'PENDING') {
+          return '<span class="font-body text-body-sm text-text-secondary">Verifying</span>';
+        }
+        return '<span class="font-body text-body-sm text-text-secondary">Unavailable</span>';
+      }
+
+      function render() {
+        const filtered = currentFilter === 'EMPTY'
+          ? []
+          : transactions.filter(function (t) { return currentFilter === 'ALL' || t.status === currentFilter; });
+
+        countLabel.textContent = filtered.length + (filtered.length === 1 ? ' record' : ' records');
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+          paginationBar.classList.add('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+        paginationBar.classList.remove('hidden');
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * pageSize;
+        const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+        tbody.innerHTML = pageItems.map(function (tx) {
+          return '<tr>' +
+            '<td class="px-5 py-3.5 font-label text-label-md text-primary-navy tabular-nums whitespace-nowrap">' + tx.invoice + '</td>' +
+            '<td class="px-5 py-3.5 font-body text-body-sm text-text-secondary tabular-nums whitespace-nowrap">' + tx.date + '</td>' +
+            '<td class="px-5 py-3.5 font-body text-body-sm font-medium text-primary-navy tabular-nums whitespace-nowrap">' + tx.amount + '</td>' +
+            '<td class="px-5 py-3.5 font-body text-body-sm text-text-secondary whitespace-nowrap">' + tx.currency + '</td>' +
+            '<td class="px-5 py-3.5 font-body text-body-sm text-text-secondary whitespace-nowrap">' + tx.provider + '</td>' +
+            '<td class="px-5 py-3.5 whitespace-nowrap">' + statusBadge(tx.status) + '</td>' +
+            '<td class="px-5 py-3.5 text-right whitespace-nowrap">' + receiptCell(tx) + '</td>' +
+          '</tr>';
+        }).join('');
+
+        const endIdx = startIdx + pageItems.length;
+        pageSummary.textContent = 'Showing ' + (startIdx + 1) + '–' + endIdx + ' of ' + filtered.length + ' invoices';
+        prevBtn.disabled = currentPage === 1;
+        nextBtn.disabled = currentPage >= totalPages;
+
+        p2Btn.classList.toggle('hidden', totalPages < 2);
+        p1Btn.className = currentPage === 1
+          ? 'h-8 w-8 rounded bg-primary text-on-primary font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary'
+          : 'h-8 w-8 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary';
+        p2Btn.className = currentPage === 2
+          ? 'h-8 w-8 rounded bg-primary text-on-primary font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary'
+          : 'h-8 w-8 rounded border border-border bg-surface text-primary-navy hover:bg-background font-label text-label-md focus-visible:ring-2 focus-visible:ring-primary';
+
+        document.querySelectorAll('.download-invoice-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const inv = btn.getAttribute('data-invoice');
+            receiptText.textContent = 'Invoice ' + inv + ' receipt opened via your verified billing portal.';
+            receiptBanner.classList.remove('hidden');
+          });
+        });
+      }
+
+      document.querySelectorAll('.tx-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentFilter = btn.getAttribute('data-tx-filter');
+          currentPage = 1;
+          document.querySelectorAll('.tx-filter-btn').forEach(function (b) {
+            b.className = (b === btn)
+              ? 'tx-filter-btn h-8 px-3 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary'
+              : 'tx-filter-btn h-8 px-3 rounded-full bg-surface border border-border text-text-secondary hover:text-primary-navy font-label text-label-md transition-colors duration-state-change focus-visible:ring-2 focus-visible:ring-primary';
+          });
+          render();
+        });
+      });
+
+      prevBtn.addEventListener('click', function () { if (currentPage > 1) { currentPage--; render(); } });
+      nextBtn.addEventListener('click', function () { currentPage++; render(); });
+      p1Btn.addEventListener('click', function () { currentPage = 1; render(); });
+      p2Btn.addEventListener('click', function () { currentPage = 2; render(); });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
