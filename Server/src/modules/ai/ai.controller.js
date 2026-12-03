@@ -1,58 +1,83 @@
 import { ApiResponse } from '../../utils/ApiResponse.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
-import { aiService } from './ai.service.js';
+import { aiService as defaultAIService } from './ai.service.js';
 
 /**
- * HTTP controller for AI usage, AI Study Assistant conversations, and AI recommendations.
+ * Factory creating the HTTP controller for AI usage, AI Study Assistant, and AI recommendations.
  */
-export const aiController = {
-  getUsage: asyncHandler(async (req, res) => {
-    const data = await aiService.getUsage(req.user.id);
-    return ApiResponse.ok(res, data, 'AI usage summary retrieved.');
-  }),
+export function createAIController(service = defaultAIService) {
+  return {
+    getUsage: asyncHandler(async (req, res) => {
+      const data = await service.getUsage(req.user.id, req.validated?.query ?? {});
+      return ApiResponse.ok(res, data, 'AI usage summary retrieved.');
+    }),
 
-  listConversations: asyncHandler(async (req, res) => {
-    const data = await aiService.listConversations(req.user.id);
-    return ApiResponse.ok(res, data, 'AI conversations retrieved.');
-  }),
+    listConversations: asyncHandler(async (req, res) => {
+      const data = await service.listConversations(req.user.id, req.validated?.query ?? {});
+      return ApiResponse.ok(res, data, 'AI conversations retrieved.');
+    }),
 
-  getConversation: asyncHandler(async (req, res) => {
-    const data = await aiService.getConversationById(req.user.id, req.params.id);
-    return ApiResponse.ok(res, data, 'AI conversation retrieved.');
-  }),
+    createConversation: asyncHandler(async (req, res) => {
+      const data = await service.createConversation(req.user.id, req.validated?.body ?? req.body);
+      return ApiResponse.created(res, data, 'AI conversation created.');
+    }),
 
-  sendMessage: asyncHandler(async (req, res) => {
-    const data = await aiService.sendAssistantMessage(req.user.id, req.validated?.body ?? req.body);
-    return ApiResponse.created(res, data, 'Assistant response generated.');
-  }),
+    getConversation: asyncHandler(async (req, res) => {
+      const data = await service.getConversationById(req.user.id, req.params.id);
+      return ApiResponse.ok(res, data, 'AI conversation retrieved.');
+    }),
 
-  getRecommendation: asyncHandler(async (req, res) => {
-    const data = await aiService.getRecommendationById(req.user.id, req.params.id);
-    return ApiResponse.ok(res, data, 'AI recommendation retrieved.');
-  }),
+    deleteConversation: asyncHandler(async (req, res) => {
+      await service.deleteConversation(req.user.id, req.params.id);
+      return ApiResponse.noContent(res);
+    }),
 
-  decideRecommendation: asyncHandler(async (req, res) => {
-    const data = await aiService.decideRecommendation(
-      req.user.id,
-      req.params.id,
-      req.validated?.body ?? req.body
-    );
-    return ApiResponse.ok(res, data, 'Recommendation decision recorded.');
-  }),
+    sendMessage: asyncHandler(async (req, res) => {
+      const data = await service.sendAssistantMessage(req.user.id, req.validated?.body ?? req.body);
+      return ApiResponse.created(res, data, 'Assistant response generated.');
+    }),
 
-  applyRecommendation: asyncHandler(async (req, res) => {
-    const data = await aiService.decideRecommendation(req.user.id, req.params.id, {
-      decision: 'accepted',
-    });
-    return ApiResponse.ok(res, data, 'Recommendation applied.');
-  }),
+    listRecommendations: asyncHandler(async (req, res) => {
+      const data = await service.listRecommendations(
+        req.user.id,
+        req.validated?.query ?? {}
+      );
+      return ApiResponse.ok(res, data, 'AI recommendations retrieved.');
+    }),
 
-  dismissRecommendation: asyncHandler(async (req, res) => {
-    const data = await aiService.decideRecommendation(req.user.id, req.params.id, {
-      decision: 'dismissed',
-    });
-    return ApiResponse.ok(res, data, 'Recommendation dismissed.');
-  }),
-};
+    getRecommendation: asyncHandler(async (req, res) => {
+      const data = await service.getRecommendationById(req.user.id, req.params.id);
+      return ApiResponse.ok(res, data, 'AI recommendation retrieved.');
+    }),
+
+    decideRecommendation: asyncHandler(async (req, res) => {
+      const data = await service.decideRecommendation(
+        req.user.id,
+        req.params.id,
+        req.validated?.body ?? req.body
+      );
+      return ApiResponse.ok(res, data, 'Recommendation decision recorded.');
+    }),
+
+    applyRecommendation: asyncHandler(async (req, res) => {
+      const data = await service.decideRecommendation(req.user.id, req.params.id, {
+        decision: 'accepted',
+        adjustments: req.body?.adjustments || {},
+        note: req.body?.note || '',
+      });
+      return ApiResponse.ok(res, data, 'Recommendation applied.');
+    }),
+
+    dismissRecommendation: asyncHandler(async (req, res) => {
+      const data = await service.decideRecommendation(req.user.id, req.params.id, {
+        decision: 'dismissed',
+        note: req.body?.note || '',
+      });
+      return ApiResponse.ok(res, data, 'Recommendation dismissed.');
+    }),
+  };
+}
+
+export const aiController = createAIController();
 
 export default aiController;

@@ -38,6 +38,18 @@ export function errorHandler(err, req, res, _next) {
     statusCode = HTTP_STATUS.FORBIDDEN;
     code = ERROR_CODES.FORBIDDEN;
     message = 'Cross-origin request blocked by CORS policy.';
+  } else if (
+    ['ECONNREFUSED', 'ETIMEDOUT', 'PROTOCOL_CONNECTION_LOST', 'ER_ACCESS_DENIED_ERROR', 'ER_CON_COUNT_ERROR'].includes(
+      err?.code
+    )
+  ) {
+    statusCode = HTTP_STATUS.SERVICE_UNAVAILABLE;
+    code = ERROR_CODES.SERVICE_UNAVAILABLE;
+    message = 'Database service is temporarily unavailable. Please try again shortly.';
+  } else if (err?.code === 'ER_DUP_ENTRY') {
+    statusCode = HTTP_STATUS.CONFLICT;
+    code = ERROR_CODES.CONFLICT;
+    message = 'A conflicting record already exists.';
   }
 
   const logMeta = {

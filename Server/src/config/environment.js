@@ -1,6 +1,15 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const SERVER_ENV_PATH = path.resolve(__dirname, '../../.env');
+
+// Load Server/.env regardless of working directory without failing when absent.
+dotenv.config({ path: SERVER_ENV_PATH, quiet: true });
+
+const ALLOWED_NODE_ENVS = Object.freeze(['development', 'test', 'staging', 'production']);
 
 /**
  * Parses an integer environment variable with a safe numeric fallback.
@@ -9,7 +18,8 @@ dotenv.config();
  * @returns {number}
  */
 function parseIntEnv(raw, fallback) {
-  const parsed = Number.parseInt(String(raw ?? ''), 10);
+  if (raw === undefined || raw === null || String(raw).trim() === '') return fallback;
+  const parsed = Number.parseInt(String(raw), 10);
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
@@ -42,93 +52,164 @@ function parseListEnv(raw, fallback = []) {
 }
 
 /**
- * Centralized environment configuration (NFR-PORT-01).
- * Never hardcodes production credentials, secrets, or API keys.
+ * Checks whether a configured secret/value is missing or still using a template placeholder.
+ * @param {unknown} value
+ * @returns {boolean}
  */
-export const env = Object.freeze({
-  nodeEnv: process.env.NODE_ENV || 'development',
-  isProduction: (process.env.NODE_ENV || 'development') === 'production',
-  isTest: (process.env.NODE_ENV || 'development') === 'test',
-  port: parseIntEnv(process.env.PORT, 5000),
-  apiPrefix: process.env.API_PREFIX || '/api/v1',
-  appClientUrl: process.env.APP_CLIENT_URL || 'http://localhost:5173',
-  trustProxy: parseBoolEnv(process.env.TRUST_PROXY, false),
-
-  db: Object.freeze({
-    host: process.env.DB_HOST || 'localhost',
-    port: parseIntEnv(process.env.DB_PORT, 3306),
-    name: process.env.DB_NAME || 'smart_ai_study_planner',
-    user: process.env.DB_USER || '',
-    password: process.env.DB_PASSWORD || '',
-    connectionLimit: parseIntEnv(process.env.DB_POOL_LIMIT, 10),
-    timezone: process.env.DB_TIMEZONE || 'Z',
-  }),
-
-  jwt: Object.freeze({
-    accessSecret: process.env.JWT_SECRET || '',
-    refreshSecret: process.env.JWT_REFRESH_SECRET || '',
-    accessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN || '15m',
-    refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d',
-  }),
-
-  cors: Object.freeze({
-    origins: parseListEnv(process.env.CORS_ORIGIN, ['http://localhost:5173']),
-  }),
-
-  ai: Object.freeze({
-    provider: process.env.AI_PROVIDER || 'unconfigured',
-    apiKey: process.env.AI_PROVIDER_API_KEY || '',
-    model: process.env.AI_MODEL || '',
-    timeoutMs: parseIntEnv(process.env.AI_TIMEOUT_MS, 25000),
-    maxRetries: parseIntEnv(process.env.AI_MAX_RETRIES, 1),
-    monthlyBudgetLimit: Number(process.env.AI_MONTHLY_BUDGET_LIMIT || 0),
-  }),
-
-  email: Object.freeze({
-    smtpHost: process.env.EMAIL_SMTP_HOST || '',
-    smtpPort: parseIntEnv(process.env.EMAIL_SMTP_PORT, 587),
-    smtpUser: process.env.EMAIL_SMTP_USER || '',
-    smtpPassword: process.env.EMAIL_SMTP_PASSWORD || '',
-    fromAddress: process.env.EMAIL_FROM_ADDRESS || 'no-reply@example.com',
-    fromName: process.env.EMAIL_FROM_NAME || 'Smart AI Study Planner',
-  }),
-
-  payment: Object.freeze({
-    provider: process.env.PAYMENT_PROVIDER || 'unconfigured',
-    secretKey: process.env.PAYMENT_PROVIDER_SECRET_KEY || '',
-    webhookSecret: process.env.PAYMENT_WEBHOOK_SECRET || '',
-  }),
-
-  logging: Object.freeze({
-    level: process.env.LOG_LEVEL || 'info',
-  }),
-
-  jobs: Object.freeze({
-    enabled: parseBoolEnv(process.env.ENABLE_BACKGROUND_JOBS, false),
-  }),
-});
+function isPlaceholderOrEmpty(value) {
+  if (value === undefined || value === null) return true;
+  const trimmed = String(value).trim();
+  return (
+    trimmed.length === 0 ||
+    trimmed.startsWith('replace_with_') ||
+    trimmed.startsWith('your_')
+  );
+}
 
 /**
- * Validates required environment variables without leaking their values.
- * @param {{ requireRuntimeSecrets?: boolean }} [options]
- * @returns {{ valid: boolean, missing: string[], warnings: string[] }}
+ * Builds a typed, immutable configuration object from an environment dictionary.
+ * @param {Record<string, string | undefined>} [rawEnv]
  */
-export function validateEnvironment({ requireRuntimeSecrets = env.isProduction } = {}) {
+export function buildEnvironment(rawEnv = process.env) {
+  const nodeEnv = rawEnv.NODE_ENV || 'development';
+
+  return Object.freeze({
+    nodeEnv,
+    isProduction: nodeEnv === 'production',
+    isTest: nodeEnv === 'test',
+    port: parseIntEnv(rawEnv.PORT, 5000),
+    apiPrefix: rawEnv.API_PREFIX || '/api/v1',
+    appClientUrl: rawEnv.APP_CLIENT_URL || 'http://localhost:5173',
+    trustProxy: parseBoolEnv(rawEnv.TRUST_PROXY, false),
+
+    db: Object.freeze({
+      host: rawEnv.DB_HOST || 'localhost',
+      port: parseIntEnv(rawEnv.DB_PORT, 3306),
+      name: rawEnv.DB_NAME || 'smart_ai_study_planner',
+      user: rawEnv.DB_USER || '',
+      password: rawEnv.DB_PASSWORD || '',
+      connectionLimit: parseIntEnv(rawEnv.DB_POOL_LIMIT, 10),
+      connectTimeoutMs: parseIntEnv(rawEnv.DB_CONNECT_TIMEOUT_MS, 5000),
+      timezone: rawEnv.DB_TIMEZONE || 'Z',
+      verifyOnStart: parseBoolEnv(rawEnv.DB_VERIFY_ON_START, false),
+    }),
+
+    jwt: Object.freeze({
+      accessSecret: rawEnv.JWT_SECRET || '',
+      refreshSecret: rawEnv.JWT_REFRESH_SECRET || '',
+      accessExpiresIn: rawEnv.JWT_ACCESS_EXPIRES_IN || '15m',
+      refreshExpiresIn: rawEnv.JWT_REFRESH_EXPIRES_IN || '7d',
+    }),
+
+    cors: Object.freeze({
+      origins: parseListEnv(rawEnv.CORS_ORIGIN, ['http://localhost:5173']),
+    }),
+
+    ai: Object.freeze({
+      provider: rawEnv.AI_PROVIDER || 'unconfigured',
+      apiKey: rawEnv.AI_PROVIDER_API_KEY || '',
+      model: rawEnv.AI_MODEL || '',
+      timeoutMs: parseIntEnv(rawEnv.AI_TIMEOUT_MS, 25000),
+      maxRetries: parseIntEnv(rawEnv.AI_MAX_RETRIES, 1),
+      monthlyBudgetLimit: Number(rawEnv.AI_MONTHLY_BUDGET_LIMIT || 0),
+    }),
+
+    email: Object.freeze({
+      smtpHost: rawEnv.EMAIL_SMTP_HOST || '',
+      smtpPort: parseIntEnv(rawEnv.EMAIL_SMTP_PORT, 587),
+      smtpUser: rawEnv.EMAIL_SMTP_USER || '',
+      smtpPassword: rawEnv.EMAIL_SMTP_PASSWORD || '',
+      fromAddress: rawEnv.EMAIL_FROM_ADDRESS || 'no-reply@example.com',
+      fromName: rawEnv.EMAIL_FROM_NAME || 'Smart AI Study Planner',
+    }),
+
+    payment: Object.freeze({
+      provider: rawEnv.PAYMENT_PROVIDER || 'unconfigured',
+      secretKey: rawEnv.PAYMENT_PROVIDER_SECRET_KEY || '',
+      webhookSecret: rawEnv.PAYMENT_WEBHOOK_SECRET || '',
+    }),
+
+    logging: Object.freeze({
+      level: rawEnv.LOG_LEVEL || 'info',
+    }),
+
+    jobs: Object.freeze({
+      enabled: parseBoolEnv(rawEnv.ENABLE_BACKGROUND_JOBS, false),
+    }),
+  });
+}
+
+/**
+ * Centralized runtime environment configuration (NFR-PORT-01).
+ * Never hardcodes production credentials, secrets, or API keys.
+ */
+export const env = buildEnvironment(process.env);
+
+/**
+ * Validates environment configuration structure and required runtime secrets
+ * without ever leaking credential values in error or warning output.
+ *
+ * @param {{ rawEnv?: Record<string, string | undefined>, requireRuntimeSecrets?: boolean }} [options]
+ * @returns {{ valid: boolean, missing: string[], errors: string[], warnings: string[] }}
+ */
+export function validateEnvironment({
+  rawEnv = process.env,
+  requireRuntimeSecrets,
+} = {}) {
+  const candidate = rawEnv === process.env ? env : buildEnvironment(rawEnv);
+  const enforceSecrets =
+    requireRuntimeSecrets !== undefined ? Boolean(requireRuntimeSecrets) : candidate.isProduction;
+
   const missing = [];
+  const errors = [];
   const warnings = [];
 
-  const requiredInProd = [
-    ['DB_HOST', env.db.host],
-    ['DB_NAME', env.db.name],
-    ['DB_USER', env.db.user],
-    ['JWT_SECRET', env.jwt.accessSecret],
-    ['JWT_REFRESH_SECRET', env.jwt.refreshSecret],
+  if (!ALLOWED_NODE_ENVS.includes(candidate.nodeEnv)) {
+    errors.push(`NODE_ENV must be one of: ${ALLOWED_NODE_ENVS.join(', ')}.`);
+  }
+
+  const rawPort = rawEnv.PORT;
+  if (rawPort !== undefined && String(rawPort).trim() !== '') {
+    const parsedPort = Number(rawPort);
+    const minPort = candidate.isTest ? 0 : 1;
+    if (!Number.isInteger(parsedPort) || parsedPort < minPort || parsedPort > 65535) {
+      errors.push(`PORT must be an integer between ${minPort} and 65535.`);
+    }
+  }
+
+  const rawDbPort = rawEnv.DB_PORT;
+  if (rawDbPort !== undefined && String(rawDbPort).trim() !== '') {
+    const parsedDbPort = Number(rawDbPort);
+    if (!Number.isInteger(parsedDbPort) || parsedDbPort < 1 || parsedDbPort > 65535) {
+      errors.push('DB_PORT must be an integer between 1 and 65535.');
+    }
+  }
+
+  if (!Number.isInteger(candidate.db.connectionLimit) || candidate.db.connectionLimit < 1 || candidate.db.connectionLimit > 100) {
+    errors.push('DB_POOL_LIMIT must be an integer between 1 and 100.');
+  }
+
+  if (!candidate.apiPrefix.startsWith('/')) {
+    errors.push("API_PREFIX must start with '/'.");
+  }
+
+  if (candidate.cors.origins.includes('*')) {
+    errors.push("CORS_ORIGIN must not contain wildcard '*' when credentials are enabled.");
+  }
+
+  const requiredSecrets = [
+    ['DB_HOST', candidate.db.host],
+    ['DB_NAME', candidate.db.name],
+    ['DB_USER', candidate.db.user],
+    ['JWT_SECRET', candidate.jwt.accessSecret],
+    ['JWT_REFRESH_SECRET', candidate.jwt.refreshSecret],
   ];
 
-  for (const [key, value] of requiredInProd) {
-    if (!value || String(value).startsWith('replace_with_') || String(value).startsWith('your_')) {
-      if (requireRuntimeSecrets) {
+  for (const [key, value] of requiredSecrets) {
+    if (isPlaceholderOrEmpty(value)) {
+      if (enforceSecrets) {
         missing.push(key);
+        errors.push(`Required environment variable '${key}' is missing or still uses a placeholder value.`);
       } else {
         warnings.push(`${key} is not configured with a live runtime value.`);
       }
@@ -136,8 +217,9 @@ export function validateEnvironment({ requireRuntimeSecrets = env.isProduction }
   }
 
   return {
-    valid: missing.length === 0,
+    valid: missing.length === 0 && errors.length === 0,
     missing,
+    errors,
     warnings,
   };
 }

@@ -1,12 +1,23 @@
 import { Router } from 'express';
 import { authenticate } from '../../middleware/authenticate.js';
-import { analyticsController } from './analytics.controller.js';
+import { validateRequest } from '../../middleware/validateRequest.js';
+import { analyticsController, createAnalyticsController } from './analytics.controller.js';
+import { progressAnalyticsQuerySchema } from './analytics.validation.js';
 
-const router = Router();
+/**
+ * Factory for the Progress Analytics Express router (injectable controller for tests).
+ */
+export function createAnalyticsRouter(controller = analyticsController) {
+  const router = Router();
 
-router.use(authenticate);
+  router.use(authenticate);
 
-router.get('/progress', analyticsController.getProgress);
-router.get('/dashboard-summary', analyticsController.getDashboardSummary);
+  router.get('/progress', validateRequest(progressAnalyticsQuerySchema), controller.getProgress);
+  router.get('/dashboard-summary', controller.getDashboardSummary);
 
-export default router;
+  return router;
+}
+
+export const analyticsRouter = createAnalyticsRouter();
+
+export default analyticsRouter;

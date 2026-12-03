@@ -9,6 +9,7 @@ import { globalRateLimiter } from './middleware/rateLimiter.js';
 import { requestLogger } from './middleware/requestLogger.js';
 import { securityHeaders } from './middleware/securityHeaders.js';
 import { paymentWebhookRouter } from './modules/payments/payment.routes.js';
+import { subscriptionService } from './modules/subscriptions/subscription.service.js';
 import healthRoutes from './routes/health.routes.js';
 import apiRouter from './routes/index.js';
 
@@ -32,6 +33,7 @@ export function createApp() {
   const app = express();
 
   app.disable('x-powered-by');
+  app.set('entitlementService', subscriptionService);
   if (env.trustProxy) {
     app.set('trust proxy', 1);
   }

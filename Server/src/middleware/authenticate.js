@@ -30,7 +30,8 @@ export function authenticate(req, _res, next) {
     );
   }
 
-  if (!securityConfig.jwt.accessSecret) {
+  const accessSecret = securityConfig.jwt.accessSecret || process.env.JWT_SECRET || '';
+  if (!accessSecret) {
     return next(
       ApiError.serviceUnavailable(
         'Authentication service is not fully configured.',
@@ -40,7 +41,7 @@ export function authenticate(req, _res, next) {
   }
 
   try {
-    const decoded = verifyAccessToken(token, securityConfig.jwt.accessSecret);
+    const decoded = verifyAccessToken(token, accessSecret);
     const userId = decoded.sub ?? decoded.id;
     if (!userId) {
       return next(
@@ -81,13 +82,14 @@ export function authenticate(req, _res, next) {
  */
 export function optionalAuthenticate(req, _res, next) {
   const token = extractBearerToken(req);
-  if (!token || !securityConfig.jwt.accessSecret) {
+  const accessSecret = securityConfig.jwt.accessSecret || process.env.JWT_SECRET || '';
+  if (!token || !accessSecret) {
     req.user = null;
     return next();
   }
 
   try {
-    const decoded = verifyAccessToken(token, securityConfig.jwt.accessSecret);
+    const decoded = verifyAccessToken(token, accessSecret);
     const userId = decoded.sub ?? decoded.id;
     req.user = userId
       ? Object.freeze({

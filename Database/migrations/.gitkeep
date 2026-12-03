@@ -1,2 +1,6 @@
 # Reserved for sequential versioned runtime SQL migrations executed by Server/scripts/database/runMigrations.js.
+
 # Modular reference DDL lives in Database/schema/sql/001..019_*.sql.
+
+
+

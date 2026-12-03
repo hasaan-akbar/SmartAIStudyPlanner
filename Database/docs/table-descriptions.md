@@ -1,37 +1,42 @@
-# Table Descriptions
+# Table & View Descriptions
 
-This document catalogs every MySQL table defined across `Database/schema/sql/001..019_*.sql` and maps each table to its SRS §11 specification and backend module.
+Complete catalog of all **34 base tables** and **2 read-only views** implemented across `Database/schema/schema.sql`, `Database/migrations/001..016_*.sql`, and `Database/schema/sql/001..019_*.sql`.
 
-| SQL File | Table Name | SRS §11 Entity | Owning Server Module | Purpose |
+| Migration File | Object Name | Type | SRS §11 / Feature Source | Purpose |
 |---|---|---|---|---|
-| `001_create_database.sql` | `schema_migrations` | Runtime migration log | `Server/scripts/database` | Tracks applied SQL migration filenames and checksums. |
-| `002_create_users.sql` | `roles` | Role reference (SRS §4.1) | `modules/auth`, `modules/admin` | Stores canonical roles (`STUDENT`, `ADMIN`). |
-| `002_create_users.sql` | `permissions` | Permission reference | `modules/auth`, `modules/admin` | Stores fine-grained authorization permission codes. |
-| `002_create_users.sql` | `role_permissions` | Role-Permission join | `modules/auth`, `modules/admin` | Maps system roles to permitted capability codes. |
-| `002_create_users.sql` | `users` | `users` | `modules/auth`, `modules/users` | Core user identity, role, hashed password, account status, and timezone. |
-| `002_create_users.sql` | `user_sessions` | Refresh/session tracking (`FR-AUTH-04..05`) | `modules/auth` | Stores hashed refresh tokens, device metadata, expiry, and revocation timestamp. |
-| `002_create_users.sql` | `email_verification_tokens` | `email_verification_tokens` | `modules/auth` | Single-use expiring SHA-256 hashed tokens for email verification. |
-| `002_create_users.sql` | `password_reset_tokens` | `password_reset_tokens` | `modules/auth` | Single-use expiring SHA-256 hashed tokens for password recovery. |
-| `003_create_academic_profiles.sql` | `user_profiles` | `user_profiles` | `modules/users`, `modules/onboarding` | Academic profile, onboarding completion timestamp, study targets, and schedule/notification preferences. |
-| `004_create_subjects.sql` | `subjects` | `subjects` | `modules/subjects` | User-owned courses with difficulty, weekly target minutes, color token, and archive state. |
-| `005_create_topics.sql` | `topics` | `topics` | `modules/subjects` | Syllabus topics nested under a subject with mastery level and progress status. |
-| `006_create_tasks.sql` | `tasks` | `tasks` | `modules/tasks` | Assignments/tasks with optional subject link, UTC due timestamp, priority, estimated minutes, and status. |
-| `007_create_subtasks.sql` | `task_subtasks` | `task_subtasks` | `modules/tasks` | Ordered checklist subtasks belonging to a parent task. |
-| `008_create_exams.sql` | `exams` | `exams` | `modules/exams` | Upcoming exams with subject link, start timestamp, importance, location, notes, and syllabus topics JSON. |
-| `009_create_availability.sql` | `availability_rules` | `availability_rules` | `modules/availability` | Recurring weekly study availability windows (`weekday` 0-6) and daily capacity caps. |
-| `009_create_availability.sql` | `availability_exceptions` | `availability_exceptions` | `modules/availability` | One-off unavailable or modified time intervals overriding recurring availability. |
-| `010_create_study_plans.sql` | `study_plans` | `study_plans` | `modules/planner` | Versioned AI, deterministic, or manual study plans with status (`draft`/`active`/`archived`) and rationale metadata. |
-| `011_create_study_sessions.sql` | `study_sessions` | `study_sessions` | `modules/sessions`, `modules/planner` | Scheduled or manually logged focus sessions recording planned vs. actual duration and notes. |
-| `012_create_calendar_events.sql` | `calendar_events` | Supplementary calendar events | `modules/calendar` | Optional user calendar blocks complementing aggregated sessions, tasks, and exams. |
-| `013_create_notifications.sql` | `notifications` | `notifications` | `modules/notifications` | In-app notifications for study reminders, deadlines, account alerts, and subscription events. |
-| `014_create_subscription_plans.sql` | `subscription_plans` | `subscription_plans` | `modules/subscriptions`, `modules/admin` | Configurable Free/Premium catalog definitions with `DECIMAL(10,2)` pricing. |
-| `014_create_subscription_plans.sql` | `feature_entitlements` | `feature_entitlements` | `modules/subscriptions`, `modules/admin` | Server-enforced per-plan feature toggles and numeric quota limits. |
-| `015_create_user_subscriptions.sql` | `subscriptions` | `subscriptions` | `modules/subscriptions`, `modules/payments` | User subscription lifecycle records (`FREE`, `PENDING`, `ACTIVE`, `PAST_DUE`, `CANCELLED`, `EXPIRED`, `SUSPENDED`, `REFUNDED`). Note: Uses canonical SRS table name `subscriptions` (no duplicate `user_subscriptions`). |
-| `016_create_payments.sql` | `payments` | `payments` | `modules/payments` | Verified payment transaction records without storing sensitive card data. |
-| `016_create_payments.sql` | `invoices` | `invoices` | `modules/payments` | Billing invoices and receipt URLs tied to user subscriptions. |
-| `016_create_payments.sql` | `payment_webhook_events` | Webhook deduplication (`BR-13`) | `modules/payments` | Idempotent event ledger preventing duplicate webhook processing. |
-| `017_create_ai_usage.sql` | `ai_requests` | `ai_requests` | `modules/ai`, `modules/admin` | AI invocation telemetry (provider, model, status, token usage, latency) without storing sensitive PII. |
-| `017_create_ai_usage.sql` | `usage_records` | `usage_records` | `modules/ai`, `modules/subscriptions` | Period-bounded quota consumption counters per user and feature key. |
-| `018_create_audit_logs.sql` | `admin_audit_logs` | `admin_audit_logs` | `modules/admin` | Immutable append-only audit trail for privileged admin actions (`BR-15`). |
-| `018_create_audit_logs.sql` | `support_requests` | Support tickets (SRS §9) | `modules/admin` | Visitor/student support inquiries triaged through Admin Support Requests. |
-| `018_create_audit_logs.sql` | `system_settings` | Platform settings (SRS §9) | `modules/admin` | Key-value JSON platform configuration governed by Admin System Settings. |
+| `001_create_users_and_rbac.sql` | `schema_migrations` | Table | Migration engine | Tracks applied migration filenames, checksums, and timestamps. |
+| `001_create_users_and_rbac.sql` | `roles` | Table | SRS §4.1 | Canonical system roles (`STUDENT`, `ADMIN`). |
+| `001_create_users_and_rbac.sql` | `permissions` | Table | SRS §4.1 | Fine-grained authorization capability codes. |
+| `001_create_users_and_rbac.sql` | `role_permissions` | Table (Junction) | SRS §4.1 | M:N mapping between `roles` and `permissions`. |
+| `001_create_users_and_rbac.sql` | `users` | Table | SRS §11 `users` | Core user identity, normalized unique email, bcrypt `password_hash`, role, status, and IANA timezone. |
+| `001_create_users_and_rbac.sql` | `user_sessions` | Table | `FR-AUTH-04..05`, `AccountSecurityPage` | Hashed refresh sessions with device metadata, expiry, and revocation tracking. |
+| `001_create_users_and_rbac.sql` | `email_verification_tokens` | Table | SRS §11 `email_verification_tokens` | Expiring single-use SHA-256 hashed email verification tokens. |
+| `001_create_users_and_rbac.sql` | `password_reset_tokens` | Table | SRS §11 `password_reset_tokens` | Expiring single-use SHA-256 hashed password reset tokens. |
+| `002_create_user_profiles.sql` | `user_profiles` | Table | SRS §11 `user_profiles`, `FR-PROF-01..02` | 1:1 academic profile, onboarding timestamp, study goals, scheduling & notification preferences. |
+| `003_create_subjects_and_topics.sql` | `subjects` | Table | SRS §11 `subjects`, `FR-SUBJ-01..03` | User-owned courses with difficulty, weekly target minutes, color, and archive state. |
+| `003_create_subjects_and_topics.sql` | `topics` | Table | SRS §11 `topics` | Syllabus topics nested under subjects with mastery percentage (0-100) and status. |
+| `004_create_tasks_and_subtasks.sql` | `tasks` | Table | SRS §11 `tasks`, `FR-TASK-01..04` | Assignments/tasks with nullable subject link, due timestamp, priority, estimate, and status. |
+| `004_create_tasks_and_subtasks.sql` | `task_subtasks` | Table | SRS §11 `task_subtasks` | Ordered checklist subtasks belonging to a parent task. |
+| `005_create_exams.sql` | `exams` | Table | SRS §11 `exams`, `FR-EXAM-01` | Upcoming exams with subject link (`ON DELETE RESTRICT`), date/time, location, notes, and syllabus JSON. |
+| `006_create_availability.sql` | `availability_rules` | Table | SRS §11 `availability_rules`, `FR-AVAIL-01` | Recurring weekly availability intervals (`weekday` 0-6) and daily capacity caps. |
+| `006_create_availability.sql` | `availability_exceptions` | Table | SRS §11 `availability_exceptions`, `FR-AVAIL-01` | One-off unavailable or modified schedule periods. |
+| `007_create_study_plans.sql` | `study_plans` | Table | SRS §11 `study_plans`, `FR-PLAN-01..05` | Versioned AI, deterministic, or manual plans with draft/active/archived status and rationale metadata. |
+| `008_create_study_sessions.sql` | `study_sessions` | Table | SRS §11 `study_sessions`, `FR-SESSION-01..02` | Scheduled or manually logged focus sessions recording planned vs. actual duration and notes. |
+| `009_create_calendar_events.sql` | `calendar_events` | Table | SRS §9, `modules/calendar` | Supplementary user calendar blocks complementing aggregated sessions, tasks, and exams. |
+| `010_create_notifications.sql` | `notifications` | Table | SRS §11 `notifications`, `FR-NOTIF-01..02` | In-app notifications for study/exam reminders, deadlines, account, and subscription events. |
+| `011_create_subscriptions_and_entitlements.sql` | `subscription_plans` | Table | SRS §11 `subscription_plans` | Configurable Free/Premium catalog plans with `DECIMAL(10,2)` pricing. |
+| `011_create_subscriptions_and_entitlements.sql` | `feature_entitlements` | Table | SRS §11 `feature_entitlements`, `FR-PLAN-TIER-01` | Server-enforced per-plan feature flags and numeric quota caps. |
+| `011_create_subscriptions_and_entitlements.sql` | `subscriptions` | Table | SRS §11 `subscriptions`, §8.2 | User subscription lifecycle records (8 SRS states) with `ON DELETE RESTRICT`. |
+| `012_create_payments_and_invoices.sql` | `payments` | Table | SRS §11 `payments`, §8.3 | Verified payment transactions (`DECIMAL(10,2)`, unique provider transaction ID, no card data). |
+| `012_create_payments_and_invoices.sql` | `invoices` | Table | SRS §11 `invoices` | Billing invoices and receipt URLs tied to subscriptions. |
+| `012_create_payments_and_invoices.sql` | `payment_webhook_events` | Table | `BR-13` Webhook idempotency | Deduplication ledger preventing duplicate webhook event processing. |
+| `013_create_ai_interactions_and_usage.sql` | `ai_requests` | Table | SRS §11 `ai_requests`, `FR-AI-01..04` | AI invocation telemetry (provider, model, status, tokens, latency) without storing sensitive PII. |
+| `013_create_ai_interactions_and_usage.sql` | `usage_records` | Table | SRS §11 `usage_records`, `BR-09` | Period-bounded quota consumption counters per user and feature key. |
+| `013_create_ai_interactions_and_usage.sql` | `ai_conversations` | Table | SRS §9 & `AIStudyAssistantPage` | Learner AI Study Assistant conversation threads. |
+| `013_create_ai_interactions_and_usage.sql` | `ai_recommendations` | Table | SRS §9 & `AIRecommendationDetailPage` | Advisory AI schedule recommendations with explicit user `accepted`/`dismissed` tracking (`FR-AI-04`). |
+| `013_create_ai_interactions_and_usage.sql` | `ai_messages` | Table | SRS §9 & `AIStudyAssistantPage` | Ordered user/assistant messages inside an AI conversation. |
+| `014_create_admin_audit_and_governance.sql` | `admin_audit_logs` | Table | SRS §11 `admin_audit_logs`, `BR-15` | Immutable append-only audit trail for privileged admin actions (`ON DELETE RESTRICT`). |
+| `014_create_admin_audit_and_governance.sql` | `support_requests` | Table | SRS §9 & `ContactSupportPage` / Admin Support | Guest and student support inquiries triaged by admins. |
+| `014_create_admin_audit_and_governance.sql` | `system_settings` | Table | SRS §9 & `AdminSystemSettingsPage` | Audited key-value JSON platform configuration. |
+| `016_create_analytics_views.sql` | `v_user_subject_study_summary` | View | `FR-DASH-01..02` | Read-only subject study hours and session completion summary. |
+| `016_create_analytics_views.sql` | `v_user_task_status_summary` | View | `FR-DASH-01..02`, `FR-TASK-04` | Read-only task status counts including dynamically computed UTC overdue count. |

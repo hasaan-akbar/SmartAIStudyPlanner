@@ -1,30 +1,43 @@
 import { ApiResponse } from '../../utils/ApiResponse.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
-import { calendarService } from './calendar.service.js';
+import { calendarService as defaultCalendarService } from './calendar.service.js';
 
 /**
- * HTTP controller for timetable aggregation and calendar events.
+ * Factory creating the HTTP controller for timetable aggregation and standalone calendar events.
  */
-export const calendarController = {
-  getTimetable: asyncHandler(async (req, res) => {
-    const data = await calendarService.getTimetable(req.user.id, req.query);
-    return ApiResponse.ok(res, data, 'Timetable retrieved.');
-  }),
+export function createCalendarController(service = defaultCalendarService) {
+  return {
+    getTimetable: asyncHandler(async (req, res) => {
+      const data = await service.getTimetable(req.user.id, req.validated?.query ?? {});
+      return ApiResponse.ok(res, data, 'Timetable retrieved.');
+    }),
 
-  listEvents: asyncHandler(async (req, res) => {
-    const data = await calendarService.listEvents(req.user.id, req.query);
-    return ApiResponse.ok(res, data, 'Calendar events retrieved.');
-  }),
+    listEvents: asyncHandler(async (req, res) => {
+      const data = await service.listEvents(req.user.id, req.validated?.query ?? {});
+      return ApiResponse.ok(res, data, 'Calendar events retrieved.');
+    }),
 
-  createEvent: asyncHandler(async (req, res) => {
-    const data = await calendarService.createEvent(req.user.id, req.body);
-    return ApiResponse.created(res, data, 'Calendar event created.');
-  }),
+    createEvent: asyncHandler(async (req, res) => {
+      const data = await service.createEvent(req.user.id, req.validated?.body ?? req.body);
+      return ApiResponse.created(res, data, 'Calendar event created.');
+    }),
 
-  deleteEvent: asyncHandler(async (req, res) => {
-    await calendarService.deleteEvent(req.user.id, req.params.id);
-    return ApiResponse.noContent(res);
-  }),
-};
+    updateEvent: asyncHandler(async (req, res) => {
+      const data = await service.updateEvent(
+        req.user.id,
+        req.params.id,
+        req.validated?.body ?? req.body
+      );
+      return ApiResponse.ok(res, data, 'Calendar event updated.');
+    }),
+
+    deleteEvent: asyncHandler(async (req, res) => {
+      await service.deleteEvent(req.user.id, req.params.id);
+      return ApiResponse.noContent(res);
+    }),
+  };
+}
+
+export const calendarController = createCalendarController();
 
 export default calendarController;

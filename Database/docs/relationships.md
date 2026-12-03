@@ -1,67 +1,46 @@
 # Entity Relationships & Referential Integrity
 
-## 1. Relationship Matrix
+For the full ERD diagram and attribute breakdown, see `Database/schema/erd/entity_relationship_diagram.md` and `Database/docs/ENTITY_RELATIONSHIP_DOCUMENTATION.md`.
 
-| Parent Table | Child Table | Cardinality | Foreign Key | `ON DELETE` Policy | Rationale |
-|---|---|---|---|---|---|
-| `roles` | `role_permissions` | 1 : N | `role_id -> roles.id` | `CASCADE` | Join rows depend on role existence. |
-| `permissions` | `role_permissions` | 1 : N | `permission_id -> permissions.id` | `CASCADE` | Join rows depend on permission existence. |
-| `users` | `user_profiles` | 1 : 1 | `user_id -> users.id` | `CASCADE` | Profile is owned 1:1 by user. |
-| `users` | `user_sessions` | 1 : N | `user_id -> users.id` | `CASCADE` | Active sessions terminate with user account. |
-| `users` | `email_verification_tokens` | 1 : N | `user_id -> users.id` | `CASCADE` | Ephemeral auth tokens belong solely to user. |
-| `users` | `password_reset_tokens` | 1 : N | `user_id -> users.id` | `CASCADE` | Ephemeral recovery tokens belong solely to user. |
-| `users` | `subjects` | 1 : N | `user_id -> users.id` | `CASCADE` | Academic courses owned by learner (`BR-01`). |
-| `subjects` | `topics` | 1 : N | `subject_id -> subjects.id` | `CASCADE` | Syllabus topics exist within a subject. |
-| `users` | `tasks` | 1 : N | `user_id -> users.id` | `CASCADE` | Tasks owned by learner (`BR-01`). |
-| `subjects` | `tasks` | 1 : N | `subject_id -> subjects.id` | `SET NULL` | Preserves tasks when a subject is deleted (`BR-07`). |
-| `tasks` | `task_subtasks` | 1 : N | `task_id -> tasks.id` | `CASCADE` | Subtask checklist belongs to parent task. |
-| `users` | `exams` | 1 : N | `user_id -> users.id` | `CASCADE` | Exams owned by learner (`BR-01`). |
-| `subjects` | `exams` | 1 : N | `subject_id -> subjects.id` | `RESTRICT` | Prevents silent exam loss when deleting a subject (`BR-07`; archive or reassign first). |
-| `users` | `availability_rules` | 1 : N | `user_id -> users.id` | `CASCADE` | Weekly study windows owned by learner. |
-| `users` | `availability_exceptions` | 1 : N | `user_id -> users.id` | `CASCADE` | One-off unavailable periods owned by learner. |
-| `users` | `study_plans` | 1 : N | `user_id -> users.id` | `CASCADE` | Study plan versions owned by learner. |
-| `study_plans` | `study_sessions` | 1 : N | `plan_id -> study_plans.id` | `SET NULL` | Deleting/replacing a plan preserves completed study sessions (`FR-PLAN-04`, `BR-08`). |
-| `users` | `study_sessions` | 1 : N | `user_id -> users.id` | `CASCADE` | Study sessions owned by learner. |
-| `subjects` | `study_sessions` | 1 : N | `subject_id -> subjects.id` | `SET NULL` | Preserves logged session hours if a subject is deleted (`BR-07`). |
-| `tasks` | `study_sessions` | 1 : N | `task_id -> tasks.id` | `SET NULL` | Preserves logged focus history if a task is deleted. |
-| `users` | `calendar_events` | 1 : N | `user_id -> users.id` | `CASCADE` | Custom calendar events owned by learner. |
-| `users` | `notifications` | 1 : N | `user_id -> users.id` | `CASCADE` | Notifications scoped to recipient user. |
-| `subscription_plans` | `feature_entitlements` | 1 : N | `plan_id -> subscription_plans.id` | `CASCADE` | Entitlement rules belong to their plan definition. |
-| `users` | `subscriptions` | 1 : N | `user_id -> users.id` | `RESTRICT` | Financial/billing history must not be silently wiped (`SRS §11.1`, `BR-14`). |
-| `subscription_plans` | `subscriptions` | 1 : N | `plan_id -> subscription_plans.id` | `RESTRICT` | Active/historical plans cannot be hard-deleted while referenced. |
-| `subscriptions` | `payments` | 1 : N | `subscription_id -> subscriptions.id` | `RESTRICT` | Preserves immutable payment ledger (`SRS §11.1`). |
-| `subscriptions` | `invoices` | 1 : N | `subscription_id -> subscriptions.id` | `RESTRICT` | Preserves billing receipts and invoice numbers. |
-| `users` | `ai_requests` | 1 : N | `user_id -> users.id` | `CASCADE` | AI telemetry scoped to requesting learner. |
-| `users` | `usage_records` | 1 : N | `user_id -> users.id` | `CASCADE` | Quota counters scoped to learner. |
-| `users` | `admin_audit_logs` | 1 : N | `admin_user_id -> users.id` | `RESTRICT` | Admin audit logs are immutable and never cascade-deleted (`BR-15`). |
-| `users` | `support_requests` | 1 : N | `user_id -> users.id` | `SET NULL` | Retains support history (also supports guest submissions where `user_id` is `NULL`). |
+## Complete Foreign Key & Referential Integrity Matrix
 
-## 2. Logical Entity-Relationship Overview
-
-```mermaid
-erDiagram
-    users ||--|| user_profiles : has
-    users ||--o{ user_sessions : authenticates
-    users ||--o{ subjects : owns
-    subjects ||--o{ topics : contains
-    users ||--o{ tasks : creates
-    subjects ||--o{ tasks : categorizes
-    tasks ||--o{ task_subtasks : breaks_into
-    users ||--o{ exams : tracks
-    subjects ||--o{ exams : tests
-    users ||--o{ availability_rules : defines
-    users ||--o{ availability_exceptions : overrides
-    users ||--o{ study_plans : generates
-    study_plans ||--o{ study_sessions : schedules
-    users ||--o{ study_sessions : logs
-    users ||--o{ calendar_events : schedules
-    users ||--o{ notifications : receives
-    subscription_plans ||--o{ feature_entitlements : configures
-    subscription_plans ||--o{ subscriptions : assigns
-    users ||--o{ subscriptions : holds
-    subscriptions ||--o{ payments : records
-    subscriptions ||--o{ invoices : issues
-    users ||--o{ ai_requests : triggers
-    users ||--o{ usage_records : consumes
-    users ||--o{ admin_audit_logs : audits
-```
+| Parent Table | Child Table | Cardinality | Foreign Key | `ON DELETE` | `ON UPDATE` | Rationale |
+|---|---|---|---|---|---|---|
+| `roles` | `role_permissions` | 1 : N | `role_id -> roles.id` | `CASCADE` | `CASCADE` | Junction rows depend on role. |
+| `permissions` | `role_permissions` | 1 : N | `permission_id -> permissions.id` | `CASCADE` | `CASCADE` | Junction rows depend on permission. |
+| `users` | `user_profiles` | 1 : 1 | `user_id -> users.id` | `CASCADE` | `CASCADE` | 1:1 learner profile (`PK = FK`). |
+| `users` | `user_sessions` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Sessions terminate on account removal. |
+| `users` | `email_verification_tokens` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Ephemeral auth tokens. |
+| `users` | `password_reset_tokens` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Ephemeral recovery tokens. |
+| `users` | `subjects` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Learner-owned subjects (`BR-01`). |
+| `subjects` | `topics` | 1 : N | `subject_id -> subjects.id` | `CASCADE` | `CASCADE` | Syllabus topics depend on subject. |
+| `users` | `tasks` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Learner-owned tasks (`BR-01`). |
+| `subjects` | `tasks` | 1 : N | `subject_id -> subjects.id` | `SET NULL` | `CASCADE` | Preserves tasks on subject delete (`BR-07`). |
+| `tasks` | `task_subtasks` | 1 : N | `task_id -> tasks.id` | `CASCADE` | `CASCADE` | Subtasks belong to parent task. |
+| `users` | `exams` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Learner-owned exams (`BR-01`). |
+| `subjects` | `exams` | 1 : N | `subject_id -> subjects.id` | `RESTRICT` | `CASCADE` | Prevents accidental exam loss (`BR-07`). |
+| `users` | `availability_rules` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Learner-owned recurring windows. |
+| `users` | `availability_exceptions` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Learner-owned schedule exceptions. |
+| `users` | `study_plans` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Learner-owned plan versions. |
+| `study_plans` | `study_sessions` | 1 : N | `plan_id -> study_plans.id` | `SET NULL` | `CASCADE` | Preserves completed sessions on regeneration (`FR-PLAN-04`, `BR-08`). |
+| `users` | `study_sessions` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Learner-owned study sessions. |
+| `subjects` | `study_sessions` | 1 : N | `subject_id -> subjects.id` | `SET NULL` | `CASCADE` | Preserves logged hours on subject delete (`BR-07`). |
+| `tasks` | `study_sessions` | 1 : N | `task_id -> tasks.id` | `SET NULL` | `CASCADE` | Preserves logged hours on task delete. |
+| `users` | `calendar_events` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Learner-owned calendar blocks. |
+| `users` | `notifications` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Recipient-scoped alerts. |
+| `subscription_plans` | `feature_entitlements` | 1 : N | `plan_id -> subscription_plans.id` | `CASCADE` | `CASCADE` | Plan-scoped quota configs. |
+| `users` | `subscriptions` | 1 : N | `user_id -> users.id` | `RESTRICT` | `CASCADE` | Preserves billing history (`SRS §11.1`, `BR-14`). |
+| `subscription_plans` | `subscriptions` | 1 : N | `plan_id -> subscription_plans.id` | `RESTRICT` | `CASCADE` | Prevents deleting referenced plans. |
+| `subscriptions` | `payments` | 1 : N | `subscription_id -> subscriptions.id` | `RESTRICT` | `CASCADE` | Immutable payment ledger (`SRS §11.1`). |
+| `subscriptions` | `invoices` | 1 : N | `subscription_id -> subscriptions.id` | `RESTRICT` | `CASCADE` | Preserves issued invoices/receipts. |
+| `users` | `ai_requests` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Requesting learner telemetry. |
+| `users` | `usage_records` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Learner quota metering. |
+| `users` | `ai_conversations` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Learner assistant conversations. |
+| `users` | `ai_recommendations` | 1 : N | `user_id -> users.id` | `CASCADE` | `CASCADE` | Learner AI recommendations. |
+| `study_plans` | `ai_recommendations` | 1 : N | `plan_id -> study_plans.id` | `SET NULL` | `CASCADE` | Retains recommendation record if plan archived/deleted. |
+| `ai_conversations` | `ai_messages` | 1 : N | `conversation_id -> ai_conversations.id` | `CASCADE` | `CASCADE` | Messages belong to conversation thread. |
+| `ai_recommendations` | `ai_messages` | 1 : N | `recommendation_id -> ai_recommendations.id` | `SET NULL` | `CASCADE` | Preserves message history if recommendation removed. |
+| `users` | `admin_audit_logs` | 1 : N | `admin_user_id -> users.id` | `RESTRICT` | `CASCADE` | Immutable governance trail (`BR-15`). |
+| `users` | `support_requests` | 1 : N | `user_id -> users.id` | `SET NULL` | `CASCADE` | Supports guest (`NULL`) & retains ticket history. |
+| `users` | `support_requests` | 1 : N | `assigned_admin_id -> users.id` | `SET NULL` | `CASCADE` | Clears assignment if admin removed. |
+| `users` | `system_settings` | 1 : N | `updated_by -> users.id` | `SET NULL` | `CASCADE` | Tracks last admin editor safely. |

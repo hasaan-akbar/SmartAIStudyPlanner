@@ -1,68 +1,47 @@
-# Data Dictionary (Core Columns & Constraints)
+# Data Dictionary
 
-All timestamps are stored in **UTC** using `DATETIME(3)` or `TIMESTAMP`. All tables use `InnoDB` and `utf8mb4_unicode_ci`.
+All tables use **MySQL 8+ `InnoDB`**, charset **`utf8mb4`**, collation **`utf8mb4_unicode_ci`**, and **UTC** timestamps (`DATETIME(3)` / `TIMESTAMP`).
 
-## 1. Identity & Security
+## 1. Identity, RBAC & Auth Security (`001`–`002`)
 
-### `users`
-| Column | Type | Nullable | Default | Constraints / Notes |
-|---|---|---|---|---|
-| `id` | `BIGINT UNSIGNED` | No | `AUTO_INCREMENT` | Primary Key |
-| `name` | `VARCHAR(100)` | No | — | Display name (2-100 chars) |
-| `email` | `VARCHAR(255)` | No | — | `UNIQUE`, normalized lowercase |
-| `password_hash` | `VARCHAR(255)` | No | — | Adaptive bcrypt hash (cost >= 12); never returned in API |
-| `role` | `ENUM('STUDENT','ADMIN')` | No | `'STUDENT'` | Hardcoded `'STUDENT'` on public registration |
-| `email_verified_at` | `DATETIME(3)` | Yes | `NULL` | Populated upon single-use verification token redemption |
-| `account_status` | `ENUM(...)` | No | `'PENDING_VERIFICATION'` | `ACTIVE`, `PENDING_VERIFICATION`, `SUSPENDED`, `DELETION_PENDING`, `DELETED` |
-| `timezone` | `VARCHAR(64)` | No | `'UTC'` | Valid IANA timezone identifier (`BR-02`) |
+- **`users`**: `id` (`BIGINT UNSIGNED` PK), `name` (`VARCHAR(100)`), `email` (`VARCHAR(255)` UNIQUE), `password_hash` (`VARCHAR(255)` bcrypt >=12), `role` (`ENUM('STUDENT','ADMIN')` DEFAULT `'STUDENT'`), `email_verified_at` (`DATETIME(3)` NULL), `account_status` (`ENUM('ACTIVE','PENDING_VERIFICATION','SUSPENDED','DELETION_PENDING','DELETED')`), `timezone` (`VARCHAR(64)` DEFAULT `'UTC'`), `created_at`, `updated_at`.
+- **`roles`**: `id` (`SMALLINT UNSIGNED` PK), `code` (`VARCHAR(32)` UNIQUE), `name` (`VARCHAR(64)`), `description` (`VARCHAR(255)`), `created_at`.
+- **`permissions`**: `id` (`SMALLINT UNSIGNED` PK), `code` (`VARCHAR(80)` UNIQUE), `description` (`VARCHAR(255)`), `created_at`.
+- **`role_permissions`**: `role_id` + `permission_id` (Composite PK, FKs `ON DELETE CASCADE`).
+- **`user_sessions`**: `id` PK, `user_id` FK, `token_hash` (`CHAR(64)` UNIQUE SHA-256), `user_agent` (`VARCHAR(255)`), `ip_address` (`VARCHAR(45)`), `expires_at`, `revoked_at` NULL, `last_active_at`, `created_at`.
+- **`email_verification_tokens` / `password_reset_tokens`**: `id` PK, `user_id` FK, `token_hash` (`CHAR(64)` UNIQUE SHA-256), `expires_at`, `used_at` NULL, `created_at`.
+- **`user_profiles`**: `user_id` (`BIGINT UNSIGNED` PK/FK), `avatar_url` (`VARCHAR(512)`), `education_level` (`VARCHAR(40)`), `institution` (`VARCHAR(120)`), `program` (`VARCHAR(120)`), `semester` (`VARCHAR(60)`), `academic_period` (`VARCHAR(80)`), `daily_study_goal_minutes` (`SMALLINT UNSIGNED` DEFAULT `180`), `weekly_study_goal_hours` (`SMALLINT UNSIGNED` NULL), `preferred_session_minutes` (`SMALLINT UNSIGNED` DEFAULT `60`), `break_duration_minutes` (`TINYINT UNSIGNED` DEFAULT `10`), `break_reminders_enabled` (`TINYINT(1)` DEFAULT `1`), `default_horizon_days` (`SMALLINT UNSIGNED` DEFAULT `14`), `scheduling_priority` (`ENUM('exam-first','deadline-first','difficulty-first','balanced')`), `time_format` (`ENUM('24h','12h')` DEFAULT `'24h'`), `subject_study_preferences_json` (`JSON` NULL), `notification_preferences_json` (`JSON`), `privacy_consents_json` (`JSON` NULL), `onboarding_started_at` (`DATETIME(3)` NULL), `onboarding_skipped_at` (`DATETIME(3)` NULL), `onboarding_current_step` (`VARCHAR(32)` NULL), `onboarding_completed_steps_json` (`JSON` NULL), `onboarding_completed_at` (`DATETIME(3)` NULL), `created_at`, `updated_at`.
+- **`user_integrations`**: `id` PK, `user_id` FK (`CASCADE`), `provider` (`VARCHAR(40)`), `status` (`ENUM('connected','disconnected','error')`), `feed_token_hash` (`CHAR(64)` UNIQUE NULL), `account_label` (`VARCHAR(160)`), `permissions_summary` (`VARCHAR(255)`), `connected_at` NULL, `last_synced_at` NULL, `revoked_at` NULL, `created_at`, `updated_at`. `UNIQUE (user_id, provider)`.
+- **`data_export_requests`**: `id` PK, `user_id` FK (`CASCADE`), `format` (`ENUM('json','csv')`), `status` (`ENUM('queued','processing','completed','failed','expired')`), `requested_at`, `completed_at` NULL, `expires_at` NULL, `created_at`.
+- **`account_deletion_requests`**: `id` PK, `user_id` FK (`RESTRICT`), `status` (`ENUM('pending','scheduled','cancelled','completed')`), `reason` (`VARCHAR(300)` NULL), `requested_at`, `scheduled_for`, `completed_at` NULL, `created_at`.
 
-### `user_profiles`
-| Column | Type | Nullable | Default | Notes |
-|---|---|---|---|---|
-| `user_id` | `BIGINT UNSIGNED` | No | — | PK & FK -> `users.id` |
-| `education_level` | `VARCHAR(40)` | Yes | `NULL` | `undergraduate`, `graduate`, `doctoral`, `other` |
-| `institution` | `VARCHAR(120)` | Yes | `NULL` | School/university name |
-| `program` | `VARCHAR(120)` | Yes | `NULL` | Major/degree program |
-| `semester` | `VARCHAR(60)` | Yes | `NULL` | Current academic term |
-| `daily_study_goal_minutes` | `SMALLINT UNSIGNED` | No | `180` | Daily study capacity target |
-| `preferred_session_minutes` | `SMALLINT UNSIGNED` | No | `60` | 25 / 45 / 60 / 90 / 120 |
-| `default_horizon_days` | `SMALLINT UNSIGNED` | No | `14` | 7 / 14 / 30 |
-| `scheduling_priority` | `ENUM(...)` | No | `'balanced'` | `exam-first`, `deadline-first`, `difficulty-first`, `balanced` |
-| `onboarding_completed_at` | `DATETIME(3)` | Yes | `NULL` | Drives explicit boolean `onboardingCompleted` in API responses |
+## 2. Academic Planning & Execution (`003`–`010`)
 
-## 2. Academic Planning Entities
+- **`subjects`**: `id` PK, `user_id` FK, `name` (`VARCHAR(120)`), `code` (`VARCHAR(32)` NULL), `difficulty` (`ENUM('standard','challenging','intensive')`), `target_minutes` (`SMALLINT UNSIGNED` DEFAULT `180`), `color` (`VARCHAR(32)` DEFAULT `'teal'`), `description` (`VARCHAR(240)`), `status` (`ENUM('active','archived')`), `archived_at` NULL, `created_at`, `updated_at`. `UNIQUE (user_id, name)`, `UNIQUE (user_id, code)`.
+- **`topics`**: `id` PK, `subject_id` FK, `title` (`VARCHAR(160)`), `description` (`VARCHAR(500)`), `mastery_level` (`TINYINT UNSIGNED` CHECK `0..100`), `status` (`ENUM('not_started','in_progress','mastered')`), `created_at`, `updated_at`.
+- **`tasks`**: `id` PK, `user_id` FK, `subject_id` FK NULL, `title` (`VARCHAR(160)`), `description` (`VARCHAR(500)`), `due_at` (`DATETIME(3)` NULL), `priority` (`ENUM('low','medium','high')`), `estimated_minutes` (`SMALLINT UNSIGNED` DEFAULT `60`), `status` (`ENUM('pending','in_progress','completed')`), `completed_at` NULL, `created_at`, `updated_at`.
+- **`task_subtasks`**: `id` PK, `task_id` FK, `title` (`VARCHAR(140)`), `is_completed` (`TINYINT(1)` DEFAULT `0`), `sort_order` (`SMALLINT UNSIGNED` DEFAULT `0`), `created_at`, `updated_at`.
+- **`exams`**: `id` PK, `user_id` FK, `subject_id` FK (`ON DELETE RESTRICT`), `title` (`VARCHAR(160)`), `starts_at` (`DATETIME(3)`), `importance` (`VARCHAR(40)`), `location` (`VARCHAR(120)`), `notes` (`VARCHAR(500)`), `syllabus_topics_json` (`JSON`), `created_at`, `updated_at`.
+- **`availability_rules`**: `id` PK, `user_id` FK, `weekday` (`TINYINT UNSIGNED` CHECK `0..6`), `start_time` (`TIME`), `end_time` (`TIME` CHECK `start_time < end_time`), `max_study_minutes` (`SMALLINT UNSIGNED` NULL), `is_active` (`TINYINT(1)` DEFAULT `1`), `created_at`, `updated_at`.
+- **`availability_exceptions`**: `id` PK, `user_id` FK, `starts_at`, `ends_at` (CHECK `starts_at < ends_at`), `exception_type` (`ENUM('UNAVAILABLE','MODIFIED')`), `notes` (`VARCHAR(120)`), `created_at`.
+- **`study_plans`**: `id` PK, `user_id` FK, `title` (`VARCHAR(160)`), `status` (`ENUM('draft','active','archived')`), `generation_source` (`ENUM('ai','deterministic','manual')`), `version_no` (`INT UNSIGNED` DEFAULT `1`), `planning_start_date` (`DATE`), `planning_end_date` (`DATE`), `metadata_json` (`JSON`), `generated_at`, `created_at`, `updated_at`.
+- **`study_sessions`**: `id` PK, `plan_id` FK NULL (`ON DELETE SET NULL`), `user_id` FK, `subject_id` FK NULL, `task_id` FK NULL, `title` (`VARCHAR(160)` NULL), `starts_at`, `ends_at` (CHECK `starts_at < ends_at`), `planned_minutes` (`SMALLINT UNSIGNED`), `actual_minutes` (`SMALLINT UNSIGNED` NULL), `status` (`ENUM('scheduled','in_progress','paused','completed','skipped')`), `notes` (`VARCHAR(1000)`), `created_at`, `updated_at`.
+- **`calendar_events`**: `id` PK, `user_id` FK, `title` (`VARCHAR(160)`), `event_type` (`ENUM('study','exam','deadline','personal','reminder')`), `starts_at`, `ends_at` (CHECK `starts_at <= ends_at`), `reference_type` (`VARCHAR(40)`), `reference_id` (`BIGINT UNSIGNED`), `notes` (`VARCHAR(500)`), `created_at`, `updated_at`.
+- **`notifications`**: `id` PK, `user_id` FK, `type` (`ENUM('reminder','deadline','subscription','account','system')`), `entity_type` (`VARCHAR(40)`), `entity_id` (`BIGINT UNSIGNED`), `title` (`VARCHAR(160)`), `body` (`TEXT`), `action_url` (`VARCHAR(255)`), `read_at` (`DATETIME(3)` NULL), `created_at`.
 
-### `subjects`
-- `id` (`BIGINT UNSIGNED` PK), `user_id` (FK), `name` (`VARCHAR(120)`), `code` (`VARCHAR(32)`), `difficulty` (`ENUM('standard','challenging','intensive')`), `target_minutes` (`SMALLINT UNSIGNED`), `color` (`VARCHAR(32)`), `description` (`VARCHAR(240)`), `status` (`ENUM('active','archived')`), `archived_at` (`DATETIME(3)`).
+## 3. Subscriptions, Payments, AI & Governance (`011`–`014`)
 
-### `tasks` & `task_subtasks`
-- `tasks`: `id` PK, `user_id` FK, `subject_id` FK nullable, `title` (`VARCHAR(160)`), `description` (`VARCHAR(500)`), `due_at` (`DATETIME(3)`), `priority` (`ENUM('low','medium','high')`), `estimated_minutes` (`SMALLINT UNSIGNED`), `status` (`ENUM('pending','in_progress','completed')`), `completed_at` (`DATETIME(3)`). Overdue status is computed dynamically against UTC clock without mutating `status` (`FR-TASK-04`).
-- `task_subtasks`: `id` PK, `task_id` FK, `title` (`VARCHAR(140)`), `is_completed` (`TINYINT(1)`), `sort_order` (`SMALLINT UNSIGNED`).
-
-### `exams`
-- `id` PK, `user_id` FK, `subject_id` FK (`ON DELETE RESTRICT`), `title` (`VARCHAR(160)`), `starts_at` (`DATETIME(3)`), `importance` (`VARCHAR(40)`), `location` (`VARCHAR(120)`), `notes` (`VARCHAR(500)`), `syllabus_topics_json` (`JSON`).
-
-### `availability_rules` & `availability_exceptions`
-- `availability_rules`: `weekday` (`TINYINT UNSIGNED` 0-6), `start_time` (`TIME`), `end_time` (`TIME`, CHECK `start_time < end_time`), `max_study_minutes`, `is_active`.
-- `availability_exceptions`: `starts_at`, `ends_at` (CHECK `starts_at < ends_at`), `exception_type` (`UNAVAILABLE`/`MODIFIED`), `notes`.
-
-### `study_plans` & `study_sessions`
-- `study_plans`: `id` PK, `user_id` FK, `title`, `status` (`draft`/`active`/`archived`), `generation_source` (`ai`/`deterministic`/`manual`), `version_no` (`INT UNSIGNED`), `planning_start_date`, `planning_end_date`, `metadata_json` (`JSON`).
-- `study_sessions`: `id` PK, `plan_id` FK nullable (`ON DELETE SET NULL`), `user_id` FK, `subject_id` FK nullable, `task_id` FK nullable, `starts_at`, `ends_at` (CHECK `starts_at < ends_at`), `planned_minutes`, `actual_minutes`, `status` (`scheduled`/`in_progress`/`paused`/`completed`/`skipped`), `notes`.
-
-## 3. Billing, AI Telemetry & Governance
-
-### `subscription_plans`, `feature_entitlements`, `subscriptions`
-- `subscription_plans.price`: `DECIMAL(10, 2)` (SRS §11.1 monetary rule).
-- `feature_entitlements`: `UNIQUE (plan_id, feature_key)`, nullable `quota_limit` (`NULL` = unlimited/expanded).
-- `subscriptions.status`: 8-state enum matching SRS §8.2 (`FREE`, `PENDING`, `ACTIVE`, `PAST_DUE`, `CANCELLED`, `EXPIRED`, `SUSPENDED`, `REFUNDED`).
-
-### `payments`, `invoices`, `payment_webhook_events`
-- `payments`: `UNIQUE (provider, provider_transaction_id)`, `amount DECIMAL(10, 2)`. Zero card/CVV columns.
-- `invoices`: `UNIQUE (invoice_number)`, `amount DECIMAL(10, 2)`.
-- `payment_webhook_events`: `UNIQUE (provider, event_id)` for idempotent webhook ingestion (`BR-13`).
-
-### `ai_requests`, `usage_records`, `admin_audit_logs`
-- `ai_requests`: `provider`, `model`, `status`, `token_usage`, `latency_ms`, `error_category` (no sensitive prompt PII).
-- `usage_records`: `user_id`, `feature_key`, `quantity`, `period_start`, `period_end`.
-- `admin_audit_logs`: `admin_user_id` (`ON DELETE RESTRICT`), `action`, `target_type`, `target_id`, `reason` (`VARCHAR(300)` NOT NULL), `metadata_json`, `created_at`.
+- **`subscription_plans`**: `id` (`SMALLINT UNSIGNED` PK), `code` (`VARCHAR(64)` UNIQUE), `name` (`VARCHAR(100)`), `price` (`DECIMAL(10,2)`), `currency` (`CHAR(3)`), `billing_interval` (`ENUM('monthly','annual')`), `is_active` (`TINYINT(1)`), `created_at`, `updated_at`.
+- **`feature_entitlements`**: `id` (`INT UNSIGNED` PK), `plan_id` FK, `feature_key` (`VARCHAR(80)`), `quota_limit` (`INT UNSIGNED` NULL = unlimited), `quota_period` (`ENUM('daily','weekly','monthly','lifetime')`), `is_enabled` (`TINYINT(1)`), `updated_at`. `UNIQUE (plan_id, feature_key)`.
+- **`subscriptions`**: `id` PK, `user_id` FK (`RESTRICT`), `plan_id` FK (`RESTRICT`), `status` (`ENUM('FREE','PENDING','ACTIVE','PAST_DUE','CANCELLED','EXPIRED','SUSPENDED','REFUNDED')`), `starts_at`, `ends_at` NULL, `provider_reference` (`VARCHAR(160)`), `cancel_at_period_end` (`TINYINT(1)`), `cancelled_at` NULL, `created_at`, `updated_at`.
+- **`payments`**: `id` PK, `subscription_id` FK (`RESTRICT`), `provider` (`VARCHAR(64)`), `provider_transaction_id` (`VARCHAR(160)`), `amount` (`DECIMAL(10,2)`), `currency` (`CHAR(3)`), `status` (`ENUM('PENDING','PAID','FAILED','REFUNDED','CANCELLED')`), `paid_at` NULL, `created_at`, `updated_at`. `UNIQUE (provider, provider_transaction_id)`.
+- **`invoices`**: `id` PK, `subscription_id` FK (`RESTRICT`), `invoice_number` (`VARCHAR(64)` UNIQUE), `amount` (`DECIMAL(10,2)`), `currency` (`CHAR(3)`), `issued_at`, `status` (`ENUM('DRAFT','OPEN','PAID','VOID','UNCOLLECTIBLE')`), `receipt_url` (`VARCHAR(512)`), `created_at`.
+- **`payment_webhook_events`**: `id` PK, `provider` (`VARCHAR(64)`), `event_id` (`VARCHAR(160)`), `event_type` (`VARCHAR(100)`), `status` (`ENUM('RECEIVED','PROCESSED','DUPLICATE','FAILED')`), `payload_summary_json` (`JSON`), `processed_at` NULL, `created_at`. `UNIQUE (provider, event_id)`.
+- **`ai_requests`**: `id` PK, `user_id` FK, `feature_key`, `provider`, `model`, `status` (`ENUM('SUCCESS','FALLBACK','TIMEOUT','VALIDATION_ERROR','PROVIDER_ERROR','QUOTA_BLOCKED')`), `token_usage`, `latency_ms`, `error_category`, `created_at`.
+- **`usage_records`**: `id` PK, `user_id` FK, `feature_key`, `quantity` (`INT UNSIGNED`), `period_start`, `period_end`, `created_at`.
+- **`ai_conversations`**: `id` PK, `user_id` FK, `title` (`VARCHAR(160)`), `created_at`, `updated_at`.
+- **`ai_recommendations`**: `id` PK, `user_id` FK, `plan_id` FK NULL, `category_label` (`VARCHAR(64)`), `title` (`VARCHAR(160)`), `summary` (`VARCHAR(500)`), `status` (`ENUM('pending','accepted','dismissed')`), `details_json` (`JSON`), `decided_at` NULL, `created_at`.
+- **`ai_messages`**: `id` PK, `conversation_id` FK, `role` (`ENUM('user','assistant')`), `content` (`TEXT`), `recommendation_id` FK NULL, `created_at`.
+- **`admin_audit_logs`**: `id` PK, `admin_user_id` FK (`RESTRICT`), `action` (`VARCHAR(100)`), `target_type` (`VARCHAR(64)`), `target_id` (`VARCHAR(64)`), `reason` (`VARCHAR(300)` NOT NULL), `metadata_json` (`JSON`), `created_at`.
+- **`support_requests`**: `id` PK, `user_id` FK NULL, `full_name` (`VARCHAR(120)`), `email` (`VARCHAR(255)`), `category` (`ENUM('account','planner','subjects','subscription','technical','general')`), `subject` (`VARCHAR(160)`), `message` (`TEXT`), `status` (`ENUM('OPEN','IN_PROGRESS','RESOLVED')`), `assigned_admin_id` FK NULL, `created_at`, `updated_at`.
+- **`system_settings`**: `setting_key` (`VARCHAR(100)` PK), `value_json` (`JSON`), `updated_by` FK NULL, `updated_at`.

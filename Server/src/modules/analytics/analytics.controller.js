@@ -3,18 +3,23 @@ import { asyncHandler } from '../../utils/asyncHandler.js';
 import { analyticsService } from './analytics.service.js';
 
 /**
- * HTTP controller for learner dashboard summary and progress analytics endpoints.
+ * Factory for the Progress Analytics HTTP controller (injectable service for tests).
  */
-export const analyticsController = {
-  getDashboardSummary: asyncHandler(async (req, res) => {
-    const data = await analyticsService.getDashboardSummary(req.user.id);
-    return ApiResponse.ok(res, data, 'Dashboard summary retrieved.');
-  }),
+export function createAnalyticsController(service = analyticsService) {
+  return {
+    getDashboardSummary: asyncHandler(async (req, res) => {
+      const data = await service.getDashboardSummary(req.user.id);
+      return ApiResponse.ok(res, data, 'Dashboard summary retrieved.');
+    }),
 
-  getProgress: asyncHandler(async (req, res) => {
-    const data = await analyticsService.getProgressAnalytics(req.user.id, req.query);
-    return ApiResponse.ok(res, data, 'Progress analytics retrieved.');
-  }),
-};
+    getProgress: asyncHandler(async (req, res) => {
+      const query = req.validated?.query || req.query;
+      const data = await service.getProgressAnalytics(req.user.id, query);
+      return ApiResponse.ok(res, data, 'Progress analytics retrieved.');
+    }),
+  };
+}
+
+export const analyticsController = createAnalyticsController();
 
 export default analyticsController;

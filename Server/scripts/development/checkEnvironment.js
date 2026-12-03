@@ -23,6 +23,7 @@ export function checkEnvironment() {
     paymentProvider: env.payment.provider,
     valid: result.valid,
     missingKeys: result.missing,
+    errors: result.errors,
     warningCount: result.warnings.length,
   });
 

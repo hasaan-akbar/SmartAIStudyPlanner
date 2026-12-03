@@ -12,6 +12,8 @@ export const databaseConfig = Object.freeze({
   password: env.db.password,
   waitForConnections: true,
   connectionLimit: env.db.connectionLimit,
+  connectTimeout: env.db.connectTimeoutMs,
+  enableKeepAlive: true,
   queueLimit: 0,
   charset: 'utf8mb4',
   timezone: env.db.timezone,

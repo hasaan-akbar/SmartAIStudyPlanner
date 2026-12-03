@@ -3,33 +3,75 @@ import { asyncHandler } from '../../utils/asyncHandler.js';
 import { notificationService } from './notification.service.js';
 
 /**
- * HTTP controller for notifications centre and notification settings endpoints.
+ * Factory for the Notifications Centre & Notification Settings HTTP controller.
  */
-export const notificationController = {
-  list: asyncHandler(async (req, res) => {
-    const data = await notificationService.listNotifications(req.user.id);
-    return ApiResponse.ok(res, data, 'Notifications retrieved.');
-  }),
+export function createNotificationController(service = notificationService) {
+  return {
+    list: asyncHandler(async (req, res) => {
+      const query = req.validated?.query || req.query;
+      const data = await service.listNotifications(req.user.id, query);
+      return ApiResponse.ok(res, data, 'Notifications retrieved.');
+    }),
 
-  markRead: asyncHandler(async (req, res) => {
-    const data = await notificationService.markAsRead(req.user.id, req.params.id);
-    return ApiResponse.ok(res, data, 'Notification marked as read.');
-  }),
+    getById: asyncHandler(async (req, res) => {
+      const id = req.validated?.params?.id ?? req.params.id;
+      const data = await service.getNotificationById(req.user.id, id);
+      return ApiResponse.ok(res, data, 'Notification retrieved.');
+    }),
 
-  markAllRead: asyncHandler(async (req, res) => {
-    const data = await notificationService.markAllAsRead(req.user.id);
-    return ApiResponse.ok(res, data, 'All notifications marked as read.');
-  }),
+    markRead: asyncHandler(async (req, res) => {
+      const id = req.validated?.params?.id ?? req.params.id;
+      const isRead = req.validated?.body?.is_read ?? true;
+      const data = await service.markAsRead(req.user.id, id, { isRead });
+      return ApiResponse.ok(
+        res,
+        data,
+        isRead ? 'Notification marked as read.' : 'Notification marked as unread.'
+      );
+    }),
 
-  getPreferences: asyncHandler(async (req, res) => {
-    const data = await notificationService.getPreferences(req.user.id);
-    return ApiResponse.ok(res, data, 'Notification preferences retrieved.');
-  }),
+    markUnread: asyncHandler(async (req, res) => {
+      const id = req.validated?.params?.id ?? req.params.id;
+      const data = await service.markAsRead(req.user.id, id, { isRead: false });
+      return ApiResponse.ok(res, data, 'Notification marked as unread.');
+    }),
 
-  updatePreferences: asyncHandler(async (req, res) => {
-    const data = await notificationService.updatePreferences(req.user.id, req.validated?.body ?? req.body);
-    return ApiResponse.ok(res, data, 'Notification preferences updated.');
-  }),
-};
+    markAllRead: asyncHandler(async (req, res) => {
+      const data = await service.markAllAsRead(req.user.id);
+      return ApiResponse.ok(res, data, 'All notifications marked as read.');
+    }),
+
+    archive: asyncHandler(async (req, res) => {
+      const id = req.validated?.params?.id ?? req.params.id;
+      const data = await service.deleteOrArchiveNotification(req.user.id, id, {
+        permanent: false,
+      });
+      return ApiResponse.ok(res, data, 'Notification archived.');
+    }),
+
+    remove: asyncHandler(async (req, res) => {
+      const id = req.validated?.params?.id ?? req.params.id;
+      const permanent = Boolean(req.validated?.query?.permanent);
+      const data = await service.deleteOrArchiveNotification(req.user.id, id, { permanent });
+      return ApiResponse.ok(
+        res,
+        data,
+        permanent ? 'Notification deleted.' : 'Notification archived.'
+      );
+    }),
+
+    getPreferences: asyncHandler(async (req, res) => {
+      const data = await service.getPreferences(req.user.id);
+      return ApiResponse.ok(res, data, 'Notification preferences retrieved.');
+    }),
+
+    updatePreferences: asyncHandler(async (req, res) => {
+      const data = await service.updatePreferences(req.user.id, req.validated?.body ?? req.body);
+      return ApiResponse.ok(res, data, 'Notification preferences updated.');
+    }),
+  };
+}
+
+export const notificationController = createNotificationController();
 
 export default notificationController;

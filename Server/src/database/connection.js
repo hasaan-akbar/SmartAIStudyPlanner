@@ -82,6 +82,20 @@ export async function checkDatabaseHealth() {
 }
 
 /**
+ * Verifies live database connectivity for startup checks or diagnostics without revealing credentials.
+ * @returns {Promise<{ connected: boolean, latencyMs: number, host: string, port: number, database: string, error?: string }>}
+ */
+export async function verifyDatabaseConnection() {
+  const health = await checkDatabaseHealth();
+  return {
+    ...health,
+    host: databaseConfig.host,
+    port: databaseConfig.port,
+    database: databaseConfig.database,
+  };
+}
+
+/**
  * Gracefully drains and closes the MySQL connection pool during shutdown.
  * @returns {Promise<void>}
  */
@@ -98,5 +112,6 @@ export default {
   executeQuery,
   withTransaction,
   checkDatabaseHealth,
+  verifyDatabaseConnection,
   closePool,
 };

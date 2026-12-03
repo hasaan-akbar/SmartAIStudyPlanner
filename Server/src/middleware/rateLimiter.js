@@ -22,6 +22,11 @@ export function createRateLimiter({
 
   return function rateLimitMiddleware(req, res, next) {
     const now = Date.now();
+    if (buckets.size > 1000) {
+      for (const [key, entry] of buckets.entries()) {
+        if (now >= entry.resetAt) buckets.delete(key);
+      }
+    }
     const clientKey = `${keyPrefix}:${req.user?.id || req.ip || 'unknown'}`;
     const existing = buckets.get(clientKey);
 

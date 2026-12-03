@@ -1,82 +1,190 @@
+import { securityConfig } from '../../config/security.js';
 import { ApiResponse } from '../../utils/ApiResponse.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
-import { authService } from './auth.service.js';
+import { authService as defaultAuthService } from './auth.service.js';
 
 /**
- * HTTP controller for authentication and session security endpoints.
- * Keeps request/response formatting strictly separated from business logic.
+ * Extracts a named cookie value from the raw `Cookie` header without requiring external middleware.
+ * @param {import('express').Request} req
+ * @param {string} cookieName
+ * @returns {string | null}
  */
-export const authController = {
-  register: asyncHandler(async (req, res) => {
-    const result = await authService.register(req.validated?.body ?? req.body);
-    return ApiResponse.created(res, result, 'Account registered successfully.');
-  }),
+function readCookie(req, cookieName) {
+  const header = req.headers?.cookie;
+  if (typeof header !== 'string' || !header) return null;
 
-  login: asyncHandler(async (req, res) => {
-    const result = await authService.login(req.validated?.body ?? req.body, {
-      ip: req.ip,
-      userAgent: req.get('user-agent') || '',
-    });
-    return ApiResponse.ok(res, result, 'Signed in successfully.');
-  }),
+  const pairs = header.split(';');
+  for (const pair of pairs) {
+    const idx = pair.indexOf('=');
+    if (idx === -1) continue;
+    const key = pair.slice(0, idx).trim();
+    if (key === cookieName) {
+      try {
+        return decodeURIComponent(pair.slice(idx + 1).trim());
+      } catch {
+        return pair.slice(idx + 1).trim();
+      }
+    }
+  }
+  return null;
+}
 
-  refresh: asyncHandler(async (req, res) => {
-    const result = await authService.refreshSession(req.body?.refreshToken, {
-      ip: req.ip,
-      userAgent: req.get('user-agent') || '',
-    });
-    return ApiResponse.ok(res, result, 'Session refreshed.');
-  }),
+function setRefreshTokenCookie(res, refreshToken, maxAgeMs = securityConfig.refreshCookie.maxAgeMs) {
+  res.cookie(securityConfig.refreshCookie.name, refreshToken, {
+    httpOnly: securityConfig.refreshCookie.httpOnly,
+    secure: securityConfig.refreshCookie.secure,
+    sameSite: securityConfig.refreshCookie.sameSite,
+    path: securityConfig.refreshCookie.path,
+    maxAge: maxAgeMs,
+  });
+}
 
-  logout: asyncHandler(async (req, res) => {
-    await authService.logout(req.user?.id, req.user?.sessionId);
-    return ApiResponse.ok(res, { loggedOut: true }, 'Signed out successfully.');
-  }),
+function clearRefreshTokenCookie(res) {
+  res.clearCookie(securityConfig.refreshCookie.name, {
+    httpOnly: securityConfig.refreshCookie.httpOnly,
+    secure: securityConfig.refreshCookie.secure,
+    sameSite: securityConfig.refreshCookie.sameSite,
+    path: securityConfig.refreshCookie.path,
+  });
+}
 
-  forgotPassword: asyncHandler(async (req, res) => {
-    const result = await authService.forgotPassword((req.validated?.body ?? req.body).email);
-    return ApiResponse.ok(res, result, 'If an account exists, password reset instructions have been sent.');
-  }),
+/**
+ * Factory creating the thin HTTP controller for authentication endpoints.
+ */
+export function createAuthController(service = defaultAuthService) {
+  return {
+    register: asyncHandler(async (req, res) => {
+      const result = await service.register(req.validated?.body ?? req.body);
+      return ApiResponse.created(res, result, 'Account registered successfully.');
+    }),
 
-  verifyResetToken: asyncHandler(async (req, res) => {
-    const result = await authService.verifyResetToken((req.validated?.body ?? req.body).token);
-    return ApiResponse.ok(res, result, 'Reset token validated.');
-  }),
+    login: asyncHandler(async (req, res) => {
+      const result = await service.login(req.validated?.body ?? req.body, {
+        ip: req.ip,
+        userAgent: req.get('user-agent') || '',
+      });
 
-  resetPassword: asyncHandler(async (req, res) => {
-    const result = await authService.resetPassword(req.validated?.body ?? req.body);
-    return ApiResponse.ok(res, result, 'Password updated successfully.');
-  }),
+      setRefreshTokenCookie(res, result.refreshToken, result.refreshMaxAgeMs);
 
-  verifyEmail: asyncHandler(async (req, res) => {
-    const result = await authService.verifyEmail((req.validated?.body ?? req.body).token);
-    return ApiResponse.ok(res, result, 'Email verified successfully.');
-  }),
+      return ApiResponse.ok(
+        res,
+        {
+          user: result.user,
+          accessToken: result.accessToken,
+          expiresIn: result.expiresIn,
+        },
+        'Signed in successfully.'
+      );
+    }),
 
-  resendVerification: asyncHandler(async (req, res) => {
-    const result = await authService.resendVerification((req.validated?.body ?? req.body).email);
-    return ApiResponse.ok(res, result, 'Verification email request processed.');
-  }),
+    refresh: asyncHandler(async (req, res) => {
+      const rawToken =
+        readCookie(req, securityConfig.refreshCookie.name) || req.body?.refreshToken || null;
 
-  changePassword: asyncHandler(async (req, res) => {
-    const result = await authService.changePassword(req.user.id, req.validated?.body ?? req.body);
-    return ApiResponse.ok(res, result, 'Password changed successfully.');
-  }),
+      const result = await service.refreshSession(rawToken, {
+        ip: req.ip,
+        userAgent: req.get('user-agent') || '',
+      });
 
-  listSessions: asyncHandler(async (req, res) => {
-    const result = await authService.listSessions(req.user.id, req.user.sessionId);
-    return ApiResponse.ok(res, result, 'Active sessions retrieved.');
-  }),
+      setRefreshTokenCookie(res, result.refreshToken, result.refreshMaxAgeMs);
 
-  revokeSession: asyncHandler(async (req, res) => {
-    await authService.revokeSession(req.user.id, req.params.id);
-    return ApiResponse.noContent(res);
-  }),
+      return ApiResponse.ok(
+        res,
+        {
+          user: result.user,
+          accessToken: result.accessToken,
+          expiresIn: result.expiresIn,
+        },
+        'Session refreshed.'
+      );
+    }),
 
-  revokeOtherSessions: asyncHandler(async (req, res) => {
-    const result = await authService.revokeOtherSessions(req.user.id, req.user.sessionId);
-    return ApiResponse.ok(res, result, 'Other active sessions revoked.');
-  }),
-};
+    logout: asyncHandler(async (req, res) => {
+      const rawRefreshToken =
+        readCookie(req, securityConfig.refreshCookie.name) || req.body?.refreshToken || null;
+
+      await service.logout({
+        userId: req.user?.id ?? null,
+        sessionId: req.user?.sessionId ?? null,
+        refreshToken: rawRefreshToken,
+      });
+
+      clearRefreshTokenCookie(res);
+      return ApiResponse.ok(res, { loggedOut: true }, 'Signed out successfully.');
+    }),
+
+    forgotPassword: asyncHandler(async (req, res) => {
+      const result = await service.forgotPassword((req.validated?.body ?? req.body).email);
+      return ApiResponse.ok(
+        res,
+        result,
+        'If an account exists for that email, password reset instructions have been sent.'
+      );
+    }),
+
+    verifyResetToken: asyncHandler(async (req, res) => {
+      const result = await service.verifyResetToken((req.validated?.body ?? req.body).token);
+      return ApiResponse.ok(res, result, 'Reset token validated.');
+    }),
+
+    resetPassword: asyncHandler(async (req, res) => {
+      const result = await service.resetPassword(req.validated?.body ?? req.body);
+      clearRefreshTokenCookie(res);
+      return ApiResponse.ok(res, result, 'Password updated successfully.');
+    }),
+
+    verifyEmail: asyncHandler(async (req, res) => {
+      const result = await service.verifyEmail((req.validated?.body ?? req.body).token);
+      return ApiResponse.ok(res, result, 'Email verified successfully.');
+    }),
+
+    resendVerification: asyncHandler(async (req, res) => {
+      const result = await service.resendVerification((req.validated?.body ?? req.body).email);
+      return ApiResponse.ok(
+        res,
+        result,
+        'If your account requires email verification, a fresh link has been sent.'
+      );
+    }),
+
+    changePassword: asyncHandler(async (req, res) => {
+      const rawRefreshToken = readCookie(req, securityConfig.refreshCookie.name) || null;
+      const result = await service.changePassword(
+        req.user.id,
+        req.validated?.body ?? req.body,
+        {
+          currentSessionId: req.user.sessionId ?? null,
+          refreshToken: rawRefreshToken,
+        }
+      );
+      return ApiResponse.ok(res, result, 'Password changed successfully.');
+    }),
+
+    listSessions: asyncHandler(async (req, res) => {
+      const rawRefreshToken = readCookie(req, securityConfig.refreshCookie.name) || null;
+      const result = await service.listSessions(req.user.id, {
+        currentSessionId: req.user.sessionId ?? null,
+        refreshToken: rawRefreshToken,
+      });
+      return ApiResponse.ok(res, result, 'Active sessions retrieved.');
+    }),
+
+    revokeSession: asyncHandler(async (req, res) => {
+      await service.revokeSession(req.user.id, req.params.id);
+      return ApiResponse.noContent(res);
+    }),
+
+    revokeOtherSessions: asyncHandler(async (req, res) => {
+      const rawRefreshToken = readCookie(req, securityConfig.refreshCookie.name) || null;
+      const result = await service.revokeOtherSessions(req.user.id, {
+        currentSessionId: req.user.sessionId ?? null,
+        refreshToken: rawRefreshToken,
+      });
+      return ApiResponse.ok(res, result, 'Other active sessions revoked.');
+    }),
+  };
+}
+
+export const authController = createAuthController();
 
 export default authController;

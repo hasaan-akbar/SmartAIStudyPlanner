@@ -12,11 +12,16 @@ import notificationRoutes from '../modules/notifications/notification.routes.js'
 import onboardingRoutes from '../modules/onboarding/onboarding.routes.js';
 import paymentRoutes from '../modules/payments/payment.routes.js';
 import plannerRoutes from '../modules/planner/planner.routes.js';
+import searchRoutes from '../modules/search/search.routes.js';
 import sessionRoutes from '../modules/sessions/session.routes.js';
 import subjectRoutes from '../modules/subjects/subject.routes.js';
 import subscriptionRoutes from '../modules/subscriptions/subscription.routes.js';
+import supportRoutes from '../modules/support/support.routes.js';
 import taskRoutes from '../modules/tasks/task.routes.js';
-import userRoutes from '../modules/users/user.routes.js';
+import userRoutes, {
+  integrationsRoutes,
+  privacyRoutes,
+} from '../modules/users/user.routes.js';
 import healthRoutes from './health.routes.js';
 
 /**
@@ -29,6 +34,8 @@ const apiRouter = Router();
 apiRouter.use('/health', healthRoutes);
 apiRouter.use('/auth', authRoutes);
 apiRouter.use('/users', userRoutes);
+apiRouter.use('/integrations', integrationsRoutes);
+apiRouter.use('/privacy', privacyRoutes);
 apiRouter.use('/onboarding', onboardingRoutes);
 apiRouter.use('/subjects', subjectRoutes);
 apiRouter.use('/tasks', taskRoutes);
@@ -44,6 +51,8 @@ apiRouter.use('/subscriptions', subscriptionRoutes);
 apiRouter.use('/billing', paymentRoutes);
 apiRouter.use('/payments', paymentRoutes);
 apiRouter.use('/ai', aiRoutes);
+apiRouter.use('/support', supportRoutes);
+apiRouter.use('/search', searchRoutes);
 apiRouter.use('/admin', adminRoutes);
 
 export default apiRouter;
