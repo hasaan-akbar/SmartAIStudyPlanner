@@ -115,10 +115,12 @@ describe('Backend Foundation — HTTP Integration & Lifecycle', () => {
     assert.notEqual(studentOnSubjects.status, HTTP_STATUS.UNAUTHORIZED);
     assert.notEqual(studentOnSubjects.status, HTTP_STATUS.FORBIDDEN);
 
-    const studentOnPendingDashboard = await fetch(`${baseUrl}/api/v1/dashboard/summary`, {
+    const studentOnDashboard = await fetch(`${baseUrl}/api/v1/dashboard/summary`, {
       headers: { Authorization: `Bearer ${studentToken}` },
     });
-    assert.equal(studentOnPendingDashboard.status, HTTP_STATUS.NOT_IMPLEMENTED);
+    assert.notEqual(studentOnDashboard.status, HTTP_STATUS.UNAUTHORIZED);
+    assert.notEqual(studentOnDashboard.status, HTTP_STATUS.FORBIDDEN);
+    assert.notEqual(studentOnDashboard.status, HTTP_STATUS.NOT_IMPLEMENTED);
 
     const adminToken = signAccessToken({ sub: 1, role: ROLES.ADMIN }, testSecret, '5m');
     const adminOnUsers = await fetch(`${baseUrl}/api/v1/admin/users`, {

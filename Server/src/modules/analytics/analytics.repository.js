@@ -1,5 +1,4 @@
 import { executeQuery } from '../../database/connection.js';
-import { ApiError } from '../../utils/ApiError.js';
 import { toMySqlUtcDateTime } from '../../utils/dateUtils.js';
 
 function runSql(sql, params = [], connection = null) {
@@ -46,8 +45,142 @@ const AUTHORITATIVE_PLANNED_MINUTES_SQL = `
  * strictly scoped by authenticated `user_id` without duplicating analytics records.
  */
 export const analyticsRepository = {
-  async getDashboardSnapshot(_userId, _window) {
-    throw ApiError.notImplemented('analyticsRepository.getDashboardSnapshot is awaiting implementation.');
+  async getDashboardSnapshot(userId, { weekStartUtc, weekEndUtc, nowUtc }, connection = null) {
+    const weekStartSql = toMySqlUtcDateTime(weekStartUtc);
+    const weekEndSql = toMySqlUtcDateTime(weekEndUtc);
+    const nowSql = toMySqlUtcDateTime(nowUtc);
+
+    const [
+      [profileRows],
+      [unreadRows],
+      [weekSessions],
+      [taskCountRows],
+      [recentTasks],
+      [upcomingExams],
+      [subjectRows],
+      [recommendationRows],
+    ] = await Promise.all([
+      runSql(
+        `SELECT u.id, u.name, u.timezone,
+                up.program, up.semester, up.academic_period,
+                up.daily_study_goal_minutes, up.weekly_study_goal_hours
+         FROM users u
+         LEFT JOIN user_profiles up ON up.user_id = u.id
+         WHERE u.id = ?
+         LIMIT 1`,
+        [userId],
+        connection
+      ),
+      runSql(
+        `SELECT COUNT(id) AS unread_count
+         FROM notifications
+         WHERE user_id = ?
+           AND read_at IS NULL
+           AND archived_at IS NULL`,
+        [userId],
+        connection
+      ),
+      runSql(
+        `SELECT ss.id, ss.subject_id, s.code AS subject_code, s.name AS subject_name,
+                ss.title, ss.starts_at, ss.ends_at, ss.actual_started_at, ss.actual_ended_at,
+                ss.planned_minutes, ss.actual_minutes, ss.accumulated_seconds, ss.status
+         FROM study_sessions ss
+         LEFT JOIN subjects s ON s.id = ss.subject_id AND s.user_id = ss.user_id
+         LEFT JOIN study_plans sp ON sp.id = ss.plan_id AND sp.user_id = ss.user_id
+         WHERE ss.user_id = ?
+           AND (ss.plan_id IS NULL OR sp.status IS NULL OR sp.status <> 'draft')
+           AND ss.starts_at >= ?
+           AND ss.starts_at <= ?
+         ORDER BY ss.starts_at ASC`,
+        [userId, weekStartSql, weekEndSql],
+        connection
+      ),
+      runSql(
+        `SELECT
+           COUNT(t.id) AS total_tasks,
+           COALESCE(SUM(CASE WHEN t.status = 'completed' THEN 1 ELSE 0 END), 0) AS completed_tasks,
+           COALESCE(SUM(CASE WHEN t.status <> 'completed' AND t.due_at IS NOT NULL AND t.due_at < ? THEN 1 ELSE 0 END), 0) AS overdue_tasks,
+           COALESCE(SUM(CASE WHEN t.status <> 'completed' AND (t.due_at IS NULL OR t.due_at >= ?) THEN 1 ELSE 0 END), 0) AS pending_tasks
+         FROM tasks t
+         WHERE t.user_id = ?`,
+        [nowSql, nowSql, userId],
+        connection
+      ),
+      runSql(
+        `SELECT t.id, t.subject_id, s.code AS subject_code, s.name AS subject_name,
+                t.title, t.due_at, t.priority, t.status, t.completed_at
+         FROM tasks t
+         LEFT JOIN subjects s ON s.id = t.subject_id AND s.user_id = t.user_id
+         WHERE t.user_id = ?
+         ORDER BY
+           CASE
+             WHEN t.status <> 'completed' AND t.due_at IS NOT NULL AND t.due_at < ? THEN 0
+             WHEN t.status <> 'completed' THEN 1
+             ELSE 2
+           END ASC,
+           COALESCE(t.due_at, '9999-12-31 23:59:59') ASC,
+           t.updated_at DESC
+         LIMIT 12`,
+        [userId, nowSql],
+        connection
+      ),
+      runSql(
+        `SELECT e.id, e.subject_id, s.code AS subject_code, s.name AS subject_name,
+                e.title, e.starts_at, e.importance, e.location
+         FROM exams e
+         LEFT JOIN subjects s ON s.id = e.subject_id AND s.user_id = e.user_id
+         WHERE e.user_id = ?
+           AND e.starts_at >= ?
+         ORDER BY e.starts_at ASC
+         LIMIT 6`,
+        [userId, nowSql],
+        connection
+      ),
+      runSql(
+        `SELECT s.id, s.code, s.name, s.color,
+                COUNT(tp.id) AS total_topics,
+                COALESCE(SUM(CASE WHEN tp.status = 'mastered' THEN 1 ELSE 0 END), 0) AS completed_topics
+         FROM subjects s
+         LEFT JOIN topics tp ON tp.subject_id = s.id
+         WHERE s.user_id = ?
+           AND s.status = 'active'
+         GROUP BY s.id, s.code, s.name, s.color
+         ORDER BY s.name ASC
+         LIMIT 8`,
+        [userId],
+        connection
+      ),
+      runSql(
+        `SELECT id, category_label, title, summary, details_json, created_at
+         FROM ai_recommendations
+         WHERE user_id = ?
+           AND status = 'pending'
+         ORDER BY created_at DESC
+         LIMIT 1`,
+        [userId],
+        connection
+      ),
+    ]);
+
+    const taskCounts = Array.isArray(taskCountRows) && taskCountRows[0] ? taskCountRows[0] : {};
+    const unreadRow = Array.isArray(unreadRows) && unreadRows[0] ? unreadRows[0] : {};
+
+    return {
+      profile: Array.isArray(profileRows) && profileRows[0] ? profileRows[0] : null,
+      unreadNotificationCount: Number(unreadRow.unread_count || 0),
+      weekSessions: Array.isArray(weekSessions) ? weekSessions : [],
+      taskCounts: {
+        total_tasks: Number(taskCounts.total_tasks || 0),
+        completed_tasks: Number(taskCounts.completed_tasks || 0),
+        overdue_tasks: Number(taskCounts.overdue_tasks || 0),
+        pending_tasks: Number(taskCounts.pending_tasks || 0),
+      },
+      tasks: Array.isArray(recentTasks) ? recentTasks : [],
+      upcomingExams: Array.isArray(upcomingExams) ? upcomingExams : [],
+      subjectProgress: Array.isArray(subjectRows) ? subjectRows : [],
+      recommendation:
+        Array.isArray(recommendationRows) && recommendationRows[0] ? recommendationRows[0] : null,
+    };
   },
 
   async findUserTimezone(userId, connection = null) {

@@ -85,7 +85,7 @@ export function buildEnvironment(rawEnv = process.env) {
     db: Object.freeze({
       host: rawEnv.DB_HOST || 'localhost',
       port: parseIntEnv(rawEnv.DB_PORT, 3306),
-      name: rawEnv.DB_NAME || 'smart_ai_study_planner',
+      name: rawEnv.DB_NAME || 'smart_ai_study_planner_v2',
       user: rawEnv.DB_USER || '',
       password: rawEnv.DB_PASSWORD || '',
       connectionLimit: parseIntEnv(rawEnv.DB_POOL_LIMIT, 10),
@@ -115,6 +115,12 @@ export function buildEnvironment(rawEnv = process.env) {
     }),
 
     email: Object.freeze({
+      // Resend API configuration
+      resendApiKey: rawEnv.RESEND_API_KEY || '',
+      resendFromEmail:
+        rawEnv.RESEND_FROM_EMAIL || 'onboarding@resend.dev',
+
+      // Existing configuration (keep for now)
       smtpHost: rawEnv.EMAIL_SMTP_HOST || '',
       smtpPort: parseIntEnv(rawEnv.EMAIL_SMTP_PORT, 587),
       smtpUser: rawEnv.EMAIL_SMTP_USER || '',

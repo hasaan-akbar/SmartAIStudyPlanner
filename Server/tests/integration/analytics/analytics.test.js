@@ -32,6 +32,104 @@ function createInMemoryAnalyticsRepository(store) {
   }
 
   return {
+    async getDashboardSnapshot(userId, { weekStartUtc, weekEndUtc, nowUtc }) {
+      const user = store.users.find((u) => Number(u.id) === Number(userId)) || null;
+      const subjectMap = new Map(
+        store.subjects
+          .filter((s) => Number(s.user_id) === Number(userId))
+          .map((s) => [Number(s.id), s])
+      );
+
+      const weekSessions = store.sessions
+        .filter(
+          (s) => Number(s.user_id) === Number(userId) && inDateRange(s.starts_at, weekStartUtc, weekEndUtc)
+        )
+        .sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at))
+        .map((s) => {
+          const subj = s.subject_id ? subjectMap.get(Number(s.subject_id)) : null;
+          return {
+            ...s,
+            subject_code: subj?.code || null,
+            subject_name: subj?.name || null,
+          };
+        });
+
+      const userTasks = store.tasks.filter((t) => Number(t.user_id) === Number(userId));
+      let completedTasks = 0;
+      let overdueTasks = 0;
+      let pendingTasks = 0;
+      for (const t of userTasks) {
+        if (t.status === 'completed') completedTasks += 1;
+        else if (t.due_at && new Date(t.due_at).getTime() < nowUtc.getTime()) overdueTasks += 1;
+        else pendingTasks += 1;
+      }
+
+      const recentTasks = userTasks.slice(0, 12).map((t) => {
+        const subj = t.subject_id ? subjectMap.get(Number(t.subject_id)) : null;
+        return {
+          ...t,
+          subject_code: subj?.code || null,
+          subject_name: subj?.name || null,
+        };
+      });
+
+      const upcomingExams = store.exams
+        .filter(
+          (e) =>
+            Number(e.user_id) === Number(userId) &&
+            new Date(e.starts_at).getTime() >= nowUtc.getTime()
+        )
+        .sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at))
+        .slice(0, 6)
+        .map((e) => {
+          const subj = e.subject_id ? subjectMap.get(Number(e.subject_id)) : null;
+          return {
+            ...e,
+            subject_code: subj?.code || null,
+            subject_name: subj?.name || null,
+          };
+        });
+
+      const subjectProgress = store.subjects
+        .filter((s) => Number(s.user_id) === Number(userId) && s.status === 'active')
+        .map((s) => {
+          const topics = (store.topics || []).filter((tp) => Number(tp.subject_id) === Number(s.id));
+          return {
+            id: s.id,
+            code: s.code,
+            name: s.name,
+            color: s.color || 'teal',
+            total_topics: topics.length,
+            completed_topics: topics.filter((tp) => tp.status === 'mastered').length,
+          };
+        });
+
+      const unreadNotificationCount = (store.notifications || []).filter(
+        (n) => Number(n.user_id) === Number(userId) && !n.read_at && !n.archived_at
+      ).length;
+
+      const recommendation =
+        (store.recommendations || [])
+          .filter((r) => Number(r.user_id) === Number(userId) && r.status === 'pending')
+          .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0] || null;
+
+      return {
+        profile: user,
+        unreadNotificationCount,
+        weekSessions,
+        taskCounts: {
+          total_tasks: userTasks.length,
+          completed_tasks: completedTasks,
+          overdue_tasks: overdueTasks,
+          pending_tasks: pendingTasks,
+        },
+        tasks: recentTasks,
+        upcomingExams,
+        subjectProgress,
+        recommendation,
+      };
+    },
+
     async findUserTimezone(userId) {
       return store.users.find((u) => u.id === userId)?.timezone || 'UTC';
     },
@@ -262,6 +360,10 @@ describe('Module 12 — Progress Analytics API (/api/v1/analytics/progress)', ()
     app.use(express.json());
     app.use(requestLogger);
     app.use('/api/v1/analytics', router);
+    app.get('/api/v1/dashboard/summary', (req, res, next) => {
+      req.url = '/dashboard-summary';
+      router(req, res, next);
+    });
     app.use(errorHandler);
 
     await new Promise((resolve) => {
@@ -289,14 +391,25 @@ describe('Module 12 — Progress Analytics API (/api/v1/analytics/progress)', ()
 
   beforeEach(() => {
     store.users = [
-      { id: 101, timezone: 'UTC' },
-      { id: 202, timezone: 'America/New_York' },
+      {
+        id: 101,
+        name: 'Ayesha Khan',
+        timezone: 'UTC',
+        program: 'B.S. Computer Science',
+        academic_period: 'Spring 2026',
+        daily_study_goal_minutes: 180,
+        weekly_study_goal_hours: 15,
+      },
+      { id: 202, name: 'Bilal Ahmed', timezone: 'America/New_York' },
     ];
     store.subjects = [];
+    store.topics = [];
     store.tasks = [];
     store.sessions = [];
     store.exams = [];
     store.plans = [];
+    store.notifications = [];
+    store.recommendations = [];
   });
 
   async function requestAnalytics(path, token = user1Token) {
@@ -354,10 +467,124 @@ describe('Module 12 — Progress Analytics API (/api/v1/analytics/progress)', ()
       assert.ok(badTz.body.details.timezone);
     });
 
-    it('preserves GET /api/v1/analytics/dashboard-summary as 501 NOT_IMPLEMENTED (out of scope)', async () => {
-      const { status, body } = await requestAnalytics('/api/v1/analytics/dashboard-summary');
-      assert.equal(status, 501);
-      assert.equal(body.code, 'NOT_IMPLEMENTED');
+    it('returns real student dashboard summary on both /api/v1/dashboard/summary and /api/v1/analytics/dashboard-summary', async () => {
+      store.subjects.push({
+        id: 1,
+        user_id: 101,
+        name: 'Algorithms',
+        code: 'CS301',
+        color: 'teal',
+        target_minutes: 180,
+        status: 'active',
+      });
+      store.topics.push(
+        { id: 1, subject_id: 1, status: 'mastered' },
+        { id: 2, subject_id: 1, status: 'in_progress' }
+      );
+      store.sessions.push(
+        {
+          id: 10,
+          user_id: 101,
+          subject_id: 1,
+          title: 'Graph Traversal Review',
+          starts_at: '2026-04-20T09:00:00.000Z',
+          ends_at: '2026-04-20T10:30:00.000Z',
+          planned_minutes: 90,
+          actual_minutes: 90,
+          status: 'completed',
+        },
+        {
+          id: 11,
+          user_id: 101,
+          subject_id: 1,
+          title: 'Dynamic Programming Practice',
+          starts_at: '2026-04-20T15:00:00.000Z',
+          ends_at: '2026-04-20T16:00:00.000Z',
+          planned_minutes: 60,
+          status: 'scheduled',
+        }
+      );
+      store.tasks.push(
+        {
+          id: 20,
+          user_id: 101,
+          subject_id: 1,
+          title: 'Problem Set 4',
+          due_at: '2026-04-19T18:00:00.000Z',
+          priority: 'high',
+          status: 'pending',
+        },
+        {
+          id: 21,
+          user_id: 101,
+          subject_id: 1,
+          title: 'Lecture Notes Summary',
+          due_at: '2026-04-21T18:00:00.000Z',
+          priority: 'medium',
+          status: 'completed',
+          completed_at: '2026-04-20T08:00:00.000Z',
+        }
+      );
+      store.exams.push({
+        id: 30,
+        user_id: 101,
+        subject_id: 1,
+        title: 'Midterm Exam',
+        starts_at: '2026-04-25T09:00:00.000Z',
+        importance: 'high',
+        location: 'Hall B',
+      });
+      store.notifications.push({ id: 40, user_id: 101, read_at: null, archived_at: null });
+      store.recommendations.push({
+        id: 50,
+        user_id: 101,
+        category_label: 'Exam Prep',
+        title: 'Shift CS301 Revision Earlier',
+        summary: 'Add 30 minutes before Friday to finish DP topics ahead of your midterm.',
+        status: 'pending',
+        created_at: '2026-04-20T10:00:00.000Z',
+      });
+
+      const dashRes = await requestAnalytics('/api/v1/dashboard/summary');
+      assert.equal(dashRes.status, 200);
+      assert.equal(dashRes.body.success, true);
+
+      const d = dashRes.body.data;
+      assert.equal(d.studentName, 'Ayesha Khan');
+      assert.equal(d.programLabel, 'B.S. Computer Science');
+      assert.equal(d.termLabel, 'Spring 2026');
+      assert.equal(d.unreadNotificationCount, 1);
+      assert.equal(d.dailyGoal.completedHours, 1.5);
+      assert.equal(d.dailyGoal.targetHours, 3);
+      assert.equal(d.dailyGoal.percent, 50);
+      assert.equal(d.weeklyTarget.completedHours, 1.5);
+      assert.equal(d.weeklyTarget.targetHours, 15);
+      assert.equal(d.tasksSummary.overdueCount, 1);
+      assert.equal(d.tasksSummary.completedCount, 1);
+      assert.equal(d.tasksSummary.activeCount, 1);
+      assert.equal(d.todaySessions.length, 2);
+      assert.equal(d.todaySessions[0].status, 'completed');
+      assert.equal(d.todaySessions[1].status, 'up_next');
+      assert.equal(d.nextExam.title, 'Midterm Exam');
+      assert.equal(d.nextExam.daysUntil, 5);
+      assert.equal(d.subjectProgress[0].percent, 50);
+      assert.equal(d.recommendation.id, 50);
+      assert.equal(d.weeklyStudyHours.days.length, 7);
+
+      const aliasRes = await requestAnalytics('/api/v1/analytics/dashboard-summary');
+      assert.equal(aliasRes.status, 200);
+      assert.equal(aliasRes.body.data.studentName, 'Ayesha Khan');
+
+      // User 2 isolation: sees none of User 1's sessions, tasks, exams, or recommendations
+      const user2Res = await requestAnalytics('/api/v1/dashboard/summary', user2Token);
+      assert.equal(user2Res.status, 200);
+      assert.equal(user2Res.body.data.studentName, 'Bilal Ahmed');
+      assert.equal(user2Res.body.data.todaySessions.length, 0);
+      assert.equal(user2Res.body.data.tasks.length, 0);
+      assert.equal(user2Res.body.data.upcomingExams.length, 0);
+      assert.equal(user2Res.body.data.nextExam, null);
+      assert.equal(user2Res.body.data.recommendation, null);
+      assert.equal(user2Res.body.data.unreadNotificationCount, 0);
     });
   });
 

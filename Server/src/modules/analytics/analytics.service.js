@@ -80,6 +80,80 @@ function formatYear(date, timeZone) {
   }).format(date);
 }
 
+function formatLocalDateKey(date, timeZone) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(date);
+  const year = parts.find((p) => p.type === 'year')?.value || '1970';
+  const month = parts.find((p) => p.type === 'month')?.value || '01';
+  const day = parts.find((p) => p.type === 'day')?.value || '01';
+  return `${year}-${month}-${day}`;
+}
+
+function formatShortTime(date, timeZone) {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(date);
+}
+
+function formatDurationLabel(minutes) {
+  const mins = Math.max(0, Math.round(Number(minutes) || 0));
+  if (mins === 0) return '';
+  if (mins < 60) return `${mins}m`;
+  const hrs = Math.floor(mins / 60);
+  const rem = mins % 60;
+  return rem > 0 ? `${hrs}h ${rem}m` : `${hrs}h`;
+}
+
+function parseLocalDateKeyToUtcMidnight(dateKey) {
+  const [y, m, d] = String(dateKey).split('-').map((n) => Number.parseInt(n, 10));
+  return new Date(Date.UTC(y || 1970, (m || 1) - 1, d || 1, 0, 0, 0, 0));
+}
+
+function resolveDashboardWeekWindow(now, timeZone) {
+  const todayKey = formatLocalDateKey(now, timeZone);
+  const todayMidnight = parseLocalDateKeyToUtcMidnight(todayKey);
+  const utcDay = todayMidnight.getUTCDay(); // 0=Sun..6=Sat
+  const offsetFromMonday = (utcDay + 6) % 7; // 0=Mon..6=Sun
+  const mondayMidnight = new Date(todayMidnight.getTime() - offsetFromMonday * MS_PER_DAY);
+  const sundayMidnight = new Date(mondayMidnight.getTime() + 6 * MS_PER_DAY);
+
+  // Pad query bounds by ±1 day to cleanly capture all UTC timestamps falling inside Mon..Sun in any IANA timezone
+  const weekStartUtc = new Date(mondayMidnight.getTime() - MS_PER_DAY);
+  const weekEndUtc = new Date(sundayMidnight.getTime() + 2 * MS_PER_DAY - 1);
+
+  const SHORT_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const weekDays = Array.from({ length: 7 }, (_, i) => {
+    const dt = new Date(mondayMidnight.getTime() + i * MS_PER_DAY);
+    const key = dt.toISOString().slice(0, 10);
+    return {
+      key,
+      short: SHORT_DAYS[i],
+      isToday: key === todayKey,
+      isPast: key < todayKey,
+      isFuture: key > todayKey,
+      completedMinutes: 0,
+      plannedMinutes: 0,
+    };
+  });
+
+  const dateRangeLabel = `${formatShortDate(mondayMidnight, 'UTC')} – ${formatShortDate(sundayMidnight, 'UTC')}`;
+
+  return {
+    todayKey,
+    todayMidnight,
+    weekStartUtc,
+    weekEndUtc,
+    weekDays,
+    dateRangeLabel,
+  };
+}
+
 function resolveLocalHour(dateValue, timeZone) {
   const dt = parseUtcDate(dateValue);
   if (!dt) return null;
@@ -368,10 +442,269 @@ export function createAnalyticsService({
   return {
     repository,
 
-    async getDashboardSummary(_userId) {
-      throw ApiError.notImplemented(
-        'Dashboard summary (GET /api/v1/dashboard/summary) is awaiting implementation.'
+    async getDashboardSummary(userId) {
+      const now = nowProvider();
+      const rawUserTimezone = await repository.findUserTimezone(userId);
+      const timeZone = isValidIanaTimezone(rawUserTimezone) ? rawUserTimezone : 'UTC';
+      const week = resolveDashboardWeekWindow(now, timeZone);
+
+      const snapshot = await repository.getDashboardSnapshot(userId, {
+        weekStartUtc: week.weekStartUtc,
+        weekEndUtc: week.weekEndUtc,
+        nowUtc: now,
+      });
+
+      const profile = snapshot?.profile || {};
+      const effectiveTz = isValidIanaTimezone(profile.timezone) ? profile.timezone : timeZone;
+      const dayByKey = new Map(week.weekDays.map((d) => [d.key, d]));
+
+      const weekSessions = Array.isArray(snapshot?.weekSessions) ? snapshot.weekSessions : [];
+      const todayRawSessions = [];
+      let todayCompletedMinutes = 0;
+      let weekCompletedMinutes = 0;
+
+      for (const session of weekSessions) {
+        const startDate = parseUtcDate(session.starts_at);
+        if (!startDate) continue;
+        const localKey = formatLocalDateKey(startDate, effectiveTz);
+        const bucket = dayByKey.get(localKey);
+        if (!bucket) continue;
+
+        const plannedMins = resolveAuthoritativePlannedMinutes(session);
+        const actualMins =
+          session.status === 'completed' ? resolveAuthoritativeActualMinutes(session) : 0;
+
+        bucket.plannedMinutes += plannedMins;
+        bucket.completedMinutes += actualMins;
+        weekCompletedMinutes += actualMins;
+
+        if (localKey === week.todayKey) {
+          todayCompletedMinutes += actualMins;
+          todayRawSessions.push(session);
+        }
+      }
+
+      const hasInProgressToday = todayRawSessions.some(
+        (s) => s.status === 'in_progress' || s.status === 'paused'
       );
+      let markedUpNext = false;
+
+      const todaySessions = todayRawSessions.map((session) => {
+        const startDate = parseUtcDate(session.starts_at);
+        const endDate = parseUtcDate(session.ends_at);
+        const plannedMins = resolveAuthoritativePlannedMinutes(session);
+
+        let displayStatus = String(session.status || 'scheduled').toLowerCase();
+        if (!hasInProgressToday && !markedUpNext && displayStatus === 'scheduled') {
+          displayStatus = 'up_next';
+          markedUpNext = true;
+        }
+
+        return {
+          id: Number(session.id),
+          title:
+            session.title ||
+            [session.subject_code, session.subject_name].filter(Boolean).join(' · ') ||
+            'Focus study session',
+          subjectId: session.subject_id ? Number(session.subject_id) : null,
+          subjectCode: session.subject_code || null,
+          subjectName: session.subject_name || null,
+          startsAt: startDate ? startDate.toISOString() : null,
+          endsAt: endDate ? endDate.toISOString() : null,
+          startLabel: startDate ? formatShortTime(startDate, effectiveTz) : '',
+          endLabel: endDate ? formatShortTime(endDate, effectiveTz) : '',
+          durationLabel: formatDurationLabel(plannedMins),
+          plannedMinutes: plannedMins,
+          status: displayStatus,
+        };
+      });
+
+      const dailyGoalMinutes = Number(profile.daily_study_goal_minutes || 0);
+      const dailyTargetHours = dailyGoalMinutes > 0 ? round1(dailyGoalMinutes / 60) : 0;
+      const dailyCompletedHours = round1(todayCompletedMinutes / 60);
+      const dailyGoal =
+        dailyTargetHours > 0
+          ? {
+              completedHours: dailyCompletedHours,
+              targetHours: dailyTargetHours,
+              remainingHours: Math.max(0, round1(dailyTargetHours - dailyCompletedHours)),
+              percent: Math.min(
+                100,
+                Math.max(0, Math.round((dailyCompletedHours / dailyTargetHours) * 100))
+              ),
+            }
+          : null;
+
+      const explicitWeeklyHours = Number(profile.weekly_study_goal_hours || 0);
+      const weeklyTargetHours =
+        explicitWeeklyHours > 0
+          ? round1(explicitWeeklyHours)
+          : dailyTargetHours > 0
+            ? round1(dailyTargetHours * 7)
+            : 0;
+      const weeklyCompletedHours = round1(weekCompletedMinutes / 60);
+      const weeklyTarget =
+        weeklyTargetHours > 0
+          ? {
+              completedHours: weeklyCompletedHours,
+              targetHours: weeklyTargetHours,
+              percent: Math.min(
+                100,
+                Math.max(0, Math.round((weeklyCompletedHours / weeklyTargetHours) * 100))
+              ),
+              dateRangeLabel: week.dateRangeLabel,
+            }
+          : null;
+
+      const weeklyDays = week.weekDays.map((day) => {
+        const usePlanned = day.isFuture || (day.completedMinutes === 0 && day.plannedMinutes > 0);
+        const mins = usePlanned ? day.plannedMinutes : day.completedMinutes;
+        let status = 'empty';
+        if (day.isToday) {
+          status = 'today';
+        } else if (day.completedMinutes > 0) {
+          status = 'completed';
+        } else if (day.plannedMinutes > 0) {
+          status = 'planned';
+        }
+        return {
+          key: day.key,
+          short: day.short,
+          hours: round1(mins / 60),
+          completedHours: round1(day.completedMinutes / 60),
+          plannedHours: round1(day.plannedMinutes / 60),
+          status,
+        };
+      });
+
+      const weeklyStudyHours = {
+        dateRangeLabel: week.dateRangeLabel,
+        totalLoggedHours: weeklyCompletedHours,
+        dailyGoalHours: dailyTargetHours,
+        days: weeklyDays,
+      };
+
+      const taskCounts = snapshot?.taskCounts || {};
+      const overdueCount = Number(taskCounts.overdue_tasks || 0);
+      const pendingCount = Number(taskCounts.pending_tasks || 0);
+      const completedCount = Number(taskCounts.completed_tasks || 0);
+      const tasksSummary = {
+        activeCount: overdueCount + pendingCount,
+        overdueCount,
+        pendingCount,
+        completedCount,
+      };
+
+      const nowMs = now.getTime();
+      const soonThresholdMs = nowMs + 48 * 60 * 60 * 1000;
+
+      const tasks = (Array.isArray(snapshot?.tasks) ? snapshot.tasks : []).map((task) => {
+        const dueDate = parseUtcDate(task.due_at);
+        const isCompleted = task.status === 'completed';
+        const isOverdue = !isCompleted && Boolean(dueDate && dueDate.getTime() < nowMs);
+        const isDueSoon =
+          !isCompleted && !isOverdue && Boolean(dueDate && dueDate.getTime() <= soonThresholdMs);
+
+        let dueBadgeLabel = 'Pending';
+        if (isCompleted) dueBadgeLabel = 'Completed';
+        else if (isOverdue) dueBadgeLabel = 'Overdue';
+        else if (isDueSoon) dueBadgeLabel = 'Due soon';
+        else if (task.status === 'in_progress') dueBadgeLabel = 'In progress';
+
+        return {
+          id: Number(task.id),
+          title: task.title,
+          subjectId: task.subject_id ? Number(task.subject_id) : null,
+          subjectCode: task.subject_code || null,
+          subjectName: task.subject_name || null,
+          dueAt: dueDate ? dueDate.toISOString() : null,
+          dueAtLabel: dueDate ? formatShortDate(dueDate, effectiveTz) : null,
+          priority: task.priority || 'medium',
+          status: isOverdue ? 'overdue' : task.status || 'pending',
+          isOverdue,
+          isDueSoon,
+          dueBadgeLabel,
+        };
+      });
+
+      const upcomingExams = (Array.isArray(snapshot?.upcomingExams)
+        ? snapshot.upcomingExams
+        : []
+      ).map((exam) => {
+        const startsDate = parseUtcDate(exam.starts_at);
+        let daysUntil = null;
+        if (startsDate) {
+          const examLocalKey = formatLocalDateKey(startsDate, effectiveTz);
+          const examMidnight = parseLocalDateKeyToUtcMidnight(examLocalKey);
+          daysUntil = Math.max(
+            0,
+            Math.round((examMidnight.getTime() - week.todayMidnight.getTime()) / MS_PER_DAY)
+          );
+        }
+
+        return {
+          id: Number(exam.id),
+          title: exam.title,
+          subjectId: exam.subject_id ? Number(exam.subject_id) : null,
+          subjectCode: exam.subject_code || null,
+          subjectName: exam.subject_name || null,
+          startsAt: startsDate ? startsDate.toISOString() : null,
+          startsAtLabel: startsDate
+            ? `${formatShortDate(startsDate, effectiveTz)} · ${formatShortTime(startsDate, effectiveTz)}`
+            : null,
+          dateShort: startsDate ? formatShortDate(startsDate, effectiveTz) : null,
+          location: exam.location || null,
+          importance: exam.importance || 'medium',
+          daysUntil,
+        };
+      });
+
+      const subjectProgress = (Array.isArray(snapshot?.subjectProgress)
+        ? snapshot.subjectProgress
+        : []
+      ).map((subject) => {
+        const totalTopics = Number(subject.total_topics || 0);
+        const completedTopics = Number(subject.completed_topics || 0);
+        const percent = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+
+        return {
+          id: Number(subject.id),
+          code: subject.code || null,
+          name: subject.name,
+          color: subject.color || 'teal',
+          totalTopics,
+          completedTopics,
+          percent,
+        };
+      });
+
+      const rawRec = snapshot?.recommendation || null;
+      const recommendation = rawRec
+        ? {
+            id: Number(rawRec.id),
+            categoryLabel: rawRec.category_label || 'Schedule Optimization',
+            title: rawRec.title || 'Planning recommendation',
+            message: rawRec.summary || rawRec.title || '',
+            actionLabel: 'Apply adjustment',
+          }
+        : null;
+
+      return {
+        studentName: profile.name || '',
+        programLabel: profile.program || '',
+        termLabel: profile.academic_period || profile.semester || '',
+        unreadNotificationCount: Number(snapshot?.unreadNotificationCount || 0),
+        dailyGoal,
+        weeklyTarget,
+        tasksSummary,
+        nextExam: upcomingExams[0] || null,
+        todaySessions,
+        tasks,
+        weeklyStudyHours,
+        upcomingExams,
+        subjectProgress,
+        recommendation,
+      };
     },
 
     async getProgressAnalytics(userId, query = {}) {

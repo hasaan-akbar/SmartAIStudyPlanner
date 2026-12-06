@@ -9,11 +9,11 @@
 -- Sync Note       : Maintained in strict 1:1 parity with Database/migrations/001..016_*.sql
 -- ============================================================================
 
-CREATE DATABASE IF NOT EXISTS `smart_ai_study_planner`
+CREATE DATABASE IF NOT EXISTS `smart_ai_study_planner_v2`
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE `smart_ai_study_planner`;
+USE `smart_ai_study_planner_v2`;
 
 -- ----------------------------------------------------------------------------
 -- 1. Migration Tracking
